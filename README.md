@@ -6,7 +6,7 @@
 
 ## El problema
 
-Cuando ocurre un ciberataque, muchas pymes tendrían que improvisar: no está claro quién decide, a quién llamar ni cómo recuperarse. En Chile, [el 46 % de las pymes encuestadas por Mastercard no tiene plan de ciberseguridad](https://www.trendtic.cl/2026/09/reciente-estudio-revela-que-el-46-de-las-pymes-encuestadas-en-chile-aun-no-cuenta-con-un-plan-de-ciberseguridad/).
+Cuando ocurre un ciberataque, muchas pymes tendrían que improvisar: no está claro quién decide, a quién llamar ni cómo recuperarse. En Chile, [el 46 % de las pymes no tiene plan de ciberseguridad](https://www.trendtic.cl/2026/09/reciente-estudio-revela-que-el-46-de-las-pymes-encuestadas-en-chile-aun-no-cuenta-con-un-plan-de-ciberseguridad/).
 
 ## La propuesta
 
