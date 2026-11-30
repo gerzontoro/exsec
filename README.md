@@ -96,7 +96,7 @@ Usar estas referencias no implica certificación ni respaldo de sus autores.
 
 ## Autor
 
-Gerzon
+Gerzon Toro
 
 ## Licencia
 
