@@ -1,10 +1,10 @@
 # Comparación con Exercise in a Box (EX-03)
 
-Fecha: 30 de noviembre de 2026.
+Fecha: 30 de noviembre de 2026. Actualizado: 1 de diciembre de 2026.
 
 **Material revisado:** PDF "Supply chain ransomware", ejercicio de mesa del NCSC (14 páginas). Duración y asistentes provienen de la [página del ejercicio](https://www.ncsc.gov.uk/section/exercise-in-a-box/supply-chain-ransomware-attack).
 
-**Límites:** es una revisión del documento; el ejercicio no se ejecutó. No se revisaron otros archivos del paquete de descarga ni otros ejercicios. ExSec está en diseño, por lo que su columna describe lo planificado.
+**Límites:** es una revisión del documento; el ejercicio no se ejecutó. No se revisaron otros archivos del paquete de descarga. Las tablas siguientes comparan solo este ejercicio; hay otros más cercanos a ExSec (ver abajo). ExSec está en diseño, por lo que su columna describe lo planificado.
 
 ## Qué contiene su ejercicio
 
@@ -44,6 +44,15 @@ Cada afirmación se califica de 1 (nada de confianza) a 5 (confianza total). Ter
 7. **Enlazan guías** para cada área de mejora (pág. 14).
 8. **Ya está disponible** y no requiere desarrollar software. ExSec aún no existe como producto.
 
+## Otros ejercicios de ransomware del NCSC
+
+| Ejercicio | Lo verificado | Consecuencia para ExSec |
+| --- | --- | --- |
+| [Microejercicio de respuesta a ransomware](https://www.ncsc.gov.uk/sites/default/files/documents/responding-to-a-ransomware-attack-micro-exercise.pdf) | 15 a 30 minutos, 3 a 5 personas incluido un facilitador, sin experto. Pregunta por respaldos, usa escala de 1 a 5 y pide asignar recomendaciones | Ser breve, no requerir experto o asignar mejoras no lo distingue |
+| [Ransomware por correo fraudulento](https://www.ncsc.gov.uk/section/exercise-in-a-box/ransomware-attack) | 60 a 90 minutos. Asistentes esenciales: líder, ingeniero de ciberseguridad y asesor de comunicaciones | El tipo de escenario no lo distingue |
+
+Del segundo solo se revisó la página, no el paquete descargable.
+
 ## Qué tomaremos
 
 | Idea | Tarea | Cambio |
@@ -58,4 +67,4 @@ Cada afirmación se califica de 1 (nada de confianza) a 5 (confianza total). Ter
 
 ## Conclusión
 
-Hacer un ejercicio de ransomware o asignar mejoras no distingue a ExSec. Lo que se debe demostrar es que una pyme sin experto puede guiar sola una sesión breve en español y terminar con un plan concreto. Sigue siendo una hipótesis.
+La duración, el tipo de escenario, no requerir experto y asignar mejoras ya existen en Exercise in a Box. Lo que ExSec debe demostrar es el valor de la combinación: español y contexto chileno, ficha de emergencia, decisiones que cambian lo que ocurre después y un plan de una página con responsables y plazos. Sigue siendo una hipótesis.
