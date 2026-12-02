@@ -33,8 +33,8 @@ En pruebas y pilotos se usan **solo datos ficticios**. Nunca anote contraseñas 
 | ¿Hay una copia desconectada de la red? | Sí / No / NO DEFINIDO |
 | ¿Cada cuánto se respalda? | |
 | Fecha del último respaldo comprobado | |
-| ¿Se ha probado restaurar? ¿Cuándo? | Sí / No / NO DEFINIDO |
-| ¿Quién sabe restaurar? | |
+| ¿Se ha probado recuperar información desde la copia? ¿Cuándo? | Sí / No / NO DEFINIDO |
+| ¿Quién sabe recuperar información desde la copia? | |
 
 ## 4. Cómo seguir trabajando
 
@@ -55,7 +55,7 @@ En pruebas y pilotos se usan **solo datos ficticios**. Nunca anote contraseñas 
 | Soporte de TI | "Soporte Ejemplo", teléfono ficticio 000 000 001 |
 | Proveedor de facturación | "Facturas Ejemplo", teléfono ficticio 000 000 002 |
 | Respaldos | Disco conectado al servidor (diario) y copia en un disco guardado aparte (semanal) |
-| Se ha probado restaurar | No |
+| Se ha probado recuperar información desde la copia | No |
 | Trabajo sin sistema | Pedidos por teléfono; la planilla impresa está NO DEFINIDA |
 
 Contacto oficial verificado el 1 de diciembre de 2026 en [CSIRT Nacional](https://csirt.gob.cl/quienes-somos/c%C3%B3mo-contactarnos/). El número 1510 funciona desde Chile.
