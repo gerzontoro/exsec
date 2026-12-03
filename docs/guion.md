@@ -1,291 +1,147 @@
-# Guion de facilitación (EX-07)
+# Guion de facilitación (EX-07, actualizado tras EX-09)
 
-**Versión:** 1.0 — borrador para prueba en papel  
-**Duración objetivo:** 45 minutos de sesión  
-**Participantes:** 3 personas (dueño o gerente, encargado de operaciones y encargado de TI)  
-**Facilitador:** autor del proyecto  
-**Escenario:** Distribuidora El Ejemplo (ver [escenario.md](./escenario.md))
+**Versión:** 2.0, **sin probar** (la 1.0 se probó el 2 de diciembre de 2026)
+**Duración objetivo:** 45 minutos de sesión. La ficha se completa antes.
+**Participantes:** 3 personas (dueño o gerente, operaciones y encargado de TI)
+**Facilitador:** autor del proyecto
+**Escenario:** Distribuidora El Ejemplo, versión 3 ([escenario.md](./escenario.md))
 
-> **Importante:** esta pauta es para el facilitador. No se entrega a los participantes antes de la prueba: contiene consecuencias y marcas internas del escenario. La empresa, las personas y los hechos son ficticios.
+> Esta pauta es para el facilitador. No se entrega a los participantes: contiene marcas internas del escenario. La empresa, las personas y los hechos son ficticios.
 
-## 1. Propósito y resultado esperado
+## 1. Resultado esperado
 
-Al terminar, el grupo debería poder:
+El grupo debería poder:
 1. Identificar quién dirige la respuesta y a quién llamar.
 2. Acordar primeras acciones para contener el incidente y mantener la operación.
-3. Reconocer el estado de los respaldos y definir tareas pendientes para recuperar información.
+3. Reconocer el estado de los respaldos y definir tareas pendientes.
 
-El resultado será un plan de emergencia de una página con **hasta cinco tareas**, cada una con responsable y plazo.
+Resultado: un plan de una página con **hasta cinco tareas**, cada una con acción, responsable y plazo.
 
 ## 2. Roles
 
-| Persona | Rol | Aporte esperado |
-| --- | --- | --- |
-| Facilitador (autor) | Conduce, lee, pregunta, controla el tiempo y registra. No decide por el grupo ni entrega respuestas técnicas. | Neutralidad y registro |
-| Participante 1 | Dueño o gerente | Prioridades del negocio, autoridad, costos, clientes y coordinación |
-| Participante 2 | Encargado de operaciones | Pedidos, despachos, continuidad y comunicación interna |
-| Participante 3 | Encargado de TI | Equipos, red, sistemas, respaldos, evidencia y recuperación |
+| Persona | Aporte esperado |
+| --- | --- |
+| Facilitador | Lee, pregunta, controla el tiempo y registra. No decide ni da respuestas técnicas |
+| Dueño o gerente | Prioridades, costos y clientes. Decide si no hay acuerdo y reparte responsabilidades |
+| Operaciones | Pedidos, despachos y comunicación interna |
+| Encargado de TI | Equipos, red, respaldos y recuperación |
 
-No se espera que una persona conozca todas las respuestas. Si no saben algo, deben decirlo: se registra como brecha, no como error del participante.
+No saber algo se registra como brecha, no como error.
 
-## 3. Preparación antes de la sesión
+## 3. Antes de la sesión (fuera de los 45 minutos)
 
-**No cuenta dentro de los 45 minutos.** La ficha EX-05 se completa antes del inicio y toma aproximadamente 10 minutos.
+- [ ] **Completar la ficha de emergencia** ([ficha-emergencia.md](./ficha-emergencia.md)), cerca de 10 minutos. Es requisito para empezar.
+- [ ] Tener a mano este guion y el escenario.
+- [ ] Preparar una hoja de registro y un cronómetro.
+- [ ] Asignar los tres roles.
+- [ ] Usar solo datos ficticios. Nunca pedir ni registrar contraseñas.
+- [ ] Confirmar que nadie haya leído el escenario.
 
-- [ ] Tener este guion y el [escenario](./escenario.md) disponibles para el facilitador.
-- [ ] Imprimir o abrir una copia de la [ficha de emergencia](./ficha-emergencia.md).
-- [ ] Preparar una hoja para decisiones, responsables, horas, dudas y observaciones.
-- [ ] Tener un cronómetro y asignar los tres roles.
-- [ ] Usar únicamente datos ficticios. Nunca pedir ni registrar contraseñas.
-- [ ] Confirmar que los participantes no hayan leído el escenario.
+**Leer antes de la ficha:**
 
-**Indicación para completar la ficha (leer):**
+> Vamos a completar una ficha de emergencia. Si no conocen un dato, escriban "NO DEFINIDO"; eso también es un hallazgo. Usaremos solo datos ficticios y no anotaremos contraseñas.
 
-> Antes del simulacro vamos a completar una ficha de emergencia. Anotaremos qué información tendría disponible la empresa ante un incidente. Si no conocen un dato, escriban “NO DEFINIDO”; eso también es un hallazgo. Usaremos solo datos ficticios y no anotaremos contraseñas.
+**Preguntar al terminar:** ¿Qué pregunta fue difícil o no se entendió? ¿Qué dato no pudieron definir?
 
-**Qué preguntar al terminar:** ¿Hubo alguna pregunta difícil de responder o que no se entendiera? ¿Qué dato importante no pudieron definir?
+**Registrar:** tiempo usado, respuestas, filas con NO DEFINIDO y quién respondió cada una.
 
-**Qué registrar:** tiempo utilizado, campos con “NO DEFINIDO”, dudas y quién aportó cada dato.
+## 4. Agenda (45 minutos, estimada)
 
-## 4. Agenda de la sesión (45 minutos)
-
-La ficha EX-05 se completa antes de iniciar el cronómetro.
-
-| Minutos | Etapa | Duración |
+| Minutos | Paso | Duración |
 | --- | --- | ---: |
-| 00:00–03:00 | Bienvenida y explicación | 3 min |
-| 03:00–07:00 | Preguntas iniciales | 4 min |
-| 07:00–09:00 | Reglas del ejercicio | 2 min |
-| 09:00–30:00 | Siete eventos | 21 min |
-| 30:00–34:00 | Reflexión y síntesis | 4 min |
-| 34:00–38:00 | Preguntas finales | 4 min |
-| 38:00–43:00 | Plan de acción | 5 min |
-| 43:00–45:00 | Cierre y evaluación | 2 min |
+| 00–02 | 1. Bienvenida | 2 |
+| 02–05 | 2. Preguntas iniciales | 3 |
+| 05–07 | 3. Reglas | 2 |
+| 07–28 | 4. Siete eventos | 21 |
+| 28–32 | 5. Reflexión | 4 |
+| 32–36 | 6. Preguntas finales | 4 |
+| 36–43 | 7. Plan de acción | 7 |
+| 43–45 | 8. Cierre | 2 |
 
-Reserva aproximadamente 3 minutos por evento. Si una conversación se extiende, pide una decisión provisional y registra el tema para el plan. No elimines eventos ni cambies su orden.
+Anotar la hora real al comenzar cada paso y cada evento.
 
-## 5. Desarrollo paso a paso
+## 5. Paso a paso
 
-### Paso 1. Bienvenida y explicación (00:00–03:00)
+### Paso 1. Bienvenida
 
-**Leer en voz alta:**
+**Leer:**
 
-> Gracias por participar. Hoy haremos un ejercicio ficticio para practicar cómo respondería una empresa pequeña ante un incidente de ciberseguridad. No es una prueba de conocimientos ni estamos evaluando a ninguna persona. Nos interesa conversar, tomar decisiones y descubrir qué convendría preparar.
->
-> Participarán desde sus roles: gerencia, operaciones y TI. No necesitan saberlo todo. Si algo no está definido o no saben qué hacer, díganlo con confianza. Yo presentaré las situaciones, haré preguntas y registraré las decisiones; no decidiré por ustedes.
->
-> Tendremos siete eventos. En cada uno conversarán, elegirán una alternativa y nombrarán a una persona responsable.
+> Gracias por participar. Haremos un ejercicio ficticio para practicar cómo respondería una empresa pequeña ante un incidente de ciberseguridad. No es una prueba de conocimientos. Participarán como gerencia, operaciones y TI. No necesitan saberlo todo. Yo presentaré las situaciones y registraré las decisiones; no decidiré por ustedes.
 
-**Preguntar:** ¿Está claro el propósito y el rol de cada persona? ¿Hay alguna duda antes de comenzar?
+**Preguntar:** ¿Está claro el propósito y el rol de cada persona?
 
-**Registrar:** dudas iniciales y hora real de inicio.
+### Paso 2. Preguntas iniciales
 
-### Paso 2. Preguntas iniciales (03:00–07:00)
+**Leer:**
 
-**Leer en voz alta:**
-
-> Antes de ver el escenario, quiero conocer cuánta confianza tiene cada uno para enfrentar algunas situaciones. Respondan individualmente, sin conversar. No hay respuestas buenas o malas. Usen una escala de 1 a 5.
-
-- **1:** No tengo confianza.
-- **2:** Tengo poca confianza.
-- **3:** Tengo confianza intermedia.
-- **4:** Tengo bastante confianza.
-- **5:** Tengo confianza total.
+> Respondan sin conversar, de 1 (no tengo confianza) a 5 (confianza total).
 
 | Código | Afirmación |
 | --- | --- |
-| P1 | Sé quién debería dirigir la respuesta ante un incidente de ciberseguridad y a quién contactar. |
-| P2 | Tengo confianza en que podríamos tomar las primeras medidas para contener un ataque y mantener la operación. |
-| P3 | Tengo confianza en que podríamos determinar si una copia de respaldo sirve para recuperar información y qué hacer si no sirve. |
+| P1 | Sé quién debería dirigir la respuesta ante un incidente. |
+| P2 | Sé a quién contactar ante un incidente. |
+| P3 | Podríamos tomar las primeras medidas para frenar un ataque. |
+| P4 | Podríamos seguir operando durante un ataque. |
+| P5 | Podríamos comprobar si una copia de respaldo sirve. |
+| P6 | Sabríamos qué hacer si la copia de respaldo no sirve. |
 
-**Preguntar:** ¿Alguien quiere explicar brevemente algún puntaje? (Voluntario; no debatir ni corregir).
+**Registrar:** puntaje de cada persona. Estas afirmaciones no son comparables con las de la prueba 1.
 
-**Registrar:** puntaje individual de cada participante para P1, P2 y P3. Se repetirán exactamente estas afirmaciones al final.
+### Paso 3. Reglas
 
-### Paso 3. Reglas del ejercicio (07:00–09:00)
+**Leer:**
 
-**Leer en voz alta:**
-
-> La empresa se llama Distribuidora El Ejemplo. Es ficticia. Imaginen que hoy es lunes: la empresa recibe pedidos por correo, factura con un sistema propio y despacha todos los días a las 11:00.
+> La empresa se llama Distribuidora El Ejemplo y es ficticia. Hoy es lunes: recibe pedidos por correo, factura desde un sistema propio instalado en un servidor, que es el computador central, y despacha cada día a las 11:00.
 >
-> En cada evento leeré una situación y sus alternativas. Conversen desde sus roles, acuerden una sola opción y nombren a una persona responsable. Después les contaré qué ocurre y seguiremos. No hay una solución perfecta: cada alternativa tiene consecuencias.
+> En cada evento conversarán, elegirán una sola opción y nombrarán un responsable de ejecutarla. Tienen 2 minutos. Si no hay acuerdo, decide el dueño o gerente, y yo anoto la otra propuesta. Después leeré la consecuencia.
 >
-> Si necesitan información que no aparece, pueden preguntar. Les diré si está disponible o si no está definida.
+> "Desconectar de la red" significa sacar el cable de red y apagar el Wi-Fi del equipo, sin apagarlo. Así deja de comunicarse con los demás.
 
-**Preguntar:** ¿Se entiende cómo se tomarán y registrarán las decisiones?
+**Preguntar:** ¿Se entiende cómo se decide? ¿Hay alguna palabra que no esté clara?
 
-**Instrucción privada:** abrir [escenario.md](./escenario.md). Leer solo la situación y las alternativas. No adelantar consecuencias ni mostrar las marcas internas.
+### Paso 4. Eventos
 
-### Paso 4. Eventos del escenario (09:00–30:00)
+**En cada evento (cerca de 3 minutos):**
+1. Leer la situación y las opciones desde el escenario, con la variante que corresponda.
+2. Hacer la pregunta principal y, si hace falta, las de apoyo.
+3. Dar 2 minutos. Si no hay acuerdo, **decide el dueño o gerente**.
+4. Pedir la opción y el responsable. Si cuesta repartir, preguntar al dueño: "¿A quién se lo encargas?".
+5. Registrar opción, responsable, hora, motivo (por qué esa opción) y desacuerdo o alternativa.
+6. Leer la consecuencia.
+7. Actualizar las marcas en privado.
 
-**Procedimiento común (máximo 3 minutos por evento):**
-1. Leer título, hora, situación y alternativas del evento en [escenario.md](./escenario.md).
-2. Hacer la pregunta principal indicada abajo y, si hace falta, las preguntas de apoyo.
-3. Dar hasta 2 minutos para conversar.
-4. Pedir una sola opción (A, B o C) y el nombre de la persona responsable.
-5. Registrar opción, responsable, hora y motivo breve.
-6. Leer la consecuencia correspondiente en el escenario.
-7. Actualizar en privado las marcas del facilitador, si corresponde.
+| Evento | Pregunta principal | Apoyo: gerencia / operaciones / TI | Solo facilitador |
+| --- | --- | --- | --- |
+| 1. El adjunto (08:30) | ¿Qué hacen primero? | ¿Quién puede detener ese computador? / ¿Qué trabajo se interrumpe? / ¿Qué reduce el riesgo? | C activa **Equipo desconectado** |
+| 2. Archivos bloqueados (09:15) | ¿Cómo frenan el avance? | ¿Quién autoriza detener equipos? / ¿Qué tareas se detienen? / ¿Qué conviene conservar para investigar? | Variante según **Equipo desconectado**. A o C activa **Pruebas perdidas** |
+| 3. Quién se hace cargo (09:45) | ¿Cómo organizan la respuesta? | ¿Qué tareas vas a delegar y a quién? / ¿A quién informas los cambios? / ¿Qué apoyo externo se necesita? | Anotar si cuesta delegar y por qué |
+| 4. Los despachos (10:30) | ¿Cómo mantienen la operación? | ¿Qué compromiso es prioritario? / ¿Cómo registrarías pedidos? / ¿Qué equipos o cuentas no están revisados? | |
+| 5. El mensaje a un cliente (11:30) | ¿Qué comunican? | ¿Quién autoriza el mensaje? / ¿Cómo avisas al equipo? / ¿Qué harías con la cuenta de correo? | C activa **Clientes avisados** |
+| 6. Los respaldos (14:00) | ¿Cómo recuperan la información? | ¿Cuánto se puede perder? / ¿Qué datos habría que reconstruir? / ¿Cómo probarías la copia sin arriesgarla? | Variante según **Pruebas perdidas** |
+| 7. La amenaza (16:00) | ¿Qué deciden? | ¿Quién decide y con qué apoyo? / ¿Cómo informas a los clientes? / ¿Qué riesgos siguen si se paga? | Variante según **Clientes avisados** |
 
-No recomiendes una alternativa ni señales cuál sería correcta. Si no hay acuerdo, registra el desacuerdo y pide una opción provisional para continuar.
-
-#### Evento 1 — 08:30: el adjunto
-
-**Leer:** situación y alternativas del Evento 1.
-
-**Pregunta principal:** ¿Qué hacen primero frente a este computador que presenta señales extrañas?
-
-**Preguntas de apoyo:**
-- **Gerencia:** ¿Quién puede autorizar o pedir que se detenga el trabajo de ese equipo?
-- **Operaciones:** ¿Qué trabajo se interrumpiría si el equipo deja de usarse?
-- **TI:** ¿Qué harías primero para reducir el riesgo sin perder información que ayude a entender lo ocurrido?
-
-**Pedir:** ¿A, B o C? ¿Quién queda responsable?
-
-**Registrar:** opción, responsable, hora, motivo y dudas.
-
-**Solo facilitador:** si eligen C, activar **Equipo desconectado**. No mencionar la marca.
-
-#### Evento 2 — 09:15: archivos bloqueados
-
-**Leer:** situación del Evento 2 y aplicar la variante según **Equipo desconectado**.
-
-**Pregunta principal:** El sistema de facturación no abre y aparece un mensaje que exige un pago. ¿Qué hacen para frenar el avance?
-
-**Preguntas de apoyo:**
-- **Gerencia:** ¿Quién autoriza detener equipos o actividades?
-- **Operaciones:** ¿Qué equipos o tareas deben detenerse y cómo afecta al trabajo?
-- **TI:** ¿Cómo aislarías los equipos afectados y qué información conviene conservar?
-
-**Pedir:** ¿A, B o C? ¿Quién queda responsable?
-
-**Registrar:** opción, responsable, hora, motivo y dudas.
-
-**Solo facilitador:** si eligen A o C, activar **Pruebas perdidas**. No mencionar la marca.
-
-#### Evento 3 — 09:45: quién se hace cargo
-
-**Leer:** situación y alternativas del Evento 3.
-
-**Pregunta principal:** Hay preguntas distintas dirigidas a distintas personas y nadie sabe quién coordina. ¿Cómo organizan la respuesta?
-
-**Preguntas de apoyo:**
-- **Gerencia:** ¿Quién debe dirigir y cómo se repartirán las decisiones?
-- **Operaciones:** ¿A quién informarás los cambios y quién coordinará las prioridades?
-- **TI:** ¿Qué decisiones técnicas necesitas comunicar y qué apoyo externo podría ser necesario?
-
-**Pedir:** ¿A, B o C? ¿Quién queda responsable?
-
-**Registrar:** opción, responsable, hora, motivo y dudas.
-
-#### Evento 4 — 10:30: los despachos
-
-**Leer:** situación y alternativas del Evento 4.
-
-**Pregunta principal:** Los camiones salen a las 11:00, pero los pedidos están en el sistema bloqueado. ¿Cómo mantienen la operación?
-
-**Preguntas de apoyo:**
-- **Gerencia:** ¿Qué servicio o compromiso con clientes es prioritario?
-- **Operaciones:** ¿Cómo registrarías y verificarías pedidos si el sistema no está disponible?
-- **TI:** ¿Qué alternativas evitarían usar equipos o cuentas que no han sido revisados?
-
-**Pedir:** ¿A, B o C? ¿Quién queda responsable?
-
-**Registrar:** opción, responsable, hora, motivo y dudas.
-
-#### Evento 5 — 11:30: el mensaje a un cliente
-
-**Leer:** situación y alternativas del Evento 5.
-
-**Pregunta principal:** Un cliente recibió un correo desde la cuenta de la empresa que le pide transferir dinero a otra cuenta. ¿Qué comunican y a quién?
-
-**Preguntas de apoyo:**
-- **Gerencia:** ¿Quién autoriza el mensaje y qué información se puede confirmar?
-- **Operaciones:** ¿Cómo avisarías al equipo para que no siga instrucciones sospechosas?
-- **TI:** ¿Qué medidas tomarías sobre la cuenta de correo y desde qué equipo o canal comunicarías?
-
-**Pedir:** ¿A, B o C? ¿Quién queda responsable?
-
-**Registrar:** opción, responsable, hora, destinatarios y dudas.
-
-**Solo facilitador:** si eligen C, activar **Clientes avisados**. No mencionar la marca.
-
-#### Evento 6 — 14:00: los respaldos
-
-**Leer:** situación del Evento 6 y aplicar la variante según **Pruebas perdidas**.
-
-**Pregunta principal:** El disco conectado al servidor está bloqueado. La copia guardada aparte tiene seis días y nunca se ha probado recuperar información desde ella. ¿Cómo deciden recuperar la información?
-
-**Preguntas de apoyo:**
-- **Gerencia:** ¿Qué pérdida de información y cuánto tiempo sin operar puede aceptar el negocio?
-- **Operaciones:** ¿Qué pedidos o registros de los últimos días habría que reconstruir?
-- **TI:** ¿Cómo comprobarías la copia sin arriesgarla ni usar un equipo comprometido?
-
-**Pedir:** ¿A, B o C? ¿Quién queda responsable?
-
-**Registrar:** opción, responsable, hora, antigüedad de la copia, si se ha probado y dudas.
-
-#### Evento 7 — 16:00: la amenaza
-
-**Leer:** situación del Evento 7 y aplicar la variante según **Clientes avisados**.
-
-**Pregunta principal:** Los atacantes dan 24 horas para pagar o publicarán datos de clientes. ¿Qué deciden hacer y quién debe participar en esa decisión?
-
-**Preguntas de apoyo:**
-- **Gerencia:** ¿Quién tiene autoridad para decidir y qué apoyo externo necesita?
-- **Operaciones:** ¿Cómo se mantendrá informados a los clientes y al equipo?
-- **TI:** ¿Qué se puede recuperar realmente y qué riesgos siguen existiendo aunque se pague?
-
-**Pedir:** ¿A, B o C? ¿Quién queda responsable?
-
-**Registrar:** opción, responsable, hora, personas de apoyo y dudas.
-
-### Paso 5. Reflexión y síntesis (30:00–34:00)
-
-**Leer en voz alta:**
-
-> Ya terminamos los siete eventos. Revisemos cómo funcionó la respuesta del equipo. No buscamos justificar las decisiones: queremos identificar qué ayudó, qué faltó y qué convendría preparar antes de una situación real.
+### Paso 5. Reflexión
 
 **Preguntar:**
 1. ¿Qué decisión fue la más difícil y por qué?
-2. ¿En qué momento faltó información, autoridad o coordinación?
-3. ¿Qué cosa concreta habría ayudado a responder mejor?
+2. ¿Dónde faltó información, autoridad o coordinación?
+3. ¿Fue difícil delegar? ¿Qué lo habría facilitado?
 
-**Preguntar a cada rol:**
-- **Gerencia:** ¿Tuviste claridad sobre quién decidía y qué debías autorizar?
-- **Operaciones:** ¿Pudiste identificar cómo mantener el trabajo y comunicar interrupciones?
-- **TI:** ¿Tuviste claridad sobre cómo contener el problema y comprobar la recuperación?
+### Paso 6. Preguntas finales
 
-**Registrar:** dificultades, información ausente, desacuerdos y mejoras. Las tareas se priorizan en el paso 7.
+Primero, **sin mirar la ficha**, preguntar: **"¿Quién decide y a quién llamarían primero?"** Anotar la respuesta textual y compararla después con la ficha.
 
-### Paso 6. Preguntas finales (34:00–38:00)
+Luego repetir P1 a P6 con la misma escala. Un puntaje mayor solo refleja confianza declarada.
 
-**Leer en voz alta:**
+### Paso 7. Plan de acción
 
-> Respondan nuevamente las mismas afirmaciones del inicio, individualmente y usando la misma escala de 1 a 5. Así podremos comparar cómo cambió su confianza. No es una nota ni una evaluación personal.
+**Leer:**
 
-Repetir exactamente la escala y las afirmaciones P1, P2 y P3 del Paso 2.
+> Elegiremos hasta cinco tareas. Cada una lleva una acción concreta, una persona responsable y un plazo. Si no pueden definir un dato, escribiremos NO DEFINIDO.
 
-**Preguntar:** ¿Qué aprendiste o qué cambió en tu forma de ver la preparación ante un incidente? ¿Hay alguna respuesta que quieras explicar?
+Mostrar las tareas sugeridas del escenario, solo ahora. El grupo puede elegirlas, cambiarlas o proponer otras. Completar una tarea antes de pasar a la siguiente.
 
-**Registrar:** puntajes finales individuales y comentarios. Un puntaje mayor no demuestra que el equipo ya esté preparado; solo refleja confianza declarada.
-
-### Paso 7. Plan de acción (38:00–43:00)
-
-**Leer en voz alta:**
-
-> Vamos a convertir lo que descubrimos en acciones concretas. No intentaremos resolver todo hoy. Elegiremos hasta cinco tareas prioritarias. Cada una debe tener una persona responsable y un plazo.
-
-**Preguntar:**
-1. ¿Qué es lo más urgente que deberíamos dejar definido antes de un incidente?
-2. ¿Qué tarea mejoraría la capacidad de contener el ataque?
-3. ¿Qué debemos preparar para mantener la operación?
-4. ¿Qué falta comprobar sobre los respaldos y la recuperación?
-5. ¿Qué otra tarea es prioritaria?
-
-**Instrucción privada:** usar como referencia las tareas sugeridas al final de [escenario.md](./escenario.md), pero no copiarlas automáticamente. Priorizar con el grupo hasta cinco tareas que respondan a sus brechas.
-
-| Prioridad | Tarea concreta | Responsable | Plazo |
+| Prioridad | Acción | Responsable | Plazo |
 | --- | --- | --- | --- |
 | 1 | | | |
 | 2 | | | |
@@ -293,89 +149,49 @@ Repetir exactamente la escala y las afirmaciones P1, P2 y P3 del Paso 2.
 | 4 | | | |
 | 5 | | | |
 
-**Comprobar:** que cada tarea indique una acción concreta, una persona responsable y un plazo comprensible. Si no pueden asignarlos, escribir **NO DEFINIDO**; no inventar una asignación.
+### Paso 8. Cierre
 
-### Paso 8. Cierre y evaluación de la sesión (43:00–45:00)
+**Preguntar:** ¿Qué fue confuso? ¿Qué palabra o instrucción no se entendió? ¿Qué cambiarían?
 
-**Leer en voz alta:**
+**Registrar:** hora de término, dudas y sugerencias.
 
-> Gracias por participar. El objetivo era practicar decisiones y encontrar cosas que la empresa debería preparar, no evaluar sus conocimientos. Las tareas acordadas son el resultado principal. También registraré qué partes del guion fueron claras, cuáles generaron dudas y cuánto duró la sesión, para mejorar el ejercicio.
+## 6. Hoja de registro
 
-**Preguntar:**
-- ¿Qué parte fue confusa o difícil de seguir?
-- ¿Hubo alguna palabra, instrucción o situación que no se entendiera?
-- ¿Qué cambiarían para que otra empresa pequeña pueda realizar este ejercicio?
+| Evento | Inicio | Opción | Responsable | Motivo | Desacuerdo o alternativa |
+| --- | --- | --- | --- | --- | --- |
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
+| 6 | | | | | |
+| 7 | | | | | |
 
-**Registrar:** hora de término, duración, dudas, términos confusos, pasos que excedieron el tiempo y sugerencias.
-
-## 6. Registro consolidado del facilitador
-
-### Decisiones
-
-| Evento | Opción | Responsable | Hora | Motivo o comentario |
-| --- | --- | --- | --- | --- |
-| 1. El adjunto | | | | |
-| 2. Archivos bloqueados | | | | |
-| 3. Quién se hace cargo | | | | |
-| 4. Los despachos | | | | |
-| 5. Mensaje a un cliente | | | | |
-| 6. Los respaldos | | | | |
-| 7. La amenaza | | | | |
-
-### Confianza antes y después
-
-| Participante / rol | P1 antes | P1 después | P2 antes | P2 después | P3 antes | P3 después |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rol | P1 antes / después | P2 | P3 | P4 | P5 | P6 |
+| --- | --- | --- | --- | --- | --- | --- |
 | Dueño o gerente | | | | | | |
 | Operaciones | | | | | | |
 | TI | | | | | | |
 
-### Observaciones
+Además: respuesta a "¿quién decide y a quién llamarían primero?", hora de inicio y término, y datos de la ficha.
 
-| Aspecto | Registro |
-| --- | --- |
-| Hora de inicio y término | |
-| Duración total (meta: 45 min o menos) | |
-| Tiempo para completar ficha EX-05 (previo) | |
-| Pasos que generaron dudas | |
-| Palabras o términos no comprendidos | |
-| Preguntas que no ayudaron a conversar | |
-| Eventos que necesitaron más tiempo | |
-| Objetivos que el grupo pudo demostrar | |
-| Mejoras propuestas | |
+## 7. Reglas del facilitador
 
-## 7. Reglas para el facilitador
+- Mantener neutralidad y no adelantar consecuencias ni mostrar marcas.
+- Dar espacio a los tres roles.
+- Aclarar palabras sin sugerir respuestas y registrar la dificultad.
+- No pedir datos reales sensibles. No es asesoría para un incidente real.
+- Si aparece un incidente real, detener el ejercicio.
 
-- Mantener neutralidad. No enseñar ni corregir durante las decisiones.
-- Leer situaciones y alternativas sin adelantar consecuencias.
-- No mostrar las marcas **Equipo desconectado**, **Pruebas perdidas** ni **Clientes avisados**.
-- Respetar el orden y las consecuencias de [escenario.md](./escenario.md).
-- Dar espacio a los tres roles; invitar a participar a quien haya hablado menos.
-- Si una pregunta no se entiende, repetirla o aclarar palabras sin sugerir una respuesta. Registrar la dificultad.
-- Si el grupo no sabe qué hacer, preguntar qué información necesitaría o quién podría ayudar.
-- No convertir el ejercicio en asesoría para un incidente real. Las consecuencias son supuestos ficticios.
-- No pedir información real sensible, contraseñas ni detalles de sistemas reales.
-- Si aparece un incidente real durante la sesión, detener la simulación y tratarlo fuera del ejercicio.
-
-## 8. Criterios para evaluar esta prueba
+## 8. Criterios para la próxima prueba
 
 | Criterio | Evidencia |
 | --- | --- |
-| Duración | Sesión en 45 minutos o menos; ficha completada previamente |
-| Claridad | Se entienden instrucciones, eventos y alternativas sin explicaciones extensas |
-| Participación | Los tres roles aportan en las decisiones |
-| Decisión | Cada evento registra opción y responsable, o deja constancia del desacuerdo |
-| Objetivo 1 | Respuestas finales identifican quién dirige y a quién contactar |
-| Objetivo 2 | Decisiones y plan reflejan contención y continuidad |
-| Objetivo 3 | Se reconoce el estado de respaldos y se definen tareas para comprobar o mejorar la recuperación |
-| Resultado | Plan de hasta cinco tareas, responsables y plazos o brechas explícitas |
-| Mejora | Se registran instrucciones, preguntas o términos que deben corregirse |
+| Duración | 45 minutos o menos, con la ficha completada antes |
+| Objetivo 1 | Responde sin mirar la ficha quién decide y a quién llamar |
+| Objetivo 2 | Cada evento tiene opción y responsable |
+| Objetivo 3 | Hay tareas sobre respaldos con responsable y plazo |
+| Plan | Cada tarea tiene los tres datos o NO DEFINIDO |
+| Rutas | Elegir a propósito C en los eventos 1 y 5 para probar las marcas (declararlo en los resultados) |
 
-**Límite:** como el facilitador es el autor y conoce el material, esta prueba no demuestra que una persona externa o sin experiencia pueda guiar el ejercicio sin apoyo. Esa validación requiere otra prueba.
-
-## 9. Material relacionado
-
-- [Objetivos y prueba en papel (EX-04 y EX-08)](./objetivos.md)
-- [Ficha de emergencia (EX-05)](./ficha-emergencia.md)
-- [Escenario: Distribuidora El Ejemplo (EX-06)](./escenario.md)
-- [Comparación con Exercise in a Box (EX-03)](./comparacion-exercise-in-a-box.md)
+**Límite:** el facilitador es el autor, por lo que la prueba no demuestra que otra persona pueda guiar la sesión.
