@@ -1,0 +1,89 @@
+# Modelo de datos (EX-11)
+
+Estado: diseño. Todavía no hay base de datos ni código.
+
+```mermaid
+erDiagram
+    FACILITATOR ||--o{ EXERCISE : crea
+    EXERCISE ||--o{ PARTICIPANT : tiene
+    EXERCISE ||--o{ SHEET_ANSWER : "ficha"
+    EXERCISE ||--o{ DECISION : registra
+    EXERCISE ||--o{ PLAN_TASK : "plan (máx. 5)"
+    PARTICIPANT ||--o{ SURVEY_ANSWER : responde
+    PARTICIPANT ||--o{ DECISION : "es responsable"
+
+    FACILITATOR {
+        bigint id PK
+        string username UK
+        string password_hash
+    }
+    EXERCISE {
+        bigint id PK
+        bigint facilitator_id FK
+        string scenario_key
+        string scenario_version
+        string status
+        string current_step
+        string who_decides_answer "nullable"
+        timestamp created_at
+        timestamp started_at "nullable"
+        timestamp finished_at "nullable"
+    }
+    PARTICIPANT {
+        bigint id PK
+        bigint exercise_id FK
+        string role "OWNER, OPERATIONS, IT"
+    }
+    SHEET_ANSWER {
+        bigint id PK
+        bigint exercise_id FK
+        string field_key
+        string value "null = NO DEFINIDO"
+    }
+    DECISION {
+        bigint id PK
+        bigint exercise_id FK
+        int event_number
+        string option_code "A, B, C"
+        bigint responsible_id FK
+        string reason "nullable"
+        string disagreement "nullable"
+        timestamp decided_at
+    }
+    SURVEY_ANSWER {
+        bigint id PK
+        bigint participant_id FK
+        string moment "BEFORE, AFTER"
+        string question_code "P1 a P6"
+        int score "1 a 5"
+    }
+    PLAN_TASK {
+        bigint id PK
+        bigint exercise_id FK
+        int position "1 a 5"
+        string action
+        string responsible "null = NO DEFINIDO"
+        string due "null = NO DEFINIDO"
+        string anci_basic "nullable"
+    }
+```
+
+## Reglas
+
+| Regla | Dónde se asegura |
+| --- | --- |
+| Un participante por rol en cada ejercicio | Único (`exercise_id`, `role`) |
+| No se comienza si falta un rol | Lógica de la aplicación |
+| Una decisión por evento | Único (`exercise_id`, `event_number`) |
+| El responsable pertenece al mismo ejercicio | Clave foránea compuesta |
+| Una respuesta por campo de la ficha | Único (`exercise_id`, `field_key`) |
+| Una respuesta por pregunta y momento | Único (`participant_id`, `moment`, `question_code`) |
+| Hasta 5 tareas | Único (`exercise_id`, `position`) y `position` entre 1 y 5 |
+| Puntaje válido | `score` entre 1 y 5 |
+
+## Decisiones de diseño
+
+- **El escenario no está en la base.** Eventos, opciones y consecuencias van en un archivo versionado junto al código. En la versión 1 hay un solo escenario y no hay editor.
+- **Las marcas no se guardan.** Se calculan desde las decisiones, así no pueden quedar contradictorias.
+- **No se guardan nombres de participantes,** solo el rol. La ficha admite texto libre: en pilotos se usan solo datos ficticios.
+- **Retomar un ejercicio** usa `current_step` y los datos ya guardados.
