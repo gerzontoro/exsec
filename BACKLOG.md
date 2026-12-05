@@ -2,19 +2,21 @@
 
 Versión 1: del 30 de noviembre al 26 de diciembre de 2026. Primer escenario: distribuidora pequeña.
 
-Las horas son estimaciones y suman 110. Si trabajas el 8 y el 25 de diciembre, quedan 10 horas de margen (120 en total).
+Las horas son estimaciones y suman 110. Si se trabaja el 8 y el 25 de diciembre, quedan 10 horas de margen (120 en total).
 
 ## Reglas
 
-**Tablero:** Backlog → Esta semana → En curso → En revisión → Terminado. Máximo 2 tareas en curso.
+**Tablero:** Backlog → This week → In progress → Under review → Done. Máximo 2 tareas en curso.
 
 **Terminado significa:** cumple su criterio, está revisado y documentado. Si es código, además tiene pruebas, pasa la integración continua (desde EX-18) y se puede desplegar (desde EX-19).
 
-**Si falta tiempo:** simplifica el diseño. No quites la ficha, el guion ni el plan.
+**Si falta tiempo:** se simplifica el diseño. No se quita la ficha, el guion ni el plan.
 
 **Idea nueva:** va a "Después de la versión 1". Solo entra si sale otra tarea de tamaño similar.
 
 ## Semana 1: diseñar y preparar (30 nov a 5 dic, 30 h)
+
+Estado: terminada el 5 de diciembre.
 
 | ID | Día | Tarea | Horas | Se termina cuando |
 | --- | --- | --- | --- | --- |
@@ -37,16 +39,20 @@ Las horas son estimaciones y suman 110. Si trabajas el 8 y el 25 de diciembre, q
 
 ## Semana 2: primera versión completa (7 a 12 dic, 25 h)
 
-| ID | Tarea | Horas | Se termina cuando |
-| --- | --- | --- | --- |
-| EX-17 | Configurar PostgreSQL y Flyway | 3 | Las migraciones crean la base desde cero |
-| EX-18 | Configurar integración continua, CodeQL y Dependabot | 2 | Cada pull request ejecuta las revisiones |
-| EX-19 | Desplegar con Docker en Render | 3 | La demo responde en una URL pública |
-| EX-20 | Proteger el acceso del facilitador | 4 | Sin iniciar sesión no se accede a los ejercicios |
-| EX-21 | Iniciar ejercicio y asignar roles | 2 | No comienza si falta un rol |
-| EX-22 | Programar la ficha de emergencia | 4 | Guarda datos y marca los campos pendientes |
-| EX-23 | Programar eventos, decisiones y consecuencias | 5 | Guarda opción, responsable y hora, y cambia el estado |
-| EX-24 | Generar un plan básico | 2 | Un ejercicio se completa de principio a fin |
+El martes 8 queda como margen. Si una tarea ocupa dos días, la columna Día indica las horas de cada uno.
+
+| ID | Día | Tarea | Horas | Se termina cuando |
+| --- | --- | --- | --- | --- |
+| EX-17 | Lun 7 | Configurar PostgreSQL y Flyway | 3 | Las migraciones crean la base desde cero |
+| EX-18 | Lun 7 | Configurar integración continua, CodeQL y Dependabot | 2 | Cada pull request ejecuta las revisiones |
+| EX-20 | Mié 9 | Proteger el acceso del facilitador | 4 | Sin iniciar sesión no se accede a los ejercicios, y hay una prueba que lo comprueba |
+| EX-19 | Mié 9 (1 h) y Jue 10 (2 h) | Desplegar con Docker en Render | 3 | La demo responde en una URL pública y mantiene el acceso protegido |
+| EX-21 | Jue 10 | Iniciar ejercicio y asignar roles | 2 | No comienza si falta un rol |
+| EX-22 | Jue 10 (1 h) y Vie 11 (3 h) | Programar la ficha de emergencia | 4 | Guarda datos y marca los campos pendientes |
+| EX-23 | Vie 11 (2 h) y Sáb 12 (3 h) | Programar eventos, decisiones y consecuencias | 5 | Carga los 7 eventos desde un archivo versionado, guarda opción, responsable y hora, y cambia el estado |
+| EX-24 | Sáb 12 | Generar un plan básico | 2 | Un ejercicio se completa de principio a fin |
+
+**Control del miércoles 9:** revisar el avance en React y TypeScript. Si no alcanza, simplificar pantallas.
 
 ## Semana 3: plan y calidad (14 a 19 dic, 30 h)
 

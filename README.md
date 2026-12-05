@@ -2,23 +2,26 @@
 
 **Execute + Security.** Simulador de incidentes para que una pyme sin experto ensaye un ataque de ransomware y termine con un plan de emergencia de una página.
 
-> **Estado:** en diseño. Las funciones descritas abajo son el alcance planificado de la versión 1 y todavía no están disponibles.
+> **Estado:** en desarrollo (semana 1 de 4 terminada). Hoy existe una pantalla que muestra el primer evento del escenario, obtenido desde una API. Lo demás de este documento es el alcance planificado de la versión 1.
 
 ## El problema
 
-Cuando ocurre un ciberataque, muchas pymes tendrían que improvisar: no está claro quién decide, a quién llamar ni cómo recuperarse. En Chile, [el 46 % de las pymes no tiene plan de ciberseguridad](https://www.trendtic.cl/2026/09/reciente-estudio-revela-que-el-46-de-las-pymes-encuestadas-en-chile-aun-no-cuenta-con-un-plan-de-ciberseguridad/).
+Cuando ocurre un ciberataque, muchas pymes tendrían que improvisar: no está claro quién decide, a quién llamar ni cómo recuperarse. En Chile, [el 46 % de las pymes según en una encuesta de Mastercard no tiene plan de ciberseguridad](https://www.trendtic.cl/2026/09/reciente-estudio-revela-que-el-46-de-las-pymes-encuestadas-en-chile-aun-no-cuenta-con-un-plan-de-ciberseguridad/).
 
 ## La propuesta
 
-Una sesión de 30 a 45 minutos, en español claro, con una sola pantalla compartida. Cualquier integrante puede facilitarla siguiendo un guion.
+Una sesión de 30 a 45 minutos, en español claro, con una sola pantalla compartida. El objetivo es que cualquier integrante pueda facilitarla siguiendo un guion.
+
+**Antes de la sesión:** ficha de emergencia (quién decide, a quién llamar y dónde están los respaldos).
+
+**Durante la sesión:**
 
 1. Preparación: roles, reglas y preguntas iniciales
-2. Ficha de emergencia: quién decide, a quién llamar y dónde están los respaldos
-3. Evento del escenario
-4. Discusión y decisión
-5. Consecuencia y siguiente evento (se repiten los pasos 3 a 5)
-6. Cierre: qué faltó en la ficha y preguntas finales
-7. Plan de una página
+2. Evento del escenario
+3. Discusión y decisión
+4. Consecuencia y siguiente evento (se repiten los pasos 2 a 4)
+5. Cierre: qué faltó en la ficha y preguntas finales
+6. Plan de una página
 
 Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: pymes chilenas sin experto que necesitan guiar la sesión por sí mismas. Es una hipótesis que aún se debe validar.
 
@@ -56,22 +59,59 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 - Integraciones con herramientas de monitoreo
 - Certificación o asesoría legal
 
-## Tecnologías previstas
+## Avance
 
-| Capa | Herramienta |
+| Elemento | Estado |
 | --- | --- |
-| Backend | Java 25 y Spring Boot 4 |
-| Interfaz | React, TypeScript y Vite |
-| Datos | PostgreSQL (Neon) y Flyway |
-| Pruebas | JUnit, Testcontainers y Playwright |
-| Integración y seguridad | GitHub Actions, CodeQL y Dependabot |
-| Despliegue | Docker en Render |
+| Ficha, escenario y guion | Escritos. Se hizo una prueba en papel con tres conocidos; las versiones actuales del escenario y guion no se han probado |
+| Bocetos, modelo de datos, decisiones y amenazas | Diseñados |
+| API y pantalla del primer evento | Implementadas, con datos fijos |
+| Base de datos, acceso, ejercicio completo, plan y demo pública | Pendientes |
 
-La versión 1 es un monolito: un servicio entrega la API y la interfaz web, y se conecta a una base de datos.
+## Documentación
+
+- [Escenario](docs/escenario.md) y [guion](docs/guion.md) (contienen consecuencias: no leer si vas a participar)
+- [Ficha de emergencia](docs/ficha-emergencia.md)
+- [Objetivos](docs/objetivos.md) y [resultados de la prueba en papel](docs/resultados-prueba-1.md)
+- [Comparación con Exercise in a Box](docs/comparacion-exercise-in-a-box.md)
+- [Bocetos en Figma](https://www.figma.com/design/6nJHzYhS7jyFQo4QJ7jvr8)
+- [Modelo de datos](docs/modelo-datos.md)
+- [Decisiones de arquitectura](docs/adr/)
+- [Modelo de amenazas STRIDE](docs/modelo-amenazas.md)
+
+## Tecnologías
+
+| Capa | Herramienta | Estado |
+| --- | --- | --- |
+| Backend | Java 25 y Spring Boot 4.1 | En uso |
+| Interfaz | React, TypeScript y Vite | En uso |
+| Datos | PostgreSQL (Neon) y Flyway | Previsto |
+| Pruebas | JUnit, Testcontainers y Playwright | Previsto, salvo la prueba inicial de arranque |
+| Integración y seguridad | GitHub Actions, CodeQL y Dependabot | Previsto |
+| Despliegue | Docker en Render | Previsto |
+
+La versión 1 será un monolito: un servicio entregará la API y la interfaz web, conectado a una base de datos.
 
 ## Cómo ejecutarlo
 
-Las instrucciones se agregarán junto con el primer código.
+Requisitos: Java 25 y Node.js 20.19+ o 22.12+. Comandos para Windows (CMD).
+
+API, en una terminal:
+
+```bat
+cd backend
+mvnw.cmd spring-boot:run
+```
+
+Interfaz, en otra terminal:
+
+```bat
+cd frontend
+npm install
+npm run dev
+```
+
+Abre la dirección que muestra Vite. La API responde en `http://localhost:8080/api/events/1`. La carpeta `practica/` contiene ejercicios de aprendizaje y no es parte de la aplicación.
 
 ## Calidad y seguridad
 
@@ -100,4 +140,4 @@ Gerzon Toro
 
 ## Licencia
 
-Por definir.
+[Apache License 2.0](LICENSE). Las guías y documentos de terceros enlazados conservan sus propias condiciones.
