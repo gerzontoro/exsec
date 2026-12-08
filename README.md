@@ -66,7 +66,8 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 | Ficha, escenario y guion | Escritos. Se hizo una prueba en papel con tres conocidos; las versiones actuales del escenario y guion no se han probado |
 | Bocetos, modelo de datos, decisiones y amenazas | Diseñados |
 | API y pantalla del primer evento | Implementadas, con datos fijos |
-| Base de datos, acceso, ejercicio completo, plan y demo pública | Pendientes |
+| Base de datos | Esquema inicial creado por migraciones y probado (aún sin uso desde la aplicación) |
+| Acceso, ejercicio completo, plan y demo pública | Pendientes |
 
 ## Documentación
 
@@ -85,8 +86,8 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 | --- | --- | --- |
 | Backend | Java 25 y Spring Boot 4.1 | En uso |
 | Interfaz | React, TypeScript y Vite | En uso |
-| Datos | PostgreSQL (Neon) y Flyway | Previsto |
-| Pruebas | JUnit, Testcontainers y Playwright | Previsto, salvo la prueba inicial de arranque |
+| Datos | PostgreSQL y Flyway | En uso: esquema inicial con migraciones. Neon, previsto para el despliegue |
+| Pruebas | JUnit, Testcontainers y Playwright | JUnit y Testcontainers en uso (arranque y migraciones). Playwright, previsto |
 | Integración y seguridad | GitHub Actions, CodeQL y Dependabot | Previsto |
 | Despliegue | Docker en Render | Previsto |
 
@@ -94,13 +95,23 @@ La versión 1 será un monolito: un servicio entregará la API y la interfaz web
 
 ## Cómo ejecutarlo
 
-Requisitos: Java 25 y Node.js 20.19+ o 22.12+. Comandos para Windows (CMD).
+Requisitos: Java 25, Node.js 20.19+ o 22.12+ y Docker Desktop (para la base local y las pruebas). Comandos para Windows (CMD).
 
 API, en una terminal:
 
 ```bat
 cd backend
+docker compose up -d
 mvnw.cmd spring-boot:run
+```
+
+`docker compose up -d` levanta un PostgreSQL local vacío. Al iniciar, Flyway aplica las migraciones de `backend/src/main/resources/db/migration` y crea las tablas. Para usar Neon, define `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` (ver `backend/.env.example`); las claves nunca se suben al repositorio.
+
+Pruebas (necesitan Docker; levantan su propia base vacía):
+
+```bat
+cd backend
+mvnw.cmd verify
 ```
 
 Interfaz, en otra terminal:
