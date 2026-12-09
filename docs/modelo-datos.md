@@ -1,6 +1,8 @@
 # Modelo de datos (EX-11)
 
-Estado: diseño. Todavía no hay base de datos ni código.
+Estado: el esquema existe como migración Flyway (`backend/src/main/resources/db/migration/V1__esquema_inicial.sql`, EX-17) y las reglas de abajo tienen pruebas en `MigrationsTest`. La aplicación todavía no lee ni escribe estas tablas.
+
+Pendiente: los valores permitidos de `status` y `current_step` se definen en EX-21; por ahora la base solo exige que tengan un valor.
 
 ```mermaid
 erDiagram

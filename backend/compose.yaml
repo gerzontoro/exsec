@@ -1,0 +1,16 @@
+# PostgreSQL local solo para desarrollo. En producción se usa Neon (ver docs/adr/0003-postgresql.md).
+# Uso: docker compose up -d   (desde la carpeta backend)
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: exsec
+      POSTGRES_USER: exsec
+      POSTGRES_PASSWORD: exsec # clave de desarrollo, no se usa fuera de este equipo
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - exsec-db:/var/lib/postgresql
+
+volumes:
+  exsec-db:
