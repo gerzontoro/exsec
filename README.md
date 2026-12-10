@@ -130,6 +130,7 @@ Abre la dirección que muestra Vite. La API responde en `http://localhost:8080/a
 - Modelo de amenazas con STRIDE
 - Pruebas automáticas sobre al menos el 70 % de la lógica del ejercicio
 - Interfaz usable con teclado y con buen contraste
+- Cada pull request ejecuta las pruebas del backend, el lint y el build del frontend, y un análisis CodeQL (Java y TypeScript); Dependabot propone actualizaciones cada semana (configuración en `.github/`)
 - En los pilotos se usan solo datos ficticios. No subas datos personales ni información confidencial a este repositorio
 
 ## Forma de trabajo
