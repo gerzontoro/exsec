@@ -42,7 +42,17 @@ class SecurityConfig {
                 // csrfCookieFlowWorksAsTheBrowserUsesIt recibió 403 con la cookie y el encabezado correctos.
                 .csrf(csrf -> {
                     csrf.csrfTokenRepository(csrfTokenRepository);
-                    csrf.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler());
+                    csrf.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler() {
+                        @Override
+                        public String resolveCsrfTokenValue(jakarta.servlet.http.HttpServletRequest request,
+                                                            org.springframework.security.web.csrf.CsrfToken token) {
+                            String resolved = super.resolveCsrfTokenValue(request, token);
+                            System.out.println("DIAG2 handler=" + getClass().getName() + " header="
+                                    + request.getHeader(token.getHeaderName()) + " resolved=" + resolved
+                                    + " expected=" + token.getToken());
+                            return resolved;
+                        }
+                    });
                 })
                 .logout(logout -> logout
                         .logoutUrl("/api/auth/logout")
