@@ -47,6 +47,10 @@ class SecurityConfig {
                         public String resolveCsrfTokenValue(jakarta.servlet.http.HttpServletRequest request,
                                                             org.springframework.security.web.csrf.CsrfToken token) {
                             String resolved = super.resolveCsrfTokenValue(request, token);
+                            System.out.println("DIAG3 tokenClass=" + token.getClass().getName() + " tokenHeaderName="
+                                    + token.getHeaderName() + " xsrfHeader=" + request.getHeader("X-XSRF-TOKEN")
+                                    + " cookies=" + java.util.Arrays.toString(request.getCookies() == null ? new jakarta.servlet.http.Cookie[0] : request.getCookies()).length()
+                                    + " method=" + request.getMethod() + " uri=" + request.getRequestURI());
                             System.out.println("DIAG2 handler=" + getClass().getName() + " header="
                                     + request.getHeader(token.getHeaderName()) + " resolved=" + resolved
                                     + " expected=" + token.getToken());
