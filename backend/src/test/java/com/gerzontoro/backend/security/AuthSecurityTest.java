@@ -33,7 +33,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  */
 @SpringBootTest(properties = {
         "exsec.facilitator.username=facilitador-prueba",
-        "exsec.facilitator.password=clave-de-prueba-1234"
+        "exsec.facilitator.password=clave-de-prueba-1234",
+        "logging.level.org.springframework.security=DEBUG"
 })
 @Import(TestcontainersConfiguration.class)
 class AuthSecurityTest {
