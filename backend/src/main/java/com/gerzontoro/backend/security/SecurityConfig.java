@@ -12,6 +12,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRepository;
 
 /**
  * Reglas de acceso (EX-20). Todo se deniega salvo lo que se permite aquí de forma explícita.
@@ -21,7 +22,7 @@ import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 class SecurityConfig {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, CsrfTokenRepository csrfTokenRepository) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
                         // Para iniciar sesión hace falta el token CSRF y poder enviar las credenciales.
@@ -36,15 +37,24 @@ class SecurityConfig {
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 // La interfaz lee la cookie XSRF-TOKEN y la devuelve en el encabezado X-XSRF-TOKEN.
                 // spa() ajusta cómo se lee el token; el repositorio de cookies se indica aparte
-                // porque spa() por sí solo no lo configura (lo comprueba csrfCookieFlowWorksAsTheBrowserUsesIt).
+                // (lo comprueba csrfCookieFlowWorksAsTheBrowserUsesIt).
                 .csrf(csrf -> {
                     csrf.spa();
-                    csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse());
+                    csrf.csrfTokenRepository(csrfTokenRepository);
                 })
                 .logout(logout -> logout
                         .logoutUrl("/api/auth/logout")
                         .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)));
         return http.build();
+    }
+
+    /**
+     * Cookie XSRF-TOKEN sin HttpOnly, para que la interfaz pueda leerla. Es un bean porque lo usan
+     * la cadena de seguridad y el endpoint /api/auth/csrf, y deben ser el mismo.
+     */
+    @Bean
+    CsrfTokenRepository csrfTokenRepository() {
+        return CookieCsrfTokenRepository.withHttpOnlyFalse();
     }
 
     /** Hash adaptativo con prefijo ({bcrypt}), para poder cambiar de algoritmo más adelante. */

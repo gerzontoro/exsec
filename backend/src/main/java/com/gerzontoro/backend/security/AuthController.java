@@ -15,7 +15,7 @@ import org.springframework.security.web.context.DelegatingSecurityContextReposit
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.RequestAttributeSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
-import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -37,12 +37,15 @@ class AuthController {
 
     private final AuthenticationManager authenticationManager;
     private final LoginAttemptLimiter limiter;
+    private final CsrfTokenRepository csrfTokenRepository;
     private final SecurityContextRepository securityContextRepository = new DelegatingSecurityContextRepository(
             new RequestAttributeSecurityContextRepository(), new HttpSessionSecurityContextRepository());
 
-    AuthController(AuthenticationManager authenticationManager, LoginAttemptLimiter limiter) {
+    AuthController(AuthenticationManager authenticationManager, LoginAttemptLimiter limiter,
+                   CsrfTokenRepository csrfTokenRepository) {
         this.authenticationManager = authenticationManager;
         this.limiter = limiter;
+        this.csrfTokenRepository = csrfTokenRepository;
     }
 
     /**
@@ -50,8 +53,11 @@ class AuthController {
      * después de cerrar sesión, porque Spring la borra al salir.
      */
     @GetMapping("/csrf")
-    ResponseEntity<Void> csrf(CsrfToken token) {
-        token.getToken(); // leerlo hace que Spring escriba la cookie
+    ResponseEntity<Void> csrf(HttpServletRequest request, HttpServletResponse response) {
+        // Se escribe a mano: leer el token diferido de Spring no escribía la cookie en las pruebas.
+        if (csrfTokenRepository.loadToken(request) == null) {
+            csrfTokenRepository.saveToken(csrfTokenRepository.generateToken(request), request, response);
+        }
         return ResponseEntity.noContent().build();
     }
 
