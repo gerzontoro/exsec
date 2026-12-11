@@ -54,7 +54,7 @@ class AuthController {
      */
     @GetMapping("/csrf")
     ResponseEntity<Void> csrf(HttpServletRequest request, HttpServletResponse response) {
-        // Se escribe a mano: leer el token diferido de Spring no escribía la cookie en las pruebas.
+        // Se escribe a mano para no depender de la carga diferida del token de Spring.
         if (csrfTokenRepository.loadToken(request) == null) {
             csrfTokenRepository.saveToken(csrfTokenRepository.generateToken(request), request, response);
         }

@@ -18,9 +18,10 @@ import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
+import java.util.UUID;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -33,8 +34,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  */
 @SpringBootTest(properties = {
         "exsec.facilitator.username=facilitador-prueba",
-        "exsec.facilitator.password=clave-de-prueba-1234",
-        "logging.level.org.springframework.security=DEBUG"
+        "exsec.facilitator.password=clave-de-prueba-1234"
 })
 @Import(TestcontainersConfiguration.class)
 class AuthSecurityTest {
@@ -50,9 +50,6 @@ class AuthSecurityTest {
 
     @Autowired
     PasswordEncoder encoder;
-
-    @Autowired
-    org.springframework.security.web.csrf.CsrfTokenRepository csrfRepo;
 
     MockMvc mvc;
 
@@ -74,12 +71,26 @@ class AuthSecurityTest {
         };
     }
 
+    /**
+     * Cookie y encabezado con el mismo token, como los envía el navegador. No se usa el atajo csrf()
+     * de spring-security-test: reemplaza para siempre el repositorio de tokens del filtro compartido
+     * y contaminaría a las pruebas que usan la cookie real.
+     */
+    private static RequestPostProcessor csrfPair() {
+        String token = UUID.randomUUID().toString();
+        return request -> {
+            request.setCookies(new Cookie("XSRF-TOKEN", token));
+            request.addHeader("X-XSRF-TOKEN", token);
+            return request;
+        };
+    }
+
     private static String json(String username, String password) {
         return "{\"username\":\"" + username + "\",\"password\":\"" + password + "\"}";
     }
 
     private MvcResult login(String username, String password, String address) throws Exception {
-        return mvc.perform(post("/api/auth/login").with(csrf()).with(from(address))
+        return mvc.perform(post("/api/auth/login").with(csrfPair()).with(from(address))
                         .contentType(MediaType.APPLICATION_JSON).content(json(username, password)))
                 .andReturn();
     }
@@ -100,7 +111,7 @@ class AuthSecurityTest {
     @Test
     void anonymousCannotReachAnyApiPath() throws Exception {
         mvc.perform(get("/api/ejercicios")).andExpect(status().isUnauthorized());
-        mvc.perform(post("/api/ejercicios").with(csrf())).andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/ejercicios").with(csrfPair())).andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -158,7 +169,7 @@ class AuthSecurityTest {
     void sessionIdChangesWhenLoggingIn() throws Exception {
         MockHttpSession before = new MockHttpSession(null, "sesion-antes-de-entrar");
 
-        MvcResult result = mvc.perform(post("/api/auth/login").with(csrf()).with(from("10.0.0.5"))
+        MvcResult result = mvc.perform(post("/api/auth/login").with(csrfPair()).with(from("10.0.0.5"))
                         .session(before)
                         .contentType(MediaType.APPLICATION_JSON).content(json(USER, PASSWORD)))
                 .andExpect(status().isOk())
@@ -171,7 +182,7 @@ class AuthSecurityTest {
     void logoutEndsTheSession() throws Exception {
         MockHttpSession session = loggedInSession("10.0.0.6");
 
-        mvc.perform(post("/api/auth/logout").with(csrf()).session(session))
+        mvc.perform(post("/api/auth/logout").with(csrfPair()).session(session))
                 .andExpect(status().isNoContent());
 
         mvc.perform(get("/api/events/1").session(session)).andExpect(status().isUnauthorized());
@@ -215,7 +226,6 @@ class AuthSecurityTest {
     @Test
     void csrfCookieFlowWorksAsTheBrowserUsesIt() throws Exception {
         MvcResult token = mvc.perform(get("/api/auth/csrf"))
-                .andDo(org.springframework.test.web.servlet.result.MockMvcResultHandlers.print())
                 .andExpect(status().isNoContent())
                 .andReturn();
         Cookie issued = token.getResponse().getCookie("XSRF-TOKEN");
@@ -225,16 +235,9 @@ class AuthSecurityTest {
         assertThat(issued.isHttpOnly()).isFalse(); // la interfaz debe poder leerla
         String value = issued.getValue();
 
-        org.springframework.mock.web.MockHttpServletRequest probe = new org.springframework.mock.web.MockHttpServletRequest();
-        probe.setCookies(new Cookie("XSRF-TOKEN", value));
-        org.springframework.security.web.csrf.CsrfToken loaded = csrfRepo.loadToken(probe);
-        System.out.println("DIAG repo=" + csrfRepo.getClass().getName() + " header=" + loaded.getHeaderName()
-                + " param=" + loaded.getParameterName() + " token=" + loaded.getToken() + " cookieValue=" + value);
-
         mvc.perform(post("/api/auth/login").with(from("10.0.0.11"))
                         .cookie(new Cookie("XSRF-TOKEN", value)).header("X-XSRF-TOKEN", value)
                         .contentType(MediaType.APPLICATION_JSON).content(json(USER, PASSWORD)))
-                .andDo(org.springframework.test.web.servlet.result.MockMvcResultHandlers.print())
                 .andExpect(status().isOk());
 
         mvc.perform(post("/api/auth/login").with(from("10.0.0.12"))

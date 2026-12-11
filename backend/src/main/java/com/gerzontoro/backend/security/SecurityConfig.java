@@ -38,25 +38,10 @@ class SecurityConfig {
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 // La interfaz lee la cookie XSRF-TOKEN y la devuelve tal cual en el encabezado X-XSRF-TOKEN.
                 // Se usa el manejador "plano" porque el token nunca se incrusta en HTML, donde la
-                // codificación XOR contra BREACH sí importaría. csrf.spa() no bastó: la prueba
-                // csrfCookieFlowWorksAsTheBrowserUsesIt recibió 403 con la cookie y el encabezado correctos.
+                // codificación XOR contra BREACH sí importaría.
                 .csrf(csrf -> {
                     csrf.csrfTokenRepository(csrfTokenRepository);
-                    csrf.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler() {
-                        @Override
-                        public String resolveCsrfTokenValue(jakarta.servlet.http.HttpServletRequest request,
-                                                            org.springframework.security.web.csrf.CsrfToken token) {
-                            String resolved = super.resolveCsrfTokenValue(request, token);
-                            System.out.println("DIAG3 tokenClass=" + token.getClass().getName() + " tokenHeaderName="
-                                    + token.getHeaderName() + " xsrfHeader=" + request.getHeader("X-XSRF-TOKEN")
-                                    + " cookies=" + java.util.Arrays.toString(request.getCookies() == null ? new jakarta.servlet.http.Cookie[0] : request.getCookies()).length()
-                                    + " method=" + request.getMethod() + " uri=" + request.getRequestURI());
-                            System.out.println("DIAG2 handler=" + getClass().getName() + " header="
-                                    + request.getHeader(token.getHeaderName()) + " resolved=" + resolved
-                                    + " expected=" + token.getToken());
-                            return resolved;
-                        }
-                    });
+                    csrf.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler());
                 })
                 .logout(logout -> logout
                         .logoutUrl("/api/auth/logout")
