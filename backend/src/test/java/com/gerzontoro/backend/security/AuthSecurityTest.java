@@ -24,7 +24,6 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.cookie;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -213,10 +212,13 @@ class AuthSecurityTest {
     void csrfCookieFlowWorksAsTheBrowserUsesIt() throws Exception {
         MvcResult token = mvc.perform(get("/api/auth/csrf"))
                 .andExpect(status().isNoContent())
-                .andExpect(cookie().exists("XSRF-TOKEN"))
-                .andExpect(cookie().httpOnly("XSRF-TOKEN", false)) // la interfaz debe poder leerla
                 .andReturn();
-        String value = token.getResponse().getCookie("XSRF-TOKEN").getValue();
+        Cookie issued = token.getResponse().getCookie("XSRF-TOKEN");
+        assertThat(issued)
+                .as("cabeceras de la respuesta: %s", token.getResponse().getHeaderNames())
+                .isNotNull();
+        assertThat(issued.isHttpOnly()).isFalse(); // la interfaz debe poder leerla
+        String value = issued.getValue();
 
         mvc.perform(post("/api/auth/login").with(from("10.0.0.11"))
                         .cookie(new Cookie("XSRF-TOKEN", value)).header("X-XSRF-TOKEN", value)

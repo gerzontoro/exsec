@@ -11,6 +11,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 /**
  * Reglas de acceso (EX-20). Todo se deniega salvo lo que se permite aquí de forma explícita.
@@ -33,8 +34,13 @@ class SecurityConfig {
                 // La API responde 401 (no redirige a una página de login).
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
-                // Cookie XSRF-TOKEN legible por la interfaz, que la devuelve en el encabezado X-XSRF-TOKEN.
-                .csrf(csrf -> csrf.spa())
+                // La interfaz lee la cookie XSRF-TOKEN y la devuelve en el encabezado X-XSRF-TOKEN.
+                // spa() ajusta cómo se lee el token; el repositorio de cookies se indica aparte
+                // porque spa() por sí solo no lo configura (lo comprueba csrfCookieFlowWorksAsTheBrowserUsesIt).
+                .csrf(csrf -> {
+                    csrf.spa();
+                    csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse());
+                })
                 .logout(logout -> logout
                         .logoutUrl("/api/auth/logout")
                         .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)));
