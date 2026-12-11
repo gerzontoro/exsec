@@ -51,6 +51,9 @@ class AuthSecurityTest {
     @Autowired
     PasswordEncoder encoder;
 
+    @Autowired
+    org.springframework.security.web.csrf.CsrfTokenRepository csrfRepo;
+
     MockMvc mvc;
 
     @BeforeEach
@@ -221,6 +224,12 @@ class AuthSecurityTest {
                 .isNotNull();
         assertThat(issued.isHttpOnly()).isFalse(); // la interfaz debe poder leerla
         String value = issued.getValue();
+
+        org.springframework.mock.web.MockHttpServletRequest probe = new org.springframework.mock.web.MockHttpServletRequest();
+        probe.setCookies(new Cookie("XSRF-TOKEN", value));
+        org.springframework.security.web.csrf.CsrfToken loaded = csrfRepo.loadToken(probe);
+        System.out.println("DIAG repo=" + csrfRepo.getClass().getName() + " header=" + loaded.getHeaderName()
+                + " param=" + loaded.getParameterName() + " token=" + loaded.getToken() + " cookieValue=" + value);
 
         mvc.perform(post("/api/auth/login").with(from("10.0.0.11"))
                         .cookie(new Cookie("XSRF-TOKEN", value)).header("X-XSRF-TOKEN", value)
