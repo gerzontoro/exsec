@@ -212,6 +212,7 @@ class AuthSecurityTest {
     @Test
     void csrfCookieFlowWorksAsTheBrowserUsesIt() throws Exception {
         MvcResult token = mvc.perform(get("/api/auth/csrf"))
+                .andDo(org.springframework.test.web.servlet.result.MockMvcResultHandlers.print())
                 .andExpect(status().isNoContent())
                 .andReturn();
         Cookie issued = token.getResponse().getCookie("XSRF-TOKEN");
@@ -224,6 +225,7 @@ class AuthSecurityTest {
         mvc.perform(post("/api/auth/login").with(from("10.0.0.11"))
                         .cookie(new Cookie("XSRF-TOKEN", value)).header("X-XSRF-TOKEN", value)
                         .contentType(MediaType.APPLICATION_JSON).content(json(USER, PASSWORD)))
+                .andDo(org.springframework.test.web.servlet.result.MockMvcResultHandlers.print())
                 .andExpect(status().isOk());
 
         mvc.perform(post("/api/auth/login").with(from("10.0.0.12"))
