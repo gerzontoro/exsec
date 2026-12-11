@@ -2,7 +2,7 @@
 
 Fecha: 5 de diciembre de 2026. Alcance: diseño de la versión 1.
 
-**Estado actual:** existe una API de solo lectura (`GET /api/events/{number}`) sin autenticación y una pantalla que la consume. No hay base de datos, inicio de sesión ni despliegue. Salvo que se indique, las respuestas de este documento están **planificadas, no implementadas ni probadas**.
+**Estado actual (9 de diciembre de 2026):** hay una API de solo lectura (`GET /api/events/{number}`), una base PostgreSQL con migraciones (EX-17), integración continua y análisis CodeQL (EX-18), y desde EX-20 el acceso del facilitador con sesión. No hay despliegue. Salvo donde la sección "Estado tras EX-20" indique otra cosa, las respuestas de este documento están **planificadas, no implementadas ni probadas**.
 
 ## Qué se protege
 
@@ -54,9 +54,22 @@ La prioridad es una estimación según daño y probabilidad.
 | A13 | Elevación de privilegios | Usar la API sin iniciar sesión | Alta | Mitigar: denegar por defecto y probarlo automáticamente | EX-20, EX-29 |
 | A14 | Elevación de privilegios | Un fallo da control amplio sobre el contenedor o la base | Media | Mitigar: contenedor sin usuario root y usuario de base con permisos mínimos | EX-17, EX-19 |
 
+## Estado tras EX-20
+
+Cada fila indica qué está probado y qué no. "Probado" significa que lo comprueba una prueba automática que pasa en la integración continua (`AuthSecurityTest` y `LoginAttemptLimiterTest`).
+
+| ID | Estado | Evidencia y pendiente |
+| --- | --- | --- |
+| A1 | Mitigada, con un límite conocido | Probado: clave guardada con hash bcrypt, mensaje y respuesta idénticos si falla el usuario o la clave, bloqueo (429) tras 5 fallos desde una dirección, rechazo de credenciales demasiado largas. Límite: no frena un ataque repartido entre muchas direcciones. Pendiente en EX-19: detrás de Render hay que activar `server.forward-headers-strategy=native` para distinguir direcciones. |
+| A2 | Parcial | Probado: el id de sesión cambia al entrar y cerrar sesión la invalida. Configurado pero **no probado**: cookie `HttpOnly`, `Secure`, `SameSite=Strict` y expiración de 60 minutos (`application.properties`); las pruebas no pasan por el contenedor web. Verificar en la URL pública (EX-19) y en EX-30. |
+| A3 | Mitigada | Probado: sin token CSRF responde 403, con cookie y encabezado iguales funciona, con encabezado distinto responde 403. |
+| A11 | Parcial | Probado: el login no revela si existe el usuario. Pendiente: revisar que los registros no incluyan claves ni contenido de la ficha (EX-30). |
+| A12 | Parcial | Solo el límite de intentos del login. Sin límite de tamaño ni de frecuencia en el resto de la API. |
+| A13 | Mitigada | Probado: sin sesión, `/api/**` responde 401 (incluidas rutas que no existen) y cualquier otra ruta se deniega por defecto. |
+
 ## Condición antes de publicar
 
-No desplegar datos de ejercicios en una URL pública sin el acceso protegido. EX-19 (despliegue) está antes que EX-20 (acceso): hasta terminar EX-20, la demo publica solo el evento ficticio de lectura.
+No desplegar datos de ejercicios en una URL pública sin el acceso protegido. En el backlog, EX-20 (acceso) va antes que EX-19 (despliegue), así que la primera demo pública ya nace con el acceso protegido. Antes de publicar hay que cumplir lo pendiente de A1 y A2 en la tabla anterior.
 
 ## Revisión
 
