@@ -67,7 +67,8 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 | Bocetos, modelo de datos, decisiones y amenazas | Diseñados |
 | API y pantalla del primer evento | Implementadas, con datos fijos |
 | Base de datos | Esquema inicial creado por migraciones y probado (aún sin uso desde la aplicación) |
-| Acceso, ejercicio completo, plan y demo pública | Pendientes |
+| Acceso del facilitador | Inicio de sesión, cierre, protección CSRF y bloqueo por intentos, con pruebas automáticas. Las cookies de sesión aún no se verifican en un despliegue real |
+| Ejercicio completo, plan y demo pública | Pendientes |
 
 ## Documentación
 
@@ -107,6 +108,16 @@ mvnw.cmd spring-boot:run
 
 `docker compose up -d` levanta un PostgreSQL local vacío. Al iniciar, Flyway aplica las migraciones de `backend/src/main/resources/db/migration` y crea las tablas. Para usar Neon, define `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` (ver `backend/.env.example`); las claves nunca se suben al repositorio.
 
+**Cuenta del facilitador.** Antes de iniciar la API define estas variables (la clave debe tener entre 12 y 72 bytes; inventa una para uso local, nunca la subas al repositorio). Sin ellas la API arranca, pero nadie puede ingresar:
+
+```bat
+set EXSEC_FACILITATOR_USERNAME=facilitador
+set EXSEC_FACILITATOR_PASSWORD=una-clave-larga-de-prueba
+mvnw.cmd spring-boot:run
+```
+
+En PowerShell: `$env:EXSEC_FACILITATOR_USERNAME="facilitador"` y `$env:EXSEC_FACILITATOR_PASSWORD="una-clave-larga-de-prueba"`. Si cambias la clave y reinicias, se actualiza. La decisión está en [ADR 0004](docs/adr/0004-autenticacion.md).
+
 Pruebas (necesitan Docker; levantan su propia base vacía):
 
 ```bat
@@ -122,7 +133,7 @@ npm install
 npm run dev
 ```
 
-Abre la dirección que muestra Vite. La API responde en `http://localhost:8080/api/events/1`. La carpeta `practica/` contiene ejercicios de aprendizaje y no es parte de la aplicación.
+Abre la dirección que muestra Vite. Ingresa con la cuenta de arriba. La API protegida responde en `http://localhost:8080/api/events/1` solo con sesión. La carpeta `practica/` contiene ejercicios de aprendizaje y no es parte de la aplicación.
 
 ## Calidad y seguridad
 
