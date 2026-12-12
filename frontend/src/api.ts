@@ -20,10 +20,18 @@ async function csrfToken(): Promise<string> {
 }
 
 /** Las solicitudes que cambian datos deben llevar el token CSRF en un encabezado. */
-export async function postJson(path: string, body?: unknown): Promise<Response> {
+export function postJson(path: string, body?: unknown): Promise<Response> {
+  return sendJson('POST', path, body)
+}
+
+export function putJson(path: string, body: unknown): Promise<Response> {
+  return sendJson('PUT', path, body)
+}
+
+async function sendJson(method: 'POST' | 'PUT', path: string, body?: unknown): Promise<Response> {
   const token = await csrfToken()
   return fetch(path, {
-    method: 'POST',
+    method,
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json', [CSRF_HEADER]: token },
     body: body === undefined ? undefined : JSON.stringify(body),

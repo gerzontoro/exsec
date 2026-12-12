@@ -1,13 +1,16 @@
 # Modelo de datos (EX-11)
 
-Estado: el esquema existe como migración Flyway (`backend/src/main/resources/db/migration/V1__esquema_inicial.sql`, EX-17) y las reglas de abajo tienen pruebas en `MigrationsTest`. La aplicación escribe `exercise` y `participant` al iniciar un ejercicio (EX-21); las demás tablas, salvo `facilitator`, todavía no se usan.
+Estado: el esquema existe como migración Flyway (`backend/src/main/resources/db/migration/V1__esquema_inicial.sql`, EX-17) y las reglas de abajo tienen pruebas en `MigrationsTest`. La aplicación escribe `exercise` y `participant` al iniciar un ejercicio (EX-21) y `sheet_answer` al guardar la ficha (EX-22); `decision`, `survey_answer` y `plan_task` todavía no se usan.
 
 Valores definidos en EX-21 (la base solo exige que tengan un valor; los controla la aplicación):
 
 | Campo | Valores actuales | Significado |
 | --- | --- | --- |
 | `status` | `IN_PROGRESS` | Ejercicio iniciado con los tres roles |
-| `current_step` | `SHEET` | Lo que sigue es la ficha de emergencia (EX-22) |
+| `current_step` | `SHEET` | Lo que sigue es la ficha de emergencia |
+| `current_step` | `EVENTS` | La ficha está guardada; siguen los eventos (EX-23) |
+
+`sheet_answer` guarda las 19 filas de [ficha-emergencia.md](./ficha-emergencia.md), una por clave (`SheetService.FIELDS`). Cada contacto es un solo texto con nombre y teléfono. Un valor `null` es un dato pendiente.
 
 Los demás pasos y el estado de término se agregan en la tarea que los use.
 

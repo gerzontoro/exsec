@@ -86,6 +86,14 @@ Primera ruta que guarda datos: `POST /api/exercises`. La comprueban `ExerciseApi
 | A4 | Parcial | Probado: el servidor rechaza roles faltantes o desconocidos y, si falla el guardado, no queda un ejercicio a medias. Pendiente: validar eventos, decisiones y tareas (EX-23, EX-24). |
 | A12 | Parcial | Sigue sin límite: con sesión se pueden crear ejercicios sin tope. Aceptado en la versión 1 porque hay una sola cuenta. |
 
+## Estado tras EX-22 (12 de diciembre de 2026)
+
+| ID | Estado | Evidencia y pendiente |
+| --- | --- | --- |
+| A5 | Parcial | Probado (`SheetApiTest`): campos desconocidos, carácter nulo y textos de más de 500 caracteres se rechazan. Las consultas son parametrizadas y React escapa el texto, sin `dangerouslySetInnerHTML`; no hay una prueba específica de XSS. |
+| A10 | Mitigada en parte | La pantalla pide usar solo datos ficticios y no anotar contraseñas. No se puede impedir que alguien escriba datos reales. |
+| A13 | Mitigada | Probado: un facilitador no puede escribir la ficha de un ejercicio de otro (404). |
+
 ## Condición antes de publicar
 
 No desplegar datos de ejercicios en una URL pública sin el acceso protegido. En el backlog, EX-20 (acceso) va antes que EX-19 (despliegue), así que la primera demo pública ya nace con el acceso protegido. Lo pendiente de A1 y A2 se comprobó a mano en la URL pública el 12 de diciembre (ver la tabla anterior para lo que sigue sin confirmar).

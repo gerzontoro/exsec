@@ -5,6 +5,9 @@ import { EventScreen } from './EventScreen'
 import type { ScenarioEvent } from './event'
 import type { Exercise } from './exercise'
 import { LoginScreen } from './LoginScreen'
+import { pendingLabel } from './sheet'
+import type { SheetAnswers } from './sheet'
+import { SheetScreen } from './SheetScreen'
 import { StartExerciseScreen } from './StartExerciseScreen'
 
 type Session = { status: 'loading' } | { status: 'anonymous' } | { status: 'active'; info: SessionInfo }
@@ -54,15 +57,41 @@ export default function App() {
 
 type ExerciseFlowProps = { onSessionExpired: () => void }
 
-/** Primero se asignan los roles (EX-21); la ficha (EX-22) irá antes del primer evento. */
+/** Orden del ejercicio: roles (EX-21), ficha de emergencia (EX-22) y eventos. */
 function ExerciseFlow({ onSessionExpired }: ExerciseFlowProps) {
   const [exercise, setExercise] = useState<Exercise | null>(null)
+  const [answers, setAnswers] = useState<SheetAnswers>({})
+  const [pendingCount, setPendingCount] = useState<number | null>(null)
+  const [editingSheet, setEditingSheet] = useState(true)
 
   if (!exercise) return <StartExerciseScreen onStarted={setExercise} onSessionExpired={onSessionExpired} />
+
+  // Al editar la ficha, el evento solo se oculta para no perder la opción marcada.
   return (
     <>
-      <p role="status">Ejercicio {exercise.id} iniciado con los tres roles.</p>
-      <EventLoader onSessionExpired={onSessionExpired} />
+      {editingSheet && (
+        <SheetScreen
+          exerciseId={exercise.id}
+          initialAnswers={answers}
+          onSaved={(saved, pending) => {
+            setAnswers(saved)
+            setPendingCount(pending.length)
+            setEditingSheet(false)
+          }}
+          onSessionExpired={onSessionExpired}
+        />
+      )}
+      {pendingCount !== null && (
+        <div hidden={editingSheet}>
+          <p role="status">
+            Ejercicio {exercise.id}: ficha guardada. {pendingLabel(pendingCount)}.{' '}
+            <button type="button" onClick={() => setEditingSheet(true)}>
+              Editar la ficha
+            </button>
+          </p>
+          <EventLoader onSessionExpired={onSessionExpired} />
+        </div>
+      )}
     </>
   )
 }
