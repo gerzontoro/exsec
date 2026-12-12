@@ -51,3 +51,65 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+
+  # EX-19b: construye la imagen de producción y la prueba contra un PostgreSQL real.
+  contenedor:
+    name: Contenedor (imagen y humo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: exsec
+          POSTGRES_PASSWORD: exsec-ci
+          POSTGRES_DB: exsec
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U exsec"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Construir la imagen
+        run: docker build -t exsec:ci .
+      - name: Ejecutar el contenedor
+        # Datos ficticios solo para este trabajo. --network host permite alcanzar el PostgreSQL del servicio.
+        run: |
+          docker run -d --name exsec --network host \
+            -e PORT=8080 \
+            -e DB_URL=jdbc:postgresql://localhost:5432/exsec \
+            -e DB_USERNAME=exsec \
+            -e DB_PASSWORD=exsec-ci \
+            -e EXSEC_FACILITATOR_USERNAME=facilitador-ci \
+            -e EXSEC_FACILITATOR_PASSWORD=clave-de-prueba-ci-1234 \
+            exsec:ci
+      - name: Esperar a que responda
+        run: |
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/ || true)
+            if [ "$code" = "200" ]; then echo "Listo tras ${i} intentos"; exit 0; fi
+            sleep 3
+          done
+          echo "No respondió a tiempo"; docker logs exsec; exit 1
+      - name: Comprobar acceso
+        run: |
+          set -e
+          check() { # descripción, URL, código esperado
+            got=$(curl -s -o /dev/null -w '%{http_code}' "$2")
+            echo "$1: $got (esperado $3)"
+            [ "$got" = "$3" ] || { docker logs exsec; exit 1; }
+          }
+          check "La interfaz carga sin sesión" http://localhost:8080/ 200
+          check "La API exige sesión" http://localhost:8080/api/events/1 401
+          check "Otras rutas siguen denegadas" http://localhost:8080/actuator/env 401
+      - name: Comprobar que no corre como root
+        run: |
+          user=$(docker exec exsec id -u)
+          echo "uid del proceso: $user"
+          [ "$user" != "0" ]
+      - name: Registros del contenedor
+        if: always()
+        run: docker logs exsec

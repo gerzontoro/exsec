@@ -1,0 +1,13 @@
+# Nada de esto debe entrar a la imagen ni al contexto de construcción.
+.git
+.github
+**/node_modules
+**/target
+frontend/dist
+practica
+docs
+scripts
+*.md
+**/.env
+**/.env.*
+!**/.env.example
