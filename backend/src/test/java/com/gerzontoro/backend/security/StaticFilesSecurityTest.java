@@ -56,7 +56,7 @@ class StaticFilesSecurityTest {
 
     @Test
     void theApiStillRequiresASession() throws Exception {
-        mvc.perform(get("/api/events/1")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/exercises/1/state")).andExpect(status().isUnauthorized());
     }
 
     @Test

@@ -105,7 +105,7 @@ class AuthSecurityTest {
 
     @Test
     void anonymousCannotReadEvents() throws Exception {
-        mvc.perform(get("/api/events/1")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/exercises/1/state")).andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -130,9 +130,6 @@ class AuthSecurityTest {
     void loginGivesAccessToTheApi() throws Exception {
         MockHttpSession session = loggedInSession("10.0.0.1");
 
-        mvc.perform(get("/api/events/1").session(session))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.number").value(1));
         mvc.perform(get("/api/auth/me").session(session))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.username").value(USER));
@@ -155,7 +152,7 @@ class AuthSecurityTest {
         MvcResult failed = login(USER, "otra-clave-incorrecta", "10.0.0.3");
         MockHttpSession session = (MockHttpSession) failed.getRequest().getSession(false);
 
-        mvc.perform(get("/api/events/1").session(session == null ? new MockHttpSession() : session))
+        mvc.perform(get("/api/auth/me").session(session == null ? new MockHttpSession() : session))
                 .andExpect(status().isUnauthorized());
     }
 
@@ -185,7 +182,7 @@ class AuthSecurityTest {
         mvc.perform(post("/api/auth/logout").with(csrfPair()).session(session))
                 .andExpect(status().isNoContent());
 
-        mvc.perform(get("/api/events/1").session(session)).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/auth/me").session(session)).andExpect(status().isUnauthorized());
     }
 
     // --- Bloqueo por intentos (A1) ---
@@ -220,7 +217,7 @@ class AuthSecurityTest {
         mvc.perform(post("/api/auth/logout").session(session)).andExpect(status().isForbidden());
 
         // La sesión sigue abierta: el POST rechazado no la cerró.
-        mvc.perform(get("/api/events/1").session(session)).andExpect(status().isOk());
+        mvc.perform(get("/api/auth/me").session(session)).andExpect(status().isOk());
     }
 
     @Test

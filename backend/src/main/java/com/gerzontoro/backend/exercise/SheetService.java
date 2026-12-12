@@ -14,7 +14,6 @@ import java.util.Optional;
 class SheetService {
 
     static final String STEP_EVENTS = "EVENTS";
-    static final int MAX_VALUE_LENGTH = 500;
     private static final String NOT_DEFINED = "NO DEFINIDO";
 
     /** Las 19 filas de docs/ficha-emergencia.md. La del CSIRT es fija y no se guarda. */
@@ -31,22 +30,21 @@ class SheetService {
         this.jdbc = jdbc;
     }
 
-    /** Solo campos conocidos, sin caracteres nulos (PostgreSQL no los admite) y de largo limitado. */
+    /** Solo campos conocidos, con texto válido. */
     static boolean isValid(Map<String, String> answers) {
-        return answers.entrySet().stream().allMatch(answer -> FIELDS.contains(answer.getKey())
-                && (answer.getValue() == null || (answer.getValue().indexOf('\0') < 0
-                && trim(answer.getValue()).length() <= MAX_VALUE_LENGTH)));
+        return answers.entrySet().stream()
+                .allMatch(answer -> FIELDS.contains(answer.getKey()) && Text.isValid(answer.getValue()));
     }
 
     /**
-     * Reemplaza la ficha completa y deja el ejercicio listo para los eventos.
+     * Reemplaza la ficha completa. La primera vez deja el ejercicio listo para los eventos.
      * Devuelve los campos pendientes, o vacío si el ejercicio no existe o es de otro facilitador.
      */
     @Transactional
     public Optional<List<String>> save(long exerciseId, String username, Map<String, String> answers) {
         // Primero se actualiza el ejercicio: comprueba el dueño y ordena dos guardados simultáneos.
         int owned = jdbc.update("""
-                update exercise set current_step = ?
+                update exercise set current_step = case when current_step = 'SHEET' then ? else current_step end
                 where id = ? and facilitator_id = (select id from facilitator where username = ?)
                 """, STEP_EVENTS, exerciseId, username);
         if (owned == 0) {
@@ -67,28 +65,11 @@ class SheetService {
         return Optional.of(pending);
     }
 
-    /** Recorta como la pantalla: también los espacios no separables, que strip() deja. */
-    private static String trim(String value) {
-        int start = 0;
-        int end = value.length();
-        while (start < end && isBlank(value.charAt(start))) {
-            start++;
-        }
-        while (end > start && isBlank(value.charAt(end - 1))) {
-            end--;
-        }
-        return value.substring(start, end);
-    }
-
-    private static boolean isBlank(char c) {
-        return Character.isWhitespace(c) || Character.isSpaceChar(c) || c == '\uFEFF';
-    }
-
     private static String normalize(String value) {
         if (value == null) {
             return null;
         }
-        String text = trim(value);
+        String text = Text.trim(value);
         return text.isEmpty() || text.equalsIgnoreCase(NOT_DEFINED) ? null : text;
     }
 }
