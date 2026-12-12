@@ -111,7 +111,7 @@ mvnw.cmd spring-boot:run
 
 `docker compose up -d` levanta un PostgreSQL local vacío. Al iniciar, Flyway aplica las migraciones de `backend/src/main/resources/db/migration` y crea las tablas. Para usar Neon, define `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` (ver `backend/.env.example`); las claves nunca se suben al repositorio.
 
-**Cuenta del facilitador.** Antes de iniciar la API define estas variables (la clave debe tener entre 12 y 72 bytes; inventa una para uso local, nunca la subas al repositorio). Sin ellas la API arranca, pero nadie puede ingresar:
+**Cuenta del facilitador.** Antes de iniciar la API define estas variables (la clave debe tener entre 12 y 72 bytes; inventa una para uso local). Sin ellas la API arranca, pero nadie puede ingresar:
 
 ```bat
 set EXSEC_FACILITATOR_USERNAME=facilitador
