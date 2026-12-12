@@ -2,6 +2,7 @@ package com.gerzontoro.backend.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -31,7 +32,12 @@ class SecurityConfig {
                         // Respuestas de error (por ejemplo, un 404 de la API para un usuario con sesión).
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/**").authenticated()
-                        // Cualquier otra ruta queda denegada. EX-19 abrirá los archivos de la interfaz.
+                        // Archivos públicos de la interfaz (EX-19). La pantalla de ingreso debe poder
+                        // cargarse sin sesión; los datos siguen detrás de /api/**. Se listan uno a uno
+                        // para no abrir por accidente otros archivos que lleguen a /static.
+                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/favicon.svg", "/icons.svg",
+                                "/assets/**").permitAll()
+                        // Cualquier otra ruta queda denegada.
                         .anyRequest().denyAll())
                 // La API responde 401 (no redirige a una página de login).
                 .exceptionHandling(errors -> errors

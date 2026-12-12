@@ -2,7 +2,9 @@
 
 **Execute + Security.** Simulador de incidentes para que una pyme sin experto ensaye un ataque de ransomware y termine con un plan de emergencia de una página.
 
-> **Estado:** en desarrollo (semana 1 de 4 terminada). Hoy existe una pantalla que muestra el primer evento del escenario, obtenido desde una API. Lo demás de este documento es el alcance planificado de la versión 1.
+> **Estado:** en desarrollo (semana 2 de 4 en curso). Hoy hay una demo desplegada en [exsec.onrender.com](https://exsec.onrender.com) con acceso protegido que muestra el primer evento del escenario, con datos fijos. Lo demás de este documento es el alcance planificado de la versión 1.
+>
+> **Demo gratuita:** si lleva 15 minutos sin uso se suspende y la primera visita tarda cerca de un minuto en responder. Necesita una cuenta de facilitador, que no es pública.
 
 ## El problema
 
@@ -67,8 +69,9 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 | Bocetos, modelo de datos, decisiones y amenazas | Diseñados |
 | API y pantalla del primer evento | Implementadas, con datos fijos |
 | Base de datos | Esquema inicial creado por migraciones y probado (aún sin uso desde la aplicación) |
-| Acceso del facilitador | Inicio de sesión, cierre, protección CSRF y bloqueo por intentos, con pruebas automáticas. Las cookies de sesión aún no se verifican en un despliegue real |
-| Ejercicio completo, plan y demo pública | Pendientes |
+| Acceso del facilitador | Inicio de sesión, cierre, protección CSRF y bloqueo por intentos, con pruebas automáticas. Las banderas de la cookie de sesión (`HttpOnly`, `Secure`, `SameSite=Strict`) se comprobaron a mano en la URL pública |
+| Despliegue | Imagen Docker construida y probada en el CI; servicio en Render conectado a Neon, con migraciones aplicadas ([ADR 0005](docs/adr/0005-despliegue.md)). Verificado a mano en la URL pública: arranca, rechaza clave incorrecta, deja entrar con la correcta y la cookie de sesión sale con las banderas esperadas |
+| Ejercicio completo y plan | Pendientes |
 
 ## Documentación
 
@@ -85,12 +88,12 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 
 | Capa | Herramienta | Estado |
 | --- | --- | --- |
-| Backend | Java 25 y Spring Boot 4.1 | En uso |
+| Backend | Java 25 y Spring Boot 4.2 | En uso |
 | Interfaz | React, TypeScript y Vite | En uso |
-| Datos | PostgreSQL y Flyway | En uso: esquema inicial con migraciones. Neon, previsto para el despliegue |
+| Datos | PostgreSQL y Flyway | En uso: esquema inicial con migraciones, aplicado en Neon (plan gratuito) |
 | Pruebas | JUnit, Testcontainers y Playwright | JUnit y Testcontainers en uso (arranque y migraciones). Playwright, previsto |
-| Integración y seguridad | GitHub Actions, CodeQL y Dependabot | Previsto |
-| Despliegue | Docker en Render | Previsto |
+| Integración y seguridad | GitHub Actions, CodeQL y Dependabot | En uso (EX-18) |
+| Despliegue | Docker en Render | En uso (EX-19, plan gratuito) |
 
 La versión 1 será un monolito: un servicio entregará la API y la interfaz web, conectado a una base de datos.
 
@@ -117,6 +120,15 @@ mvnw.cmd spring-boot:run
 ```
 
 En PowerShell: `$env:EXSEC_FACILITATOR_USERNAME="facilitador"` y `$env:EXSEC_FACILITATOR_PASSWORD="una-clave-larga-de-prueba"`. Si cambias la clave y reinicias, se actualiza. La decisión está en [ADR 0004](docs/adr/0004-autenticacion.md).
+
+**Imagen Docker (la misma que se despliega).** Desde la raíz del repositorio, con Docker Desktop abierto:
+
+```bat
+docker build -t exsec .
+docker run --rm -p 8080:8080 -e DB_URL=jdbc:postgresql://host.docker.internal:5432/exsec -e DB_USERNAME=exsec -e DB_PASSWORD=exsec exsec
+```
+
+Con `docker compose up -d` activo en `backend/`, la interfaz queda en `http://localhost:8080`. En producción las variables las define Render; el procedimiento y sus límites están en el [ADR 0005](docs/adr/0005-despliegue.md).
 
 Pruebas (necesitan Docker; levantan su propia base vacía):
 
