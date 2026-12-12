@@ -105,6 +105,21 @@ jobs:
           check "La interfaz carga sin sesión" http://localhost:8080/ 200
           check "La API exige sesión" http://localhost:8080/api/events/1 401
           check "Otras rutas siguen denegadas" http://localhost:8080/actuator/env 401
+      # EX-21: recorrido real contra el contenedor (sesión, CSRF y regla de los tres roles).
+      - name: Comprobar el inicio de un ejercicio
+        run: |
+          set -e
+          base=http://localhost:8080
+          curl -s -c jar "$base/api/auth/csrf"
+          token=$(awk '$6=="XSRF-TOKEN"{print $7}' jar)
+          post() { # ruta, cuerpo -> código HTTP
+            curl -s -o /dev/null -w '%{http_code}' -b jar -c jar -H "X-XSRF-TOKEN: $token" \
+              -H 'Content-Type: application/json' -d "$2" "$base$1"
+          }
+          check() { echo "$1: $2 (esperado $3)"; [ "$2" = "$3" ] || { docker logs exsec; exit 1; }; }
+          check "Ingreso" "$(post /api/auth/login '{"username":"facilitador-ci","password":"clave-de-prueba-ci-1234"}')" 200
+          check "Falta un rol" "$(post /api/exercises '{"roles":["OWNER","IT"]}')" 400
+          check "Tres roles" "$(post /api/exercises '{"roles":["OWNER","OPERATIONS","IT"]}')" 201
       - name: Comprobar que no corre como root
         run: |
           user=$(docker exec exsec id -u)

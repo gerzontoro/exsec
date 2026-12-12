@@ -77,6 +77,15 @@ Cada fila indica qué está probado y qué no. "Probado" significa que lo compru
 | A13 | Mitigada | Probado en el CI contra el contenedor: la interfaz responde 200 sin sesión y solo la lista blanca de archivos es pública; `/api/**` y otras rutas responden 401. |
 | A14 | Parcial | Probado en el CI: el proceso corre como usuario 10001, no root. **No cumplido:** la aplicación usa el rol propietario de la base (necesario para que Flyway cree tablas), no uno de permisos mínimos. |
 
+## Estado tras EX-21 (12 de diciembre de 2026)
+
+Primera ruta que guarda datos: `POST /api/exercises`. La comprueban `ExerciseApiTest` y el trabajo del contenedor en el CI.
+
+| ID | Estado | Evidencia y pendiente |
+| --- | --- | --- |
+| A4 | Parcial | Probado: el servidor rechaza roles faltantes o desconocidos y, si falla el guardado, no queda un ejercicio a medias. Pendiente: validar eventos, decisiones y tareas (EX-23, EX-24). |
+| A12 | Parcial | Sigue sin límite: con sesión se pueden crear ejercicios sin tope. Aceptado en la versión 1 porque hay una sola cuenta. |
+
 ## Condición antes de publicar
 
 No desplegar datos de ejercicios en una URL pública sin el acceso protegido. En el backlog, EX-20 (acceso) va antes que EX-19 (despliegue), así que la primera demo pública ya nace con el acceso protegido. Lo pendiente de A1 y A2 se comprobó a mano en la URL pública el 12 de diciembre (ver la tabla anterior para lo que sigue sin confirmar).

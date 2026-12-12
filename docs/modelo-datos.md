@@ -1,8 +1,15 @@
 # Modelo de datos (EX-11)
 
-Estado: el esquema existe como migración Flyway (`backend/src/main/resources/db/migration/V1__esquema_inicial.sql`, EX-17) y las reglas de abajo tienen pruebas en `MigrationsTest`. La aplicación todavía no lee ni escribe estas tablas.
+Estado: el esquema existe como migración Flyway (`backend/src/main/resources/db/migration/V1__esquema_inicial.sql`, EX-17) y las reglas de abajo tienen pruebas en `MigrationsTest`. La aplicación escribe `exercise` y `participant` al iniciar un ejercicio (EX-21); las demás tablas, salvo `facilitator`, todavía no se usan.
 
-Pendiente: los valores permitidos de `status` y `current_step` se definen en EX-21; por ahora la base solo exige que tengan un valor.
+Valores definidos en EX-21 (la base solo exige que tengan un valor; los controla la aplicación):
+
+| Campo | Valores actuales | Significado |
+| --- | --- | --- |
+| `status` | `IN_PROGRESS` | Ejercicio iniciado con los tres roles |
+| `current_step` | `SHEET` | Lo que sigue es la ficha de emergencia (EX-22) |
+
+Los demás pasos y el estado de término se agregan en la tarea que los use.
 
 ```mermaid
 erDiagram
