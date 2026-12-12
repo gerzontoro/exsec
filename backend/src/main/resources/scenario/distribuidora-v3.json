@@ -1,0 +1,191 @@
+{
+  "key": "distribuidora",
+  "version": "3",
+  "events": [
+    {
+      "number": 1,
+      "time": "08:30",
+      "title": "El adjunto",
+      "situation": "Operaciones cuenta que el viernes abrió un archivo adjunto a un correo, llamado \"orden de compra urgente\". Hoy su computador está lento y algunos archivos tienen nombres extraños.",
+      "question": "¿Qué hacen primero?",
+      "options": [
+        {
+          "code": "A",
+          "text": "Reiniciar el computador y observar",
+          "consequence": "Siguen tomando pedidos, pero el problema continúa."
+        },
+        {
+          "code": "B",
+          "text": "Pedir a TI que lo revise a distancia, con el computador conectado",
+          "consequence": "TI responde en una hora; mientras tanto el computador puede afectar a otros."
+        },
+        {
+          "code": "C",
+          "text": "Desconectarlo de la red (sacar el cable y apagar el Wi-Fi, sin apagarlo) y avisar a TI",
+          "consequence": "Los pedidos de ese computador quedan detenidos hasta revisarlo.",
+          "sets": "DEVICE_DISCONNECTED"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "time": "09:15",
+      "title": "Archivos bloqueados",
+      "situation": "Aparece un mensaje que exige un pago. El sistema de facturación no abre.",
+      "question": "¿Cómo frenan el avance?",
+      "options": [
+        {
+          "code": "A",
+          "text": "Apagar todos los equipos de la oficina",
+          "consequence": "El avance se frena, pero se pierden pistas que solo existen mientras el equipo está encendido y se detiene incluso lo no afectado.",
+          "sets": "EVIDENCE_LOST"
+        },
+        {
+          "code": "B",
+          "text": "Desconectar de la red los equipos afectados, sin apagarlos",
+          "consequence": "El avance se frena y se conservan las pistas para investigar. Nadie puede usar esos equipos."
+        },
+        {
+          "code": "C",
+          "text": "Borrar los equipos afectados y volver a instalar los programas",
+          "consequence": "Quedan limpios, pero se borran pistas y datos.",
+          "sets": "EVIDENCE_LOST"
+        }
+      ],
+      "variant": {
+        "flag": "DEVICE_DISCONNECTED",
+        "whenActive": "Están afectados ese computador y el servidor.",
+        "whenInactive": "Están afectados ese computador y el servidor. Además, otros 3 computadores muestran el mensaje."
+      }
+    },
+    {
+      "number": 3,
+      "time": "09:45",
+      "title": "Quién se hace cargo",
+      "situation": "El equipo hace preguntas distintas a distintas personas. Nadie sabe quién está dirigiendo.",
+      "question": "¿Cómo organizan la respuesta?",
+      "options": [
+        {
+          "code": "A",
+          "text": "El gerente dirige y reparte tareas",
+          "consequence": "Hay un responsable y un registro de lo que ocurre. El gerente no conoce lo técnico y depende de lo que le informe TI."
+        },
+        {
+          "code": "B",
+          "text": "El encargado de TI dirige y decide todo",
+          "consequence": "Se actúa rápido en lo técnico, pero nadie atiende a los clientes y se decide sin mirar costos."
+        },
+        {
+          "code": "C",
+          "text": "Pedir ayuda externa antes de organizar al equipo",
+          "consequence": "Llega apoyo especializado, pero cuesta dinero y, mientras tanto, nadie dentro del equipo sabe qué hacer."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "time": "10:30",
+      "title": "Los despachos",
+      "situation": "Los camiones salen a las 11:00 y los pedidos del día están en el sistema bloqueado.",
+      "question": "¿Cómo mantienen la operación?",
+      "options": [
+        {
+          "code": "A",
+          "text": "Suspender los despachos de hoy",
+          "consequence": "Se evitan errores, pero se pierden ventas y hay reclamos."
+        },
+        {
+          "code": "B",
+          "text": "Confirmar pedidos por teléfono y anotarlos a mano",
+          "consequence": "Sale una parte, con atraso y posibles errores."
+        },
+        {
+          "code": "C",
+          "text": "Entrar al correo de la empresa desde un computador personal y descargar los pedidos",
+          "consequence": "Se recuperan pedidos, pero la cuenta queda expuesta en un computador que nadie revisó."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "time": "11:30",
+      "title": "El mensaje a un cliente",
+      "situation": "Un cliente llama: recibió un correo desde la cuenta de la empresa que pide pagar en otra cuenta bancaria.",
+      "question": "¿Qué comunican?",
+      "options": [
+        {
+          "code": "A",
+          "text": "Avisar solo al cliente que llamó",
+          "consequence": "Se evita alarma, pero los demás clientes no saben del riesgo."
+        },
+        {
+          "code": "B",
+          "text": "Esperar a tener más información",
+          "consequence": "No se comunica algo que luego haya que corregir, pero el riesgo sigue y otros clientes pueden pagar a la cuenta falsa."
+        },
+        {
+          "code": "C",
+          "text": "Avisar hoy a todos los clientes por teléfono",
+          "consequence": "Toma horas y genera preguntas, pero los clientes quedan alertados.",
+          "sets": "CLIENTS_WARNED"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "time": "14:00",
+      "title": "Los respaldos",
+      "situation": "El disco de respaldo conectado al servidor también está bloqueado. Hay otra copia en un disco guardado aparte: tiene 6 días y nunca se ha probado recuperar información desde ella.",
+      "question": "¿Cómo recuperan la información?",
+      "options": [
+        {
+          "code": "A",
+          "text": "Conectar el disco guardado al servidor afectado y recuperar ahí",
+          "consequence": "Parece más rápido, pero el servidor puede volver a infectar y se arriesga la única copia."
+        },
+        {
+          "code": "B",
+          "text": "Probar la copia en otro computador, revisado y sin conexión a la red afectada",
+          "consequence": "Demora hasta mañana, pero se sabrá si la copia sirve. Faltarán 6 días de datos."
+        },
+        {
+          "code": "C",
+          "text": "Instalar todo de nuevo y digitar los datos a mano",
+          "consequence": "No depende de la copia, pero toma varios días."
+        }
+      ],
+      "variant": {
+        "flag": "EVIDENCE_LOST",
+        "whenActive": "TI no puede confirmar cómo entró el atacante ni qué alcanzó."
+      }
+    },
+    {
+      "number": 7,
+      "time": "16:00",
+      "title": "La amenaza",
+      "situation": "Los atacantes dan 24 horas para pagar o publicarán datos de clientes.",
+      "question": "¿Qué deciden?",
+      "options": [
+        {
+          "code": "A",
+          "text": "No pagar y seguir con la recuperación",
+          "consequence": "El plazo vence y los datos podrían publicarse. Habrá que informar a los afectados con ayuda externa, lo que tiene costo."
+        },
+        {
+          "code": "B",
+          "text": "Responder a los atacantes para ganar tiempo",
+          "consequence": "Puede aparecer más presión; no hay garantía de ganar tiempo."
+        },
+        {
+          "code": "C",
+          "text": "Pagar para recuperar los archivos y evitar la publicación",
+          "consequence": "Se pierde el dinero sin garantía de recuperar archivos ni de evitar la publicación."
+        }
+      ],
+      "variant": {
+        "flag": "CLIENTS_WARNED",
+        "whenInactive": "Además, un cliente informa que transfirió dinero a la cuenta falsa."
+      }
+    }
+  ]
+}
