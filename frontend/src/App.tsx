@@ -66,30 +66,32 @@ function ExerciseFlow({ onSessionExpired }: ExerciseFlowProps) {
 
   if (!exercise) return <StartExerciseScreen onStarted={setExercise} onSessionExpired={onSessionExpired} />
 
-  if (editingSheet) {
-    return (
-      <SheetScreen
-        exerciseId={exercise.id}
-        initialAnswers={answers}
-        onSaved={(saved, pending) => {
-          setAnswers(saved)
-          setPendingCount(pending.length)
-          setEditingSheet(false)
-        }}
-        onSessionExpired={onSessionExpired}
-      />
-    )
-  }
-
+  // Al editar la ficha, el evento solo se oculta para no perder la opción marcada.
   return (
     <>
-      <p role="status">
-        Ejercicio {exercise.id}: ficha guardada. {pendingLabel(pendingCount ?? 0)}.{' '}
-        <button type="button" onClick={() => setEditingSheet(true)}>
-          Editar la ficha
-        </button>
-      </p>
-      <EventLoader onSessionExpired={onSessionExpired} />
+      {editingSheet && (
+        <SheetScreen
+          exerciseId={exercise.id}
+          initialAnswers={answers}
+          onSaved={(saved, pending) => {
+            setAnswers(saved)
+            setPendingCount(pending.length)
+            setEditingSheet(false)
+          }}
+          onSessionExpired={onSessionExpired}
+        />
+      )}
+      {pendingCount !== null && (
+        <div hidden={editingSheet}>
+          <p role="status">
+            Ejercicio {exercise.id}: ficha guardada. {pendingLabel(pendingCount)}.{' '}
+            <button type="button" onClick={() => setEditingSheet(true)}>
+              Editar la ficha
+            </button>
+          </p>
+          <EventLoader onSessionExpired={onSessionExpired} />
+        </div>
+      )}
     </>
   )
 }
