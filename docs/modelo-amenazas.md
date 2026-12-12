@@ -94,6 +94,14 @@ Primera ruta que guarda datos: `POST /api/exercises`. La comprueban `ExerciseApi
 | A10 | Mitigada en parte | La pantalla pide usar solo datos ficticios y no anotar contraseñas. No se puede impedir que alguien escriba datos reales. |
 | A13 | Mitigada | Probado: un facilitador no puede escribir la ficha de un ejercicio de otro (404). |
 
+## Estado tras EX-23 (12 de diciembre de 2026)
+
+| ID | Estado | Evidencia y pendiente |
+| --- | --- | --- |
+| A4 | Parcial | Probado (`DecisionApiTest`): opción o responsable inválidos, evento fuera de orden o repetido y decisiones antes de la ficha se rechazan. Pendiente: tareas del plan (EX-24). |
+| A7 | Mitigada en parte | La hora de cada decisión la pone la base de datos. Con una sola cuenta no se prueba quién escribió. |
+| A9 | Mitigada, con el límite ya aceptado | Probado: el estado no incluye consecuencias ni marcas del evento pendiente. El escenario sigue visible en el repositorio público. |
+
 ## Condición antes de publicar
 
 No desplegar datos de ejercicios en una URL pública sin el acceso protegido. En el backlog, EX-20 (acceso) va antes que EX-19 (despliegue), así que la primera demo pública ya nace con el acceso protegido. Lo pendiente de A1 y A2 se comprobó a mano en la URL pública el 12 de diciembre (ver la tabla anterior para lo que sigue sin confirmar).
