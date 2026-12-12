@@ -85,6 +85,17 @@ class SheetApiTest {
                 .andExpect(jsonPath("$.pending.length()").value(FIELDS));
     }
 
+    /** Al pegar texto pueden venir espacios no separables; la pantalla los ignora y el servidor también. */
+    @Test
+    void pastedNonBreakingSpacesDoNotCountAsAnAnswer() throws Exception {
+        save(exercise, "{\"answers\":{\"who_leads\":\"\\u00a0NO DEFINIDO\\u202f\",\"who_substitutes\":\"\\u00a0\\ufeff\","
+                + "\"who_disconnects\":\"\\u00a0Gerente\\u00a0\"}}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pending.length()").value(FIELDS - 1));
+
+        assertThat(value("who_disconnects")).isEqualTo("Gerente");
+    }
+
     @Test
     void savingAgainReplacesTheSheet() throws Exception {
         save(exercise, "{\"answers\":{\"who_leads\":\"Gerente\"}}").andExpect(status().isOk());

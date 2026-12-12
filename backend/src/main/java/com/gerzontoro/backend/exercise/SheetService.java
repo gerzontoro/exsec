@@ -35,7 +35,7 @@ class SheetService {
     static boolean isValid(Map<String, String> answers) {
         return answers.entrySet().stream().allMatch(answer -> FIELDS.contains(answer.getKey())
                 && (answer.getValue() == null || (answer.getValue().indexOf('\0') < 0
-                && answer.getValue().strip().length() <= MAX_VALUE_LENGTH)));
+                && trim(answer.getValue()).length() <= MAX_VALUE_LENGTH)));
     }
 
     /**
@@ -67,11 +67,28 @@ class SheetService {
         return Optional.of(pending);
     }
 
+    /** Recorta como la pantalla: también los espacios no separables, que strip() deja. */
+    private static String trim(String value) {
+        int start = 0;
+        int end = value.length();
+        while (start < end && isBlank(value.charAt(start))) {
+            start++;
+        }
+        while (end > start && isBlank(value.charAt(end - 1))) {
+            end--;
+        }
+        return value.substring(start, end);
+    }
+
+    private static boolean isBlank(char c) {
+        return Character.isWhitespace(c) || Character.isSpaceChar(c) || c == '\uFEFF';
+    }
+
     private static String normalize(String value) {
         if (value == null) {
             return null;
         }
-        String text = value.strip();
+        String text = trim(value);
         return text.isEmpty() || text.equalsIgnoreCase(NOT_DEFINED) ? null : text;
     }
 }
