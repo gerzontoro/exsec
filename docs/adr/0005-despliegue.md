@@ -33,7 +33,9 @@ La versión 1 necesita una demo pública que un empleador pueda abrir, sin costo
 ## Verificación
 - **Comprobado en el CI:** respuestas de interfaz, API y rutas denegadas; proceso sin root; migración V1 sobre PostgreSQL 18.
 - **Comprobado en Render y Neon (12 de diciembre):** la migración V1 se aplicó en Neon (PostgreSQL 18.7); la cuenta del facilitador se crea al iniciar; con clave incorrecta no se ingresa, y con la correcta se ve el evento y "Cerrar sesión"; tras 5 intentos fallidos desde un celular con datos móviles, el ingreso correcto desde otro equipo y otra red funcionó (según lo informó Gerzon, sin captura de la respuesta del servidor).
-- **Pendiente de confirmar:** banderas de la cookie de sesión en la URL pública (`HttpOnly`, `Secure`, `SameSite=Strict`) y que el celular recibió el bloqueo (429) tras el quinto fallo.
+- **Comprobado a mano por Gerzon en la URL pública (12 de diciembre), con las herramientas del navegador:** la cookie de sesión `JSESSIONID` sale con `HttpOnly`, `Secure` y `SameSite=Strict`. Sin captura adjunta.
+- **No confirmado:** que el celular recibiera el bloqueo (429) tras el quinto fallo. Render no devolvió registros de solicitudes ni métricas HTTP para comprobarlo. La evidencia es indirecta: el ingreso correcto desde otra red funcionó, así que el límite no comparte una sola dirección entre clientes.
+- **No medido:** cuánto tarda la primera solicitud tras la suspensión de Neon (cómputo suspendido a los 5 minutos sin uso) y el comportamiento bajo carga.
 
 ## Revisar si
 Se necesita más de una instancia, datos que deban conservarse con garantías, o más tráfico que el plan gratuito: habría que pasar a un plan de pago y mover la sesión y el límite a la base.

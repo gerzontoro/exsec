@@ -71,15 +71,15 @@ Cada fila indica qué está probado y qué no. "Probado" significa que lo compru
 
 | ID | Estado | Evidencia y pendiente |
 | --- | --- | --- |
-| A1 | Mitigada, con un límite conocido | Configurado `server.forward-headers-strategy=native`. Según lo informado, tras 5 intentos fallidos desde un celular el ingreso correcto desde otra red funcionó, lo que indica que el límite no comparte una sola dirección. Falta confirmar con registros que el celular recibió el bloqueo (429). |
-| A2 | Parcial | Banderas de la cookie configuradas; **su verificación en la URL pública sigue pendiente**. |
+| A1 | Mitigada, con un límite conocido | Configurado `server.forward-headers-strategy=native`. Comprobado a mano por Gerzon en la URL pública: tras 5 intentos fallidos desde un celular, el ingreso correcto desde otra red funcionó, lo que indica que el límite no comparte una sola dirección. **No confirmado** que el celular recibiera el bloqueo (429): Render no entregó registros de solicitudes. |
+| A2 | Parcial | Comprobado a mano por Gerzon en la URL pública (herramientas del navegador): la cookie `JSESSIONID` tiene `HttpOnly`, `Secure` y `SameSite=Strict`. Sin captura ni prueba automática; la expiración de 60 minutos sigue sin probarse. Revisar en EX-30. |
 | A12 | Parcial | Aceptado para la versión 1: el servicio gratuito se suspende tras 15 minutos sin tráfico y tiene 750 horas al mes (ver ADR 0005). Sin límite de tamaño ni de frecuencia en el resto de la API. |
 | A13 | Mitigada | Probado en el CI contra el contenedor: la interfaz responde 200 sin sesión y solo la lista blanca de archivos es pública; `/api/**` y otras rutas responden 401. |
 | A14 | Parcial | Probado en el CI: el proceso corre como usuario 10001, no root. **No cumplido:** la aplicación usa el rol propietario de la base (necesario para que Flyway cree tablas), no uno de permisos mínimos. |
 
 ## Condición antes de publicar
 
-No desplegar datos de ejercicios en una URL pública sin el acceso protegido. En el backlog, EX-20 (acceso) va antes que EX-19 (despliegue), así que la primera demo pública ya nace con el acceso protegido. Antes de publicar hay que cumplir lo pendiente de A1 y A2 en la tabla anterior.
+No desplegar datos de ejercicios en una URL pública sin el acceso protegido. En el backlog, EX-20 (acceso) va antes que EX-19 (despliegue), así que la primera demo pública ya nace con el acceso protegido. Lo pendiente de A1 y A2 se comprobó a mano en la URL pública el 12 de diciembre (ver la tabla anterior para lo que sigue sin confirmar).
 
 ## Revisión
 

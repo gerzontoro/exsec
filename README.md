@@ -69,8 +69,8 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 | Bocetos, modelo de datos, decisiones y amenazas | Diseñados |
 | API y pantalla del primer evento | Implementadas, con datos fijos |
 | Base de datos | Esquema inicial creado por migraciones y probado (aún sin uso desde la aplicación) |
-| Acceso del facilitador | Inicio de sesión, cierre, protección CSRF y bloqueo por intentos, con pruebas automáticas. Las banderas de la cookie de sesión están configuradas; su verificación en la URL pública está pendiente |
-| Despliegue | Imagen Docker construida y probada en el CI; servicio en Render conectado a Neon, con migraciones aplicadas ([ADR 0005](docs/adr/0005-despliegue.md)). Verificado: arranca, rechaza clave incorrecta y deja entrar con la correcta. Banderas de la cookie en la URL pública: pendiente de confirmar |
+| Acceso del facilitador | Inicio de sesión, cierre, protección CSRF y bloqueo por intentos, con pruebas automáticas. Las banderas de la cookie de sesión (`HttpOnly`, `Secure`, `SameSite=Strict`) se comprobaron a mano en la URL pública |
+| Despliegue | Imagen Docker construida y probada en el CI; servicio en Render conectado a Neon, con migraciones aplicadas ([ADR 0005](docs/adr/0005-despliegue.md)). Verificado a mano en la URL pública: arranca, rechaza clave incorrecta, deja entrar con la correcta y la cookie de sesión sale con las banderas esperadas |
 | Ejercicio completo y plan | Pendientes |
 
 ## Documentación
@@ -88,12 +88,12 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 
 | Capa | Herramienta | Estado |
 | --- | --- | --- |
-| Backend | Java 25 y Spring Boot 4.1 | En uso |
+| Backend | Java 25 y Spring Boot 4.2 | En uso |
 | Interfaz | React, TypeScript y Vite | En uso |
-| Datos | PostgreSQL y Flyway | En uso: esquema inicial con migraciones. Neon, previsto para el despliegue |
+| Datos | PostgreSQL y Flyway | En uso: esquema inicial con migraciones, aplicado en Neon (plan gratuito) |
 | Pruebas | JUnit, Testcontainers y Playwright | JUnit y Testcontainers en uso (arranque y migraciones). Playwright, previsto |
-| Integración y seguridad | GitHub Actions, CodeQL y Dependabot | Previsto |
-| Despliegue | Docker en Render | Previsto |
+| Integración y seguridad | GitHub Actions, CodeQL y Dependabot | En uso (EX-18) |
+| Despliegue | Docker en Render | En uso (EX-19, plan gratuito) |
 
 La versión 1 será un monolito: un servicio entregará la API y la interfaz web, conectado a una base de datos.
 
