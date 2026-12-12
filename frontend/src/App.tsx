@@ -3,7 +3,9 @@ import { currentSession, postJson } from './api'
 import type { SessionInfo } from './api'
 import { EventScreen } from './EventScreen'
 import type { ScenarioEvent } from './event'
+import type { Exercise } from './exercise'
 import { LoginScreen } from './LoginScreen'
+import { StartExerciseScreen } from './StartExerciseScreen'
 
 type Session = { status: 'loading' } | { status: 'anonymous' } | { status: 'active'; info: SessionInfo }
 
@@ -45,7 +47,22 @@ export default function App() {
           Cerrar sesión
         </button>
       </p>
-      <EventLoader onSessionExpired={handleSessionExpired} />
+      <ExerciseFlow onSessionExpired={handleSessionExpired} />
+    </>
+  )
+}
+
+type ExerciseFlowProps = { onSessionExpired: () => void }
+
+/** Primero se asignan los roles (EX-21); la ficha (EX-22) irá antes del primer evento. */
+function ExerciseFlow({ onSessionExpired }: ExerciseFlowProps) {
+  const [exercise, setExercise] = useState<Exercise | null>(null)
+
+  if (!exercise) return <StartExerciseScreen onStarted={setExercise} onSessionExpired={onSessionExpired} />
+  return (
+    <>
+      <p role="status">Ejercicio {exercise.id} iniciado con los tres roles.</p>
+      <EventLoader onSessionExpired={onSessionExpired} />
     </>
   )
 }
