@@ -2,7 +2,7 @@
 
 Fecha: 5 de diciembre de 2026. Alcance: diseño de la versión 1.
 
-**Estado actual (9 de diciembre de 2026):** hay una API de solo lectura (`GET /api/events/{number}`), una base PostgreSQL con migraciones (EX-17), integración continua y análisis CodeQL (EX-18), y desde EX-20 el acceso del facilitador con sesión. No hay despliegue. Salvo donde la sección "Estado tras EX-20" indique otra cosa, las respuestas de este documento están **planificadas, no implementadas ni probadas**.
+**Estado actual (12 de diciembre de 2026):** hay una API de solo lectura (`GET /api/events/{number}`), una base PostgreSQL con migraciones (EX-17), integración continua y análisis CodeQL (EX-18), el acceso del facilitador con sesión (EX-20) y un despliegue en Render con Neon (EX-19). Salvo donde la sección "Estado tras EX-20" indique otra cosa, las respuestas de este documento están **planificadas, no implementadas ni probadas**.
 
 ## Qué se protege
 
@@ -66,6 +66,16 @@ Cada fila indica qué está probado y qué no. "Probado" significa que lo compru
 | A11 | Parcial | Probado: el login no revela si existe el usuario. Pendiente: revisar que los registros no incluyan claves ni contenido de la ficha (EX-30). |
 | A12 | Parcial | Solo el límite de intentos del login. Sin límite de tamaño ni de frecuencia en el resto de la API. |
 | A13 | Mitigada | Probado: sin sesión, `/api/**` responde 401 (incluidas rutas que no existen) y cualquier otra ruta se deniega por defecto. |
+
+## Estado tras EX-19 (12 de diciembre de 2026)
+
+| ID | Estado | Evidencia y pendiente |
+| --- | --- | --- |
+| A1 | Mitigada, con un límite conocido | Configurado `server.forward-headers-strategy=native`. Según lo informado, tras 5 intentos fallidos desde un celular el ingreso correcto desde otra red funcionó, lo que indica que el límite no comparte una sola dirección. Falta confirmar con registros que el celular recibió el bloqueo (429). |
+| A2 | Parcial | Banderas de la cookie configuradas; **su verificación en la URL pública sigue pendiente**. |
+| A12 | Parcial | Aceptado para la versión 1: el servicio gratuito se suspende tras 15 minutos sin tráfico y tiene 750 horas al mes (ver ADR 0005). Sin límite de tamaño ni de frecuencia en el resto de la API. |
+| A13 | Mitigada | Probado en el CI contra el contenedor: la interfaz responde 200 sin sesión y solo la lista blanca de archivos es pública; `/api/**` y otras rutas responden 401. |
+| A14 | Parcial | Probado en el CI: el proceso corre como usuario 10001, no root. **No cumplido:** la aplicación usa el rol propietario de la base (necesario para que Flyway cree tablas), no uno de permisos mínimos. |
 
 ## Condición antes de publicar
 
