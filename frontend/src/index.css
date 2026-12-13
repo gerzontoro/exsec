@@ -55,3 +55,11 @@ fieldset {
   padding-left: 0.75rem;
   margin: 1rem 0;
 }
+
+/* Agrupa controles para deshabilitarlos juntos, sin borde propio. */
+fieldset.plain {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
