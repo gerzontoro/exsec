@@ -22,6 +22,7 @@ import org.springframework.web.context.WebApplicationContext;
 import java.util.Collections;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -105,9 +106,9 @@ class PlanApiTest {
                 .andExpect(jsonPath("$.tasks[0].anciBasic").value("Capacitar periódicamente"))
                 .andExpect(jsonPath("$.tasks[0].responsible").value("OWNER"))
                 .andExpect(jsonPath("$.tasks[1].action").value("Imprimir los contactos"))
-                .andExpect(jsonPath("$.tasks[1].responsible").isEmpty())
-                .andExpect(jsonPath("$.tasks[1].due").isEmpty())
-                .andExpect(jsonPath("$.tasks[1].anciBasic").isEmpty());
+                .andExpect(jsonPath("$.tasks[1].responsible").value(nullValue()))
+                .andExpect(jsonPath("$.tasks[1].due").value(nullValue()))
+                .andExpect(jsonPath("$.tasks[1].anciBasic").value(nullValue()));
         assertThat(exerciseRow()).isEqualTo("FINISHED|DONE|true");
     }
 
