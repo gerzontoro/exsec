@@ -66,7 +66,7 @@ class PlanService {
                     values (?, ?, ?, ?, ?, ?)
                     """, exerciseId, i + 1, Text.trim(task.action()),
                     task.responsible() == null ? null : task.responsible().name(), due(task.due()),
-                    task.suggestionId() == null ? null : scenario.task(task.suggestionId()).anciBasic());
+                    anciBasic(task));
         }
         // La primera hora de término se conserva al corregir el plan.
         jdbc.update("""
@@ -87,6 +87,15 @@ class PlanService {
         if (!step.equals(DecisionService.STEP_PLAN) && !step.equals(STEP_DONE)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT);
         }
+    }
+
+    /** La relación vale para el texto sugerido: si lo cambian, puede ser otra tarea y no se afirma nada. */
+    private String anciBasic(NewTask task) {
+        if (task.suggestionId() == null) {
+            return null;
+        }
+        Scenario.Task suggestion = scenario.task(task.suggestionId());
+        return suggestion.action().equals(Text.trim(task.action())) ? suggestion.anciBasic() : null;
     }
 
     private static String due(String value) {

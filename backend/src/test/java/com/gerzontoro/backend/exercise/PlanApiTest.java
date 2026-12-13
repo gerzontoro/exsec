@@ -96,7 +96,7 @@ class PlanApiTest {
     void savingThePlanFinishesTheExercise() throws Exception {
         save("""
                 {"tasks":[
-                  {"suggestionId":"T1","action":"Enseñar a reconocer correos","responsible":"OWNER","due":"2 semanas"},
+                  {"suggestionId":"T1","action":"Enseñar al equipo a reconocer correos sospechosos y a quién avisar","responsible":"OWNER","due":"2 semanas"},
                   {"action":"  Imprimir los contactos ","responsible":null,"due":"no definido"}
                 ]}""").andExpect(status().isNoContent());
 
@@ -109,6 +109,14 @@ class PlanApiTest {
                 .andExpect(jsonPath("$.tasks[1].due").isEmpty())
                 .andExpect(jsonPath("$.tasks[1].anciBasic").isEmpty());
         assertThat(exerciseRow()).isEqualTo("FINISHED|DONE|true");
+    }
+
+    @Test
+    void aRewrittenSuggestionLosesItsAnciBasic() throws Exception {
+        save("{\"tasks\":[{\"suggestionId\":\"T1\",\"action\":\"Comprar otro computador\"}]}")
+                .andExpect(status().isNoContent());
+
+        mvc.perform(get(url("/plan"))).andExpect(jsonPath("$.tasks[0].anciBasic").isEmpty());
     }
 
     @Test
