@@ -123,7 +123,7 @@ class PlanApiTest {
         save("{\"tasks\":[{\"suggestionId\":\"T1\",\"action\":\"Comprar otro computador\"}]}")
                 .andExpect(status().isNoContent());
 
-        mvc.perform(get(url("/plan"))).andExpect(jsonPath("$.tasks[0].anciBasic").isEmpty());
+        mvc.perform(get(url("/plan"))).andExpect(jsonPath("$.tasks[0].anciBasic").value(nullValue()));
     }
 
     @Test
