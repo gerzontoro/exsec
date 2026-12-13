@@ -5,7 +5,7 @@ import { timeOfDay } from './event'
 import type { Decided } from './event'
 import { roleName, ROLES } from './exercise'
 import type { Role } from './exercise'
-import { MAX_TASKS } from './plan'
+import { draftsFrom, MAX_TASKS } from './plan'
 import type { Draft, Plan, Suggestion } from './plan'
 import { MAX_VALUE_LENGTH } from './sheet'
 
@@ -26,7 +26,12 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
       .then(async (response) => {
         if (response.status === 401) return onSessionExpired()
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        setSuggestions(((await response.json()) as Plan).suggestions)
+        const plan = (await response.json()) as Plan
+        setSuggestions(plan.suggestions)
+        if (plan.tasks.length > 0) {
+          setDrafts(draftsFrom(plan))
+          setSaved(true)
+        }
       })
       .catch(() => {
         if (!controller.signal.aborted) setError('No se pudo cargar el plan. Revisa la conexión.')
@@ -72,7 +77,7 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
         suggestionId,
         action,
         responsible: responsible || null,
-        due,
+        due: due.trim() || null,
       }))
       const response = await putJson(`/api/exercises/${exerciseId}/plan`, { tasks })
       if (response.ok) setSaved(true)
