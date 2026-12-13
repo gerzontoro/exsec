@@ -2,6 +2,8 @@
 
 Estado: versión 3, **sin probar**. La versión 2 se probó una vez el 2 de diciembre de 2026. Empresa, personas y hechos ficticios. No compartir con los participantes antes de la prueba.
 
+La aplicación usa una copia en [distribuidora-v3.json](../backend/src/main/resources/scenario/distribuidora-v3.json). Si cambia un texto aquí, hay que cambiarlo allí.
+
 ## Situación inicial
 
 Distribuidora El Ejemplo recibe pedidos por correo, factura desde un sistema propio instalado en un servidor (el computador central) y despacha cada día a las 11:00. Hoy es lunes.

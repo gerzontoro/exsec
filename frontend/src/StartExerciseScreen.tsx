@@ -1,13 +1,8 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { postJson } from './api'
+import { ROLES } from './exercise'
 import type { Exercise, Role } from './exercise'
-
-const ROLES: { value: Role; name: string; contribution: string }[] = [
-  { value: 'OWNER', name: 'Dueño o gerente', contribution: 'prioridades, costos y clientes' },
-  { value: 'OPERATIONS', name: 'Operaciones', contribution: 'pedidos, despachos y comunicación interna' },
-  { value: 'IT', name: 'Encargado de TI', contribution: 'equipos, red, respaldos y recuperación' },
-]
 
 type StartExerciseScreenProps = {
   onStarted: (exercise: Exercise) => void

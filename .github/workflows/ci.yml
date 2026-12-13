@@ -103,10 +103,10 @@ jobs:
             [ "$got" = "$3" ] || { docker logs exsec; exit 1; }
           }
           check "La interfaz carga sin sesión" http://localhost:8080/ 200
-          check "La API exige sesión" http://localhost:8080/api/events/1 401
+          check "La API exige sesión" http://localhost:8080/api/exercises/1/state 401
           check "Otras rutas siguen denegadas" http://localhost:8080/actuator/env 401
-      # EX-21 y EX-22: recorrido real contra el contenedor (sesión, CSRF, roles y ficha).
-      - name: Comprobar el inicio de un ejercicio y la ficha
+      # EX-21 a EX-23: recorrido real contra el contenedor (sesión, CSRF, roles, ficha y primera decisión).
+      - name: Comprobar un ejercicio hasta la primera decisión
         run: |
           set -e
           base=http://localhost:8080
@@ -123,6 +123,8 @@ jobs:
           id=$(jq -r .id body.json)
           check "Ficha" "$(post "/api/exercises/$id/sheet" '{"answers":{"who_leads":"Gerente"}}' -X PUT)" 200
           check "Datos pendientes" "$(jq '.pending|length' body.json)" 18
+          check "Decisión" "$(post "/api/exercises/$id/decisions" '{"eventNumber":1,"optionCode":"C","responsible":"IT"}')" 201
+          check "Siguiente evento" "$(curl -s -b jar "$base/api/exercises/$id/state" | jq .event.number)" 2
       - name: Comprobar que no corre como root
         run: |
           user=$(docker exec exsec id -u)

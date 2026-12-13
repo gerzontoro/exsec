@@ -35,7 +35,8 @@ fieldset {
   display: block;
 }
 
-.field input {
+.field input,
+.field textarea {
   box-sizing: border-box;
   width: 100%;
   font: inherit;
