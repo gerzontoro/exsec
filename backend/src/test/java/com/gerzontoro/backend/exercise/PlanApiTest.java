@@ -1,0 +1,167 @@
+package com.gerzontoro.backend.exercise;
+
+import com.gerzontoro.backend.TestcontainersConfiguration;
+import com.jayway.jsonpath.JsonPath;
+import jakarta.servlet.http.Cookie;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
+
+import java.util.Collections;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+/** EX-24: plan básico y ejercicio completo de principio a fin. Datos ficticios. */
+@SpringBootTest(properties = {
+        "exsec.facilitator.username=facilitador-prueba",
+        "exsec.facilitator.password=clave-de-prueba-1234"
+})
+@Import(TestcontainersConfiguration.class)
+@WithMockUser(username = "facilitador-prueba")
+class PlanApiTest {
+
+    private static final String ONE_TASK = "{\"tasks\":[{\"action\":\"Imprimir los contactos\"}]}";
+
+    @Autowired
+    WebApplicationContext context;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    MockMvc mvc;
+    long exercise;
+
+    @BeforeEach
+    void playUntilThePlan() throws Exception {
+        mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
+        jdbc.update("delete from exercise");
+        String created = send(post("/api/exercises"), "{\"roles\":[\"OWNER\",\"OPERATIONS\",\"IT\"]}")
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        exercise = ((Number) JsonPath.read(created, "$.id")).longValue();
+        send(put(url("/sheet")), "{\"answers\":{}}").andExpect(status().isOk());
+        for (int event = 1; event <= 7; event++) {
+            send(post(url("/decisions")),
+                    "{\"eventNumber\":" + event + ",\"optionCode\":\"B\",\"responsible\":\"IT\"}")
+                    .andExpect(status().isCreated());
+        }
+    }
+
+    private String url(String suffix) {
+        return "/api/exercises/" + exercise + suffix;
+    }
+
+    private ResultActions send(MockHttpServletRequestBuilder request, String body) throws Exception {
+        return mvc.perform(request
+                .cookie(new Cookie("XSRF-TOKEN", "token-de-prueba"))
+                .header("X-XSRF-TOKEN", "token-de-prueba")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body));
+    }
+
+    private ResultActions save(String body) throws Exception {
+        return send(put(url("/plan")), body);
+    }
+
+    @Test
+    void suggestsTheTasksOfTheScenario() throws Exception {
+        mvc.perform(get(url("/plan"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.suggestions.length()").value(8))
+                .andExpect(jsonPath("$.suggestions[0].id").value("T1"))
+                .andExpect(jsonPath("$.suggestions[0].responsible").value("OWNER"))
+                .andExpect(jsonPath("$.suggestions[0].due").value("2 semanas"))
+                .andExpect(jsonPath("$.tasks.length()").value(0));
+    }
+
+    @Test
+    void savingThePlanFinishesTheExercise() throws Exception {
+        save("""
+                {"tasks":[
+                  {"suggestionId":"T1","action":"Enseñar a reconocer correos","responsible":"OWNER","due":"2 semanas"},
+                  {"action":"  Imprimir los contactos ","responsible":null,"due":"no definido"}
+                ]}""").andExpect(status().isNoContent());
+
+        mvc.perform(get(url("/plan")))
+                .andExpect(jsonPath("$.tasks.length()").value(2))
+                .andExpect(jsonPath("$.tasks[0].anciBasic").value("Capacitar periódicamente"))
+                .andExpect(jsonPath("$.tasks[0].responsible").value("OWNER"))
+                .andExpect(jsonPath("$.tasks[1].action").value("Imprimir los contactos"))
+                .andExpect(jsonPath("$.tasks[1].responsible").isEmpty())
+                .andExpect(jsonPath("$.tasks[1].due").isEmpty())
+                .andExpect(jsonPath("$.tasks[1].anciBasic").isEmpty());
+        assertThat(exerciseRow()).isEqualTo("FINISHED|DONE|true");
+    }
+
+    @Test
+    void thePlanCanBeCorrected() throws Exception {
+        save("{\"tasks\":[{\"action\":\"Uno\"},{\"action\":\"Dos\"}]}").andExpect(status().isNoContent());
+        save(ONE_TASK).andExpect(status().isNoContent());
+
+        assertThat(jdbc.queryForList("select action from plan_task order by position", String.class))
+                .containsExactly("Imprimir los contactos");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"{}", "{\"tasks\":[]}", "{\"tasks\":[null]}", "{\"tasks\":[{\"action\":\"  \"}]}",
+            "{\"tasks\":[{}]}", "{\"tasks\":[{\"suggestionId\":\"T99\",\"action\":\"x\"}]}",
+            "{\"tasks\":[{\"action\":\"x\",\"responsible\":\"CEO\"}]}"})
+    void invalidPlansAreRejected(String body) throws Exception {
+        save(body).andExpect(status().isBadRequest());
+
+        assertThat(tasks()).isZero();
+        assertThat(exerciseRow()).isEqualTo("IN_PROGRESS|PLAN|false");
+    }
+
+    @Test
+    void atMostFiveTasks() throws Exception {
+        String six = String.join(",", Collections.nCopies(6, "{\"action\":\"x\"}"));
+        save("{\"tasks\":[" + six + "]}").andExpect(status().isBadRequest());
+
+        assertThat(tasks()).isZero();
+    }
+
+    @Test
+    void thereIsNoPlanBeforeTheLastDecision() throws Exception {
+        jdbc.update("update exercise set current_step = 'EVENTS' where id = ?", exercise);
+
+        mvc.perform(get(url("/plan"))).andExpect(status().isConflict());
+        save(ONE_TASK).andExpect(status().isConflict());
+        assertThat(tasks()).isZero();
+    }
+
+    @Test
+    @WithMockUser(username = "otro-facilitador")
+    void anExerciseOfAnotherFacilitatorIsNotFound() throws Exception {
+        mvc.perform(get(url("/plan"))).andExpect(status().isNotFound());
+        save(ONE_TASK).andExpect(status().isNotFound());
+        assertThat(tasks()).isZero();
+    }
+
+    private int tasks() {
+        return jdbc.queryForObject("select count(*) from plan_task", Integer.class);
+    }
+
+    private String exerciseRow() {
+        return jdbc.queryForObject(
+                "select status || '|' || current_step || '|' || (finished_at is not null) from exercise where id = ?",
+                String.class, exercise);
+    }
+}
