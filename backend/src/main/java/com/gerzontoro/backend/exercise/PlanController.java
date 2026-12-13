@@ -29,9 +29,6 @@ class PlanController {
 
     @PutMapping("/api/exercises/{id}/plan")
     ResponseEntity<Void> save(@PathVariable long id, @RequestBody PlanRequest body, Authentication authentication) {
-        if (!plans.isValid(body.tasks())) {
-            return ResponseEntity.badRequest().build();
-        }
         plans.save(id, authentication.getName(), body.tasks());
         return ResponseEntity.noContent().build();
     }

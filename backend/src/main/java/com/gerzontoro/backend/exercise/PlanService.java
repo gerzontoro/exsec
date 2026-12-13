@@ -46,7 +46,7 @@ class PlanService {
         return new Plan(scenario.tasks(), tasks);
     }
 
-    boolean isValid(List<NewTask> tasks) {
+    private boolean isValid(List<NewTask> tasks) {
         return tasks != null && !tasks.isEmpty() && tasks.size() <= MAX_TASKS
                 && tasks.stream().allMatch(task -> task != null
                 && task.action() != null && Text.isValid(task.action()) && !Text.trim(task.action()).isEmpty()
@@ -57,6 +57,10 @@ class PlanService {
     /** Reemplaza el plan completo, así se puede corregir. La relación con la ANCI la pone el servidor. */
     @Transactional
     public void save(long exerciseId, String username, List<NewTask> tasks) {
+        // La regla de 1 a 5 tareas vive aquí para que se cumpla venga de donde venga la llamada.
+        if (!isValid(tasks)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
         requirePlanStep(exerciseId, username, true);
         jdbc.update("delete from plan_task where exercise_id = ?", exerciseId);
         for (int i = 0; i < tasks.size(); i++) {
