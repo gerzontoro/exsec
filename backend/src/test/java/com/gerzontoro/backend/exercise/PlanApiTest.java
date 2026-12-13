@@ -22,6 +22,7 @@ import org.springframework.web.context.WebApplicationContext;
 import java.util.Collections;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -148,10 +149,10 @@ class PlanApiTest {
     }
 
     @Test
-    @WithMockUser(username = "otro-facilitador")
     void anExerciseOfAnotherFacilitatorIsNotFound() throws Exception {
-        mvc.perform(get(url("/plan"))).andExpect(status().isNotFound());
-        save(ONE_TASK).andExpect(status().isNotFound());
+        // El usuario se cambia en cada solicitud: la preparación corre como el dueño del ejercicio.
+        mvc.perform(get(url("/plan")).with(user("otro-facilitador"))).andExpect(status().isNotFound());
+        send(put(url("/plan")).with(user("otro-facilitador")), ONE_TASK).andExpect(status().isNotFound());
         assertThat(tasks()).isZero();
     }
 
