@@ -12,6 +12,8 @@ Las horas son estimaciones y suman 110. Si se trabaja el 8 y el 25 de diciembre,
 
 **Si falta tiempo:** se simplifica el diseño. No se quita la ficha, el guion ni el plan.
 
+**Comentarios de revisión automática (Graphify, Devin):** desde el 13 de diciembre solo se corrigen los P1 y P2 que sean fallos reales; antes se comprueban contra el código y, si no lo son, se responde por qué. El resto se anota en "Observaciones de revisión".
+
 **Idea nueva:** va a "Después de la versión 1". Solo entra si sale otra tarea de tamaño similar.
 
 ## Semana 1: diseñar y preparar (30 nov a 5 dic, 30 h)
@@ -39,6 +41,8 @@ Estado: terminada el 5 de diciembre.
 
 ## Semana 2: primera versión completa (7 a 12 dic, 25 h)
 
+Estado: terminada. EX-17 a EX-24 están fusionadas (la última, el 13 de diciembre). Un ejercicio se completa de principio a fin.
+
 El martes 8 queda como margen. Si una tarea ocupa dos días, la columna Día indica las horas de cada uno.
 
 | ID | Día | Tarea | Horas | Se termina cuando |
@@ -56,16 +60,43 @@ El martes 8 queda como margen. Si una tarea ocupa dos días, la columna Día ind
 
 ## Semana 3: plan y calidad (14 a 19 dic, 30 h)
 
-| ID | Tarea | Horas | Se termina cuando |
-| --- | --- | --- | --- |
-| EX-25 | Completar el plan de una página | 6 | Muestra pendientes y hasta 5 tareas, y se imprime a PDF |
-| EX-26 | Mostrar el guion en pantalla | 3 | Acompaña cada paso |
-| EX-27 | Agregar preguntas antes y después | 3 | Se pueden comparar las respuestas |
-| EX-28 | Retomar un ejercicio interrumpido | 3 | Continúa en el mismo paso sin perder datos |
-| EX-29 | Completar pruebas | 5 | Cubren 70 % de la lógica y un recorrido completo |
-| EX-30 | Revisar seguridad con ASVS nivel 1 | 3 | Los controles aplicables están verificados o registrados como pendientes |
-| EX-31 | Revisar accesibilidad | 2 | Se usa con teclado y el contraste es suficiente |
-| EX-32 | Hacer el primer piloto | 5 | Hay resultados y correcciones priorizadas |
+Las tareas suman las 30 horas disponibles: **no hay margen**. Si una tarea ocupa dos días, la columna Día indica las horas de cada uno.
+
+| ID | Día | Tarea | Horas | Se termina cuando | Cómo se comprueba |
+| --- | --- | --- | --- | --- | --- |
+| EX-25 | Lun 14 (5 h) y Mar 15 (1 h) | Completar el plan de una página | 6 | Muestra pendientes y hasta 5 tareas, y se imprime a PDF | Con campos vacíos en la ficha y 5 tareas largas, la vista de impresión cabe en una página |
+| EX-26 | Mar 15 | Mostrar el guion en pantalla | 3 | Acompaña cada paso | Cada pantalla muestra qué leer y qué preguntar, sin revelar marcas |
+| EX-27 | Mar 15 (1 h) y Mié 16 (2 h) | Agregar preguntas antes y después | 3 | Se pueden comparar las respuestas | P1 a P6 por rol se ven antes y después, junto a "¿quién decide y a quién llamarían primero?" |
+| EX-28 | Mié 16 | Retomar un ejercicio interrumpido | 3 | Continúa en el mismo paso sin perder datos | Recargar en la ficha, en un evento y en el plan vuelve al mismo lugar con lo guardado |
+| EX-29 | Jue 17 | Completar pruebas | 5 | Cubren 70 % de la lógica y un recorrido completo | Un informe de cobertura y una prueba de Playwright corren en la integración continua |
+| EX-30 | Vie 18 | Revisar seguridad con ASVS nivel 1 | 3 | Los controles aplicables están verificados o registrados como pendientes | Existe la lista de controles con su evidencia o su pendiente |
+| EX-31 | Vie 18 | Revisar accesibilidad | 2 | Se usa con teclado y el contraste es suficiente | Recorrido completo sin ratón y contraste medido, con lo encontrado anotado |
+| EX-32 | Sáb 19 | Hacer el primer piloto | 5 | Hay resultados y correcciones priorizadas | Documento con duración, dudas, filas NO DEFINIDO y correcciones en orden |
+
+**Orden y dependencias.** EX-25 a EX-28 cambian pantallas y van antes de las pruebas (EX-29) y de la revisión de accesibilidad (EX-31). El piloto necesita EX-25 a EX-28.
+
+**Control del miércoles 16, al terminar el día:** EX-25 a EX-28 deben estar fusionadas. Si no, recortar en este orden:
+
+1. EX-31: revisar solo el recorrido principal y anotar el resto.
+2. EX-29: medir la cobertura y dejar un solo recorrido de Playwright; lo que falte pasa a EX-34.
+3. EX-27: comparar las respuestas en una sola tabla, sin más diseño.
+
+No se quita la ficha, el guion ni el plan. Si aun así no cabe, el piloto pasa al lunes 21 y se ajusta la semana 4.
+
+**Antes del piloto**
+
+- [ ] Lun 14: invitar a 3 personas (pueden ser conocidos, y se declara en los resultados)
+- [ ] Buscar un facilitador que no haya escrito el guion; si no lo hay, registrar ese límite
+- [ ] Sáb 19: abrir la demo unos minutos antes (se suspende sin uso), usar solo datos ficticios y elegir C en los eventos 1 y 5 para probar las marcas, como pide el guion
+
+**Riesgos de la semana**
+
+| Riesgo | Respuesta |
+| --- | --- |
+| Sin margen de horas | Control del miércoles y orden de recorte |
+| La pantalla es compartida y el guion tiene marcas solo para el facilitador | En EX-26, mostrar solo lo que se lee y se pregunta |
+| Medir cobertura y ejecutar Playwright todavía no está configurado | Empezar EX-29 por esa configuración |
+| El escenario no ha sido revisado por alguien con experiencia en TI | Pedir la revisión antes del piloto, fuera de las horas de programación |
 
 ## Semana 4: pilotos y publicación (21 a 26 dic, 25 h)
 
@@ -77,6 +108,14 @@ El martes 8 queda como margen. Si una tarea ocupa dos días, la columna Día ind
 | EX-36 | Completar documentación | 5 | README, diagramas C4 y decisiones están al día |
 | EX-37 | Grabar el video | 2 | Dura cerca de 2 minutos y muestra el flujo |
 | EX-38 | Hacer la retrospectiva | 2 | Registra aprendizajes y próximos pasos |
+
+## Observaciones de revisión (no P1 ni P2)
+
+Comentarios menores de las revisiones automáticas. Se revisan en EX-34 si queda tiempo.
+
+| Fecha | PR | Observación |
+| --- | --- | --- |
+| Sin observaciones pendientes al 13 de diciembre | | |
 
 ## Después de la versión 1
 
