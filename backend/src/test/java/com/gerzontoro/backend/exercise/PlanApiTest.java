@@ -18,10 +18,13 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Collections;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
@@ -47,6 +50,9 @@ class PlanApiTest {
 
     @Autowired
     JdbcTemplate jdbc;
+
+    @Autowired
+    PlanService plans;
 
     MockMvc mvc;
     long exercise;
@@ -146,6 +152,18 @@ class PlanApiTest {
         save("{\"tasks\":[" + six + "]}").andExpect(status().isBadRequest());
 
         assertThat(tasks()).isZero();
+    }
+
+    @Test
+    void theServiceItselfEnforcesOneToFiveTasks() {
+        var task = new PlanService.NewTask(null, "x", null, null);
+
+        assertThatThrownBy(() -> plans.save(exercise, "facilitador-prueba", List.of()))
+                .isInstanceOf(ResponseStatusException.class);
+        assertThatThrownBy(() -> plans.save(exercise, "facilitador-prueba", Collections.nCopies(6, task)))
+                .isInstanceOf(ResponseStatusException.class);
+        assertThat(tasks()).isZero();
+        assertThat(exerciseRow()).isEqualTo("IN_PROGRESS|PLAN|false");
     }
 
     @Test
