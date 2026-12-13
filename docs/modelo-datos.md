@@ -1,6 +1,6 @@
 # Modelo de datos (EX-11)
 
-Estado: el esquema existe como migración Flyway (`backend/src/main/resources/db/migration/V1__esquema_inicial.sql`, EX-17) y las reglas de abajo tienen pruebas en `MigrationsTest`. La aplicación escribe `exercise` y `participant` al iniciar un ejercicio (EX-21) y `sheet_answer` al guardar la ficha (EX-22) y `decision` al registrar cada evento (EX-23); `survey_answer` y `plan_task` todavía no se usan.
+Estado: el esquema existe como migración Flyway (`backend/src/main/resources/db/migration/V1__esquema_inicial.sql`, EX-17) y las reglas de abajo tienen pruebas en `MigrationsTest`. La aplicación escribe `exercise` y `participant` al iniciar un ejercicio (EX-21) y `sheet_answer` al guardar la ficha (EX-22), `decision` al registrar cada evento (EX-23) y `plan_task` al guardar el plan (EX-24); `survey_answer` todavía no se usa.
 
 Valores definidos en EX-21 (la base solo exige que tengan un valor; los controla la aplicación):
 
@@ -9,11 +9,15 @@ Valores definidos en EX-21 (la base solo exige que tengan un valor; los controla
 | `status` | `IN_PROGRESS` | Ejercicio iniciado con los tres roles |
 | `current_step` | `SHEET` | Lo que sigue es la ficha de emergencia |
 | `current_step` | `EVENTS` | La ficha está guardada; se están decidiendo los eventos |
-| `current_step` | `PLAN` | Los siete eventos están decididos; sigue el plan (EX-24) |
+| `current_step` | `PLAN` | Los siete eventos están decididos; sigue el plan |
+| `current_step` | `DONE` | El plan está guardado; se puede corregir |
+| `status` | `FINISHED` | Ejercicio terminado; `finished_at` guarda la primera vez |
+
+En `plan_task`, `responsible` guarda el rol (`OWNER`, `OPERATIONS`, `IT`) o `null`, y `anci_basic` lo pone el servidor según la tarea sugerida.
 
 `sheet_answer` guarda las 19 filas de [ficha-emergencia.md](./ficha-emergencia.md), una por clave (`SheetService.FIELDS`). Cada contacto es un solo texto con nombre y teléfono. Un valor `null` es un dato pendiente.
 
-Los demás pasos y el estado de término se agregan en la tarea que los use.
+
 
 ```mermaid
 erDiagram
