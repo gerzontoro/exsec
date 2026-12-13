@@ -19,6 +19,7 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [nextKey, setNextKey] = useState(1)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -37,7 +38,7 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
         if (!controller.signal.aborted) setError('No se pudo cargar el plan. Revisa la conexión.')
       })
     return () => controller.abort()
-  }, [exerciseId, onSessionExpired])
+  }, [exerciseId, onSessionExpired, attempt])
 
   const full = drafts.length >= MAX_TASKS
 
@@ -129,7 +130,24 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
     )
   }
 
-  if (!suggestions) return error ? <p role="alert">{error}</p> : <p>Cargando plan…</p>
+  // Sin el plan cargado no se muestra el formulario: guardar podría reemplazar tareas que no se ven.
+  if (!suggestions) {
+    if (!error) return <p>Cargando plan…</p>
+    return (
+      <main>
+        <p role="alert">{error}</p>
+        <button
+          type="button"
+          onClick={() => {
+            setError(null)
+            setAttempt(attempt + 1)
+          }}
+        >
+          Reintentar
+        </button>
+      </main>
+    )
+  }
 
   return (
     <main>

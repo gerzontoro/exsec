@@ -83,7 +83,17 @@ export function EventsStage({ exerciseId, onSessionExpired }: EventsStageProps) 
 
   const alert = error && <p role="alert">{error}</p>
 
-  if (!state) return alert || <p>Cargando evento…</p>
+  if (!state) {
+    if (!error) return <p>Cargando evento…</p>
+    return (
+      <main>
+        {alert}
+        <button type="button" onClick={next}>
+          Reintentar
+        </button>
+      </main>
+    )
+  }
 
   if (outcome && state.event) {
     const last = state.event.number === state.totalEvents
