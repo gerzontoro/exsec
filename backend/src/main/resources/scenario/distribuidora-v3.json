@@ -187,5 +187,71 @@
         "whenInactive": "Además, un cliente informa que transfirió dinero a la cuenta falsa."
       }
     }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "event": 1,
+      "action": "Enseñar al equipo a reconocer correos sospechosos y a quién avisar",
+      "responsible": "OWNER",
+      "due": "2 semanas",
+      "anciBasic": "Capacitar periódicamente"
+    },
+    {
+      "id": "T2",
+      "event": 2,
+      "action": "Escribir en una hoja los pasos para desconectar un computador sin apagarlo",
+      "responsible": "IT",
+      "due": "1 semana",
+      "anciBasic": "Respaldar periódicamente la información (menciona planes de respuesta a incidentes)"
+    },
+    {
+      "id": "T3",
+      "event": 3,
+      "action": "Nombrar quién dirige y su suplente, y completar los contactos de la ficha, incluido a quién reportar",
+      "responsible": "OWNER",
+      "due": "1 semana",
+      "anciBasic": "Respaldar periódicamente la información (menciona planes de respuesta a incidentes)"
+    },
+    {
+      "id": "T4",
+      "event": 4,
+      "action": "Crear una planilla impresa para tomar pedidos sin sistema",
+      "responsible": "OPERATIONS",
+      "due": "2 semanas",
+      "anciBasic": null
+    },
+    {
+      "id": "T5",
+      "event": 5,
+      "action": "Activar un segundo paso de verificación en el correo de la empresa",
+      "responsible": "IT",
+      "due": "1 semana",
+      "anciBasic": "Usar múltiples factores de autenticación (MFA)"
+    },
+    {
+      "id": "T6",
+      "event": 5,
+      "action": "Redactar un aviso a clientes, definir un medio alternativo y cambiar claves desde un computador revisado",
+      "responsible": "OPERATIONS",
+      "due": "2 semanas",
+      "anciBasic": null
+    },
+    {
+      "id": "T7",
+      "event": 6,
+      "action": "Probar la recuperación desde la copia y dejar una copia desconectada",
+      "responsible": "IT",
+      "due": "2 semanas",
+      "anciBasic": "Respaldar periódicamente la información"
+    },
+    {
+      "id": "T8",
+      "event": 7,
+      "action": "Definir con ayuda externa quién decide ante una exigencia de pago y a quién se informa",
+      "responsible": "OWNER",
+      "due": "1 mes",
+      "anciBasic": "Respaldar periódicamente la información (menciona planes de respuesta a incidentes)"
+    }
   ]
 }

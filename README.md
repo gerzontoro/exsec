@@ -2,7 +2,7 @@
 
 **Execute + Security.** Simulador de incidentes para que una pyme sin experto ensaye un ataque de ransomware y termine con un plan de emergencia de una página.
 
-> **Estado:** en desarrollo (semana 2 de 4 en curso). Hoy hay una demo desplegada en [exsec.onrender.com](https://exsec.onrender.com) con acceso protegido: se asignan los tres roles, se inicia el ejercicio, se guarda la ficha de emergencia y se recorren los siete eventos registrando decisión, responsable y hora. Todavía no se genera el plan. Lo demás de este documento es el alcance planificado de la versión 1.
+> **Estado:** en desarrollo (semana 2 de 4 en curso). Hoy hay una demo desplegada en [exsec.onrender.com](https://exsec.onrender.com) con acceso protegido: se asignan los tres roles, se inicia el ejercicio, se guarda la ficha de emergencia se recorren los siete eventos registrando decisión, responsable y hora, y se guarda un plan básico de hasta cinco tareas. Todavía no se imprime a PDF. Lo demás de este documento es el alcance planificado de la versión 1.
 >
 > **Demo gratuita:** si lleva 15 minutos sin uso se suspende y la primera visita tarda cerca de un minuto en responder. Necesita una cuenta de facilitador, que no es pública.
 

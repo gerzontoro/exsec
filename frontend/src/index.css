@@ -36,6 +36,7 @@ fieldset {
 }
 
 .field input,
+.field select,
 .field textarea {
   box-sizing: border-box;
   width: 100%;
@@ -47,4 +48,10 @@ fieldset {
   color: #8a4b00;
   font-weight: bold;
   font-size: 0.875rem;
+}
+
+.task {
+  border-left: 3px solid #767676;
+  padding-left: 0.75rem;
+  margin: 1rem 0;
 }

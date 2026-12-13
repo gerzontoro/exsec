@@ -3,7 +3,7 @@ import { postJson } from './api'
 import { timeOfDay } from './event'
 import type { DecisionInput, ExerciseState } from './event'
 import { EventScreen } from './EventScreen'
-import { roleName } from './exercise'
+import { PlanStage } from './PlanStage'
 
 type EventsStageProps = { exerciseId: number; onSessionExpired: () => void }
 
@@ -83,7 +83,17 @@ export function EventsStage({ exerciseId, onSessionExpired }: EventsStageProps) 
 
   const alert = error && <p role="alert">{error}</p>
 
-  if (!state) return alert || <p>Cargando evento…</p>
+  if (!state) {
+    if (!error) return <p>Cargando evento…</p>
+    return (
+      <main>
+        {alert}
+        <button type="button" onClick={next}>
+          Reintentar
+        </button>
+      </main>
+    )
+  }
 
   if (outcome && state.event) {
     const last = state.event.number === state.totalEvents
@@ -117,18 +127,9 @@ export function EventsStage({ exerciseId, onSessionExpired }: EventsStageProps) 
   }
 
   return (
-    <main>
-      <h1>Terminaron los eventos</h1>
+    <>
       {alert}
-      <p>Decisiones registradas. El plan de una página llega con EX-24.</p>
-      <ol>
-        {state.decisions.map((decision) => (
-          <li key={decision.eventNumber}>
-            <strong>{decision.title}:</strong> {decision.optionCode}. {decision.optionText}. Responsable:{' '}
-            {roleName(decision.responsible)}, {timeOfDay(decision.decidedAt)}.
-          </li>
-        ))}
-      </ol>
-    </main>
+      <PlanStage exerciseId={exerciseId} decisions={state.decisions} onSessionExpired={onSessionExpired} />
+    </>
   )
 }
