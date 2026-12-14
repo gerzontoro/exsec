@@ -14,6 +14,7 @@ export function ExerciseFlow({ onSessionExpired }: ExerciseFlowProps) {
   const [answers, setAnswers] = useState<SheetAnswers>({})
   const [pendingCount, setPendingCount] = useState<number | null>(null)
   const [editingSheet, setEditingSheet] = useState(true)
+  const [sheetVersion, setSheetVersion] = useState(0)
 
   if (!exercise) return <StartExerciseScreen onStarted={setExercise} onSessionExpired={onSessionExpired} />
 
@@ -28,19 +29,24 @@ export function ExerciseFlow({ onSessionExpired }: ExerciseFlowProps) {
             setAnswers(saved)
             setPendingCount(pending.length)
             setEditingSheet(false)
+            setSheetVersion((version) => version + 1)
           }}
           onSessionExpired={onSessionExpired}
         />
       )}
       {pendingCount !== null && (
         <div hidden={editingSheet}>
-          <p role="status">
+          <p role="status" className="no-print">
             Ejercicio {exercise.id}: ficha guardada. {pendingLabel(pendingCount)}.{' '}
             <button type="button" onClick={() => setEditingSheet(true)}>
               Editar la ficha
             </button>
           </p>
-          <EventsStage exerciseId={exercise.id} onSessionExpired={onSessionExpired} />
+          <EventsStage
+            exerciseId={exercise.id}
+            sheetVersion={sheetVersion}
+            onSessionExpired={onSessionExpired}
+          />
         </div>
       )}
     </>

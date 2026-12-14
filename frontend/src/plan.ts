@@ -1,12 +1,16 @@
 import type { Role } from './exercise'
 
 export const MAX_TASKS = 5
+// Límites para que el plan quepa en una página. Deben coincidir con PlanService.
+export const MAX_ACTION_LENGTH = 200
+export const MAX_DUE_LENGTH = 40
 
 export type Suggestion = { id: string; action: string; responsible: Role; due: string; anciBasic: string | null }
 
 export type PlanTask = { action: string; responsible: Role | null; due: string | null; anciBasic: string | null }
 
-export type Plan = { suggestions: Suggestion[]; tasks: PlanTask[] }
+/** pending son las claves de la ficha que siguen sin definir. */
+export type Plan = { suggestions: Suggestion[]; tasks: PlanTask[]; pending: string[] }
 
 /** Una tarea en el formulario. responsible vacío significa NO DEFINIDO. */
 export type Draft = { key: string; suggestionId: string | null; action: string; responsible: Role | ''; due: string }

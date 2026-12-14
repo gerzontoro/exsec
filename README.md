@@ -11,7 +11,7 @@
 1. El facilitador inicia sesión y escribe quién ocupa los tres roles.
 2. El grupo completa la ficha de emergencia. Lo que quede vacío se cuenta como pendiente y la ficha se puede editar después.
 3. Recorre siete eventos de un ataque de ransomware. En cada uno registra la decisión y el responsable; se guarda la hora y recién entonces se muestra la consecuencia.
-4. Elige o escribe hasta cinco tareas, con responsable y plazo. Al guardarlas, el ejercicio termina y se ve un plan básico.
+4. Elige o escribe hasta cinco tareas, con responsable y plazo. Al guardarlas, el ejercicio termina y se ve un plan de una página con las tareas y los datos pendientes de la ficha, que se puede imprimir o guardar como PDF.
 
 **Límite importante:** si se recarga la página, la interfaz vuelve al inicio. Lo guardado sigue en la base de datos, pero todavía no se puede retomar.
 
@@ -77,8 +77,8 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 | Elemento | Estado |
 | --- | --- |
 | Acceso del facilitador | Implementado: inicio y cierre de sesión, protección CSRF y bloqueo por intentos, con pruebas automáticas |
-| Roles, ficha, siete eventos y plan básico | Implementados y desplegados, con los datos guardados en PostgreSQL |
-| Plan de una página imprimible a PDF, con los pendientes de la ficha | Pendiente (EX-25) |
+| Roles, ficha, siete eventos y plan | Implementados y desplegados, con los datos guardados en PostgreSQL |
+| Plan de una página imprimible a PDF, con los pendientes de la ficha | Implementado (EX-25); la impresión se probó con la API simulada |
 | Guion en pantalla y preguntas antes y después | Pendientes (EX-26 y EX-27) |
 | Retomar un ejercicio interrumpido | Pendiente (EX-28) |
 | Cobertura medida, Playwright, revisión ASVS y de accesibilidad | Pendientes (EX-29 a EX-31) |

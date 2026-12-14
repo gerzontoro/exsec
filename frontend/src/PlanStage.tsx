@@ -1,25 +1,35 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { putJson } from './api'
 import { timeOfDay } from './event'
 import type { Decided } from './event'
 import { roleName, ROLES } from './exercise'
 import type { Role } from './exercise'
-import { draftsFrom, MAX_TASKS } from './plan'
+import { draftsFrom, MAX_ACTION_LENGTH, MAX_DUE_LENGTH, MAX_TASKS } from './plan'
 import type { Draft, Plan, Suggestion } from './plan'
-import { MAX_VALUE_LENGTH } from './sheet'
+import { pendingBySection, pendingLabel } from './sheet'
 
-type PlanStageProps = { exerciseId: number; decisions: Decided[]; onSessionExpired: () => void }
+type PlanStageProps = {
+  exerciseId: number
+  decisions: Decided[]
+  /** Cambia cada vez que se guarda la ficha, para volver a leer los pendientes. */
+  sheetVersion: number
+  onSessionExpired: () => void
+}
 
-/** Elegir hasta cinco tareas y ver el plan básico (EX-24). */
-export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStageProps) {
-  const [suggestions, setSuggestions] = useState<Suggestion[] | null>(null)
+/** Elegir hasta cinco tareas (EX-24) y ver o imprimir el plan de una página (EX-25). */
+export function PlanStage({ exerciseId, decisions, sheetVersion, onSessionExpired }: PlanStageProps) {
+  const [loaded, setLoaded] = useState<{ key: string; plan: Plan } | null>(null)
+  const [saveCount, setSaveCount] = useState(0)
   const [drafts, setDrafts] = useState<Draft[]>([])
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [nextKey, setNextKey] = useState(1)
   const [attempt, setAttempt] = useState(0)
+  // El formulario se rellena una sola vez: al volver a leer el plan no se pisa lo que se está editando.
+  const filled = useRef(false)
+  const requestKey = `${sheetVersion}-${saveCount}-${attempt}`
 
   useEffect(() => {
     const controller = new AbortController()
@@ -28,7 +38,10 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
         if (response.status === 401) return onSessionExpired()
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         const plan = (await response.json()) as Plan
-        setSuggestions(plan.suggestions)
+        setLoaded({ key: requestKey, plan })
+        setError(null)
+        if (filled.current) return
+        filled.current = true
         if (plan.tasks.length > 0) {
           setDrafts(draftsFrom(plan))
           setSaved(true)
@@ -38,7 +51,16 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
         if (!controller.signal.aborted) setError('No se pudo cargar el plan. Revisa la conexión.')
       })
     return () => controller.abort()
-  }, [exerciseId, onSessionExpired, attempt])
+  }, [exerciseId, onSessionExpired, requestKey])
+
+  const suggestions = loaded?.plan.suggestions
+  // Lo que se muestra como plan es lo último que respondió el servidor, nunca una copia anterior.
+  const current = loaded?.key === requestKey ? loaded.plan : null
+
+  function retry() {
+    setError(null)
+    setAttempt(attempt + 1)
+  }
 
   const full = drafts.length >= MAX_TASKS
 
@@ -71,6 +93,11 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
       setError('Elijan al menos una tarea y escriban la acción de cada una.')
       return
     }
+    // Solo ocurre con un plan guardado antes de estos límites: al escribir, los campos ya no los superan.
+    if (drafts.some((draft) => draft.action.length > MAX_ACTION_LENGTH || draft.due.length > MAX_DUE_LENGTH)) {
+      setError(`Acorten las tareas: la acción admite ${MAX_ACTION_LENGTH} caracteres y el plazo ${MAX_DUE_LENGTH}.`)
+      return
+    }
     setBusy(true)
     setError(null)
     try {
@@ -81,8 +108,10 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
         due: due.trim() || null,
       }))
       const response = await putJson(`/api/exercises/${exerciseId}/plan`, { tasks })
-      if (response.ok) setSaved(true)
-      else if (response.status === 401) onSessionExpired()
+      if (response.ok) {
+        setSaveCount(saveCount + 1)
+        setSaved(true)
+      } else if (response.status === 401) onSessionExpired()
       else setError('No se pudo guardar el plan. Intenta de nuevo.')
     } catch {
       setError('No se pudo conectar con el servidor. Lo escrito sigue en pantalla.')
@@ -105,27 +134,79 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
     </details>
   )
 
+  const loadError = error && (
+    <div className="no-print">
+      <p role="alert">{error}</p>
+      <button type="button" onClick={retry}>
+        Reintentar
+      </button>
+    </div>
+  )
+
+  const confirmation = (
+    <p role="status" className="no-print">
+      Plan guardado. El ejercicio terminó.
+    </p>
+  )
+
   if (saved) {
+    // Aunque falle la lectura, se mantiene el aviso de que el plan ya está guardado.
+    if (!current) {
+      return (
+        <main>
+          {confirmation}
+          {loadError || <p>Cargando plan…</p>}
+        </main>
+      )
+    }
     return (
-      <main>
-        <h1>Plan de acción</h1>
-        <p role="status">Plan guardado. El ejercicio terminó.</p>
+      <main className="plan-sheet">
+        <h1>Plan de emergencia</h1>
+        {confirmation}
+        <h2>Tareas</h2>
         <ol>
-          {drafts.map((draft) => (
-            <li key={draft.key}>
-              <strong>{draft.action}</strong>
+          {current.tasks.map((task, index) => (
+            <li key={index}>
+              <strong>{task.action}</strong>
               <br />
-              Responsable: {draft.responsible ? roleName(draft.responsible) : 'NO DEFINIDO'}. Plazo:{' '}
-              {draft.due.trim() || 'NO DEFINIDO'}.
+              Responsable: {task.responsible ? roleName(task.responsible) : 'NO DEFINIDO'}. Plazo:{' '}
+              {task.due ?? 'NO DEFINIDO'}.
+              {task.anciBasic && (
+                <>
+                  <br />
+                  Básico ANCI: {task.anciBasic}.
+                </>
+              )}
             </li>
           ))}
         </ol>
+        <h2>Ficha de emergencia: {pendingLabel(current.pending.length)}</h2>
+        <div className="columns">
+          {pendingBySection(current.pending).map((section) => (
+            <section key={section.title}>
+              <h3>{section.title}</h3>
+              <ul>
+                {section.fields.map((field) => (
+                  <li key={field.key}>{field.label}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
         <p>
-          <button type="button" onClick={() => setSaved(false)}>
-            Corregir el plan
-          </button>
+          <small>Plan de un ejercicio de práctica. No es asesoría ni acredita cumplimiento.</small>
         </p>
-        {history}
+        <div className="no-print">
+          <p>
+            <button type="button" onClick={() => window.print()}>
+              Imprimir o guardar como PDF
+            </button>{' '}
+            <button type="button" onClick={() => setSaved(false)}>
+              Corregir el plan
+            </button>
+          </p>
+          {history}
+        </div>
       </main>
     )
   }
@@ -133,20 +214,7 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
   // Sin el plan cargado no se muestra el formulario: guardar podría reemplazar tareas que no se ven.
   if (!suggestions) {
     if (!error) return <p>Cargando plan…</p>
-    return (
-      <main>
-        <p role="alert">{error}</p>
-        <button
-          type="button"
-          onClick={() => {
-            setError(null)
-            setAttempt(attempt + 1)
-          }}
-        >
-          Reintentar
-        </button>
-      </main>
-    )
+    return <main>{loadError}</main>
   }
 
   return (
@@ -189,7 +257,7 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
                 <label htmlFor={`action-${draft.key}`}>Acción {index + 1}</label>
                 <textarea
                   id={`action-${draft.key}`}
-                  maxLength={MAX_VALUE_LENGTH}
+                  maxLength={MAX_ACTION_LENGTH}
                   value={draft.action}
                   onChange={(e) => change(draft.key, { action: e.target.value })}
                 />
@@ -214,7 +282,7 @@ export function PlanStage({ exerciseId, decisions, onSessionExpired }: PlanStage
                 <input
                   id={`due-${draft.key}`}
                   type="text"
-                  maxLength={MAX_VALUE_LENGTH}
+                  maxLength={MAX_DUE_LENGTH}
                   value={draft.due}
                   onChange={(e) => change(draft.key, { due: e.target.value })}
                 />

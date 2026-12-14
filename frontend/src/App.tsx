@@ -38,7 +38,7 @@ export default function App() {
 
   return (
     <>
-      <p>
+      <p className="no-print">
         Sesión de {session.info.username}{' '}
         <button type="button" onClick={handleLogout}>
           Cerrar sesión

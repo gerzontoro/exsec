@@ -13,7 +13,7 @@ Valores definidos en EX-21 (la base solo exige que tengan un valor; los controla
 | `current_step` | `DONE` | El plan está guardado; se puede corregir |
 | `status` | `FINISHED` | Ejercicio terminado; `finished_at` guarda la primera vez |
 
-En `plan_task`, `responsible` guarda el rol (`OWNER`, `OPERATIONS`, `IT`) o `null`, y `anci_basic` lo pone el servidor según la tarea sugerida.
+En `plan_task`, `responsible` guarda el rol (`OWNER`, `OPERATIONS`, `IT`) o `null`, y `anci_basic` lo pone el servidor según la tarea sugerida. `action` admite 200 caracteres y `due` 40, para que el plan quepa en una página (EX-25); el límite lo aplica la API, no la base. Los pendientes que muestra el plan no se guardan: se calculan desde `sheet_answer`.
 
 `sheet_answer` guarda las 19 filas de [ficha-emergencia.md](./ficha-emergencia.md), una por clave (`SheetService.FIELDS`). Cada contacto es un solo texto con nombre y teléfono. Un valor `null` es un dato pendiente.
 

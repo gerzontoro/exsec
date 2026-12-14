@@ -6,13 +6,18 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
-/** Plan básico (EX-24): hasta cinco tareas. Guardarlo termina el ejercicio. */
+/** Plan de una página (EX-24 y EX-25): hasta cinco tareas y los pendientes de la ficha. Guardarlo termina el ejercicio. */
 @Service
 class PlanService {
 
     static final int MAX_TASKS = 5;
+    // Límites para que el plan quepa en una página. Deben coincidir con frontend/src/plan.ts.
+    static final int MAX_ACTION_LENGTH = 200;
+    static final int MAX_DUE_LENGTH = 40;
     static final String STEP_DONE = "DONE";
     static final String STATUS_FINISHED = "FINISHED";
     private static final String NOT_DEFINED = "NO DEFINIDO";
@@ -22,7 +27,8 @@ class PlanService {
 
     record NewTask(String suggestionId, String action, Role responsible, String due) {}
 
-    record Plan(List<Scenario.Task> suggestions, List<PlanTask> tasks) {}
+    /** {@code pending}: claves de la ficha sin definir, en el orden de la ficha. */
+    record Plan(List<Scenario.Task> suggestions, List<PlanTask> tasks, List<String> pending) {}
 
     private final JdbcTemplate jdbc;
     private final Scenario scenario;
@@ -43,14 +49,22 @@ class PlanService {
             return new PlanTask(rs.getString("action"), role == null ? null : Role.valueOf(role),
                     rs.getString("due"), rs.getString("anci_basic"));
         }, exerciseId);
-        return new Plan(scenario.tasks(), tasks);
+        return new Plan(scenario.tasks(), tasks, pendingFields(exerciseId));
+    }
+
+    private List<String> pendingFields(long exerciseId) {
+        Set<String> answered = new HashSet<>(jdbc.queryForList(
+                "select field_key from sheet_answer where exercise_id = ? and value is not null",
+                String.class, exerciseId));
+        return SheetService.FIELDS.stream().filter(field -> !answered.contains(field)).toList();
     }
 
     private boolean isValid(List<NewTask> tasks) {
         return tasks != null && !tasks.isEmpty() && tasks.size() <= MAX_TASKS
                 && tasks.stream().allMatch(task -> task != null
                 && task.action() != null && Text.isValid(task.action()) && !Text.trim(task.action()).isEmpty()
-                && Text.isValid(task.due())
+                && Text.trim(task.action()).length() <= MAX_ACTION_LENGTH
+                && Text.isValid(task.due()) && (due(task.due()) == null || due(task.due()).length() <= MAX_DUE_LENGTH)
                 && (task.suggestionId() == null || scenario.task(task.suggestionId()) != null));
     }
 

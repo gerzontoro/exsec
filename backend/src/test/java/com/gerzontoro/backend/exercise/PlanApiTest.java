@@ -167,6 +167,35 @@ class PlanApiTest {
     }
 
     @Test
+    void thePlanListsThePendingSheetFieldsInOrder() throws Exception {
+        send(put(url("/sheet")), "{\"answers\":{\"who_leads\":\"Gerente\"}}").andExpect(status().isOk());
+
+        mvc.perform(get(url("/plan"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.pending.length()").value(18))
+                .andExpect(jsonPath("$.pending[0]").value("who_substitutes"))
+                .andExpect(jsonPath("$.pending[17]").value("continuity_channel"));
+    }
+
+    @Test
+    void acceptsAnActionAndADueOfTheMaximumLength() throws Exception {
+        save(task("a".repeat(200), "p".repeat(40))).andExpect(status().isNoContent());
+
+        assertThat(tasks()).isOne();
+    }
+
+    @Test
+    void rejectsAnActionOrADueThatWouldNotFitOnThePage() throws Exception {
+        save(task("a".repeat(201), "1 semana")).andExpect(status().isBadRequest());
+        save(task("Imprimir los contactos", "p".repeat(41))).andExpect(status().isBadRequest());
+
+        assertThat(tasks()).isZero();
+    }
+
+    private static String task(String action, String due) {
+        return "{\"tasks\":[{\"action\":\"" + action + "\",\"due\":\"" + due + "\"}]}";
+    }
+
+    @Test
     void thereIsNoPlanBeforeTheLastDecision() throws Exception {
         jdbc.update("update exercise set current_step = 'EVENTS' where id = ?", exercise);
 

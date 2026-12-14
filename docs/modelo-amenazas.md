@@ -109,6 +109,13 @@ Primera ruta que guarda datos: `POST /api/exercises`. La comprueban `ExerciseApi
 | A4 | Mitigada | Probado (`PlanApiTest`): sexta tarea, acción vacía, sugerencia o responsable desconocidos y plan antes de terminar los eventos se rechazan. |
 | A9 | Mitigada, con el límite ya aceptado | Probado: las tareas sugeridas no se entregan antes de la última decisión. |
 
+## Estado tras EX-25 (14 de diciembre de 2026)
+
+| ID | Estado | Evidencia y pendiente |
+| --- | --- | --- |
+| A5 | Parcial | Probado (`PlanApiTest`): acciones de más de 200 caracteres y plazos de más de 40 se rechazan. La impresión usa el texto escapado por React. |
+| A13 | Mitigada | Los pendientes de la ficha llegan junto al plan, que solo entrega el ejercicio propio (404 para otro facilitador). |
+
 ## Condición antes de publicar
 
 No desplegar datos de ejercicios en una URL pública sin el acceso protegido. En el backlog, EX-20 (acceso) va antes que EX-19 (despliegue), así que la primera demo pública ya nace con el acceso protegido. Lo pendiente de A1 y A2 se comprobó a mano en la URL pública el 12 de diciembre (ver la tabla anterior para lo que sigue sin confirmar).
