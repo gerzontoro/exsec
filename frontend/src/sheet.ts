@@ -58,3 +58,11 @@ export function pendingLabel(count: number): string {
   if (count === 0) return 'No quedan datos pendientes'
   return count === 1 ? 'Queda 1 dato pendiente' : `Quedan ${count} datos pendientes`
 }
+
+/** Agrupa los datos pendientes como en la ficha, sin secciones vacías. */
+export function pendingBySection(keys: string[]): { title: string; fields: SheetField[] }[] {
+  return SHEET_SECTIONS.map(({ title, fields }) => ({
+    title,
+    fields: fields.filter((field) => keys.includes(field.key)),
+  })).filter((section) => section.fields.length > 0)
+}

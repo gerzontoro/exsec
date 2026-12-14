@@ -5,7 +5,7 @@ import type { DecisionInput, ExerciseState } from './event'
 import { EventScreen } from './EventScreen'
 import { PlanStage } from './PlanStage'
 
-type EventsStageProps = { exerciseId: number; onSessionExpired: () => void }
+type EventsStageProps = { exerciseId: number; sheetVersion: number; onSessionExpired: () => void }
 
 type Outcome = { consequence: string; decidedAt: string }
 
@@ -20,7 +20,7 @@ async function fetchState(exerciseId: number, signal?: AbortSignal): Promise<Exe
 }
 
 /** Recorre los eventos: decidir, leer la consecuencia y pasar al siguiente (EX-23). */
-export function EventsStage({ exerciseId, onSessionExpired }: EventsStageProps) {
+export function EventsStage({ exerciseId, sheetVersion, onSessionExpired }: EventsStageProps) {
   const [state, setState] = useState<ExerciseState | null>(null)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -129,7 +129,12 @@ export function EventsStage({ exerciseId, onSessionExpired }: EventsStageProps) 
   return (
     <>
       {alert}
-      <PlanStage exerciseId={exerciseId} decisions={state.decisions} onSessionExpired={onSessionExpired} />
+      <PlanStage
+        exerciseId={exerciseId}
+        decisions={state.decisions}
+        sheetVersion={sheetVersion}
+        onSessionExpired={onSessionExpired}
+      />
     </>
   )
 }
