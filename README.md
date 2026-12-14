@@ -2,15 +2,26 @@
 
 **Execute + Security.** Simulador de incidentes para que una pyme sin experto ensaye un ataque de ransomware y termine con un plan de emergencia de una página.
 
-> **Estado:** en desarrollo (semana 3 de 4). Hoy hay una demo desplegada en [exsec.onrender.com](https://exsec.onrender.com) con acceso protegido: se asignan los tres roles, se inicia el ejercicio, se guarda la ficha de emergencia se recorren los siete eventos registrando decisión, responsable y hora, y se guarda un plan básico de hasta cinco tareas. Todavía no se imprime a PDF. Lo demás de este documento es el alcance planificado de la versión 1.
+> **Estado:** en desarrollo (semana 3 de 4, al 13 de diciembre de 2026). El ejercicio ya se puede recorrer de principio a fin en la [demo](https://exsec.onrender.com). Faltan, entre otras cosas, la impresión a PDF, el guion en pantalla y las preguntas antes y después ([ver avance](#avance)).
 >
 > **Demo gratuita:** si lleva 15 minutos sin uso se suspende y la primera visita tarda cerca de un minuto en responder. Necesita una cuenta de facilitador, que no es pública.
 
+## Qué hace hoy
+
+1. El facilitador inicia sesión y escribe quién ocupa los tres roles.
+2. El grupo completa la ficha de emergencia. Lo que quede vacío se cuenta como pendiente y la ficha se puede editar después.
+3. Recorre siete eventos de un ataque de ransomware. En cada uno registra la decisión y el responsable; se guarda la hora y recién entonces se muestra la consecuencia.
+4. Elige o escribe hasta cinco tareas, con responsable y plazo. Al guardarlas, el ejercicio termina y se ve un plan básico.
+
+**Límite importante:** si se recarga la página, la interfaz vuelve al inicio. Lo guardado sigue en la base de datos, pero todavía no se puede retomar.
+
 ## El problema
 
-Cuando ocurre un ciberataque, muchas pymes tendrían que improvisar: no está claro quién decide, a quién llamar ni cómo recuperarse. En Chile, [el 46 % de las pymes según en una encuesta de Mastercard no tiene plan de ciberseguridad](https://www.trendtic.cl/2026/09/reciente-estudio-revela-que-el-46-de-las-pymes-encuestadas-en-chile-aun-no-cuenta-con-un-plan-de-ciberseguridad/).
+Cuando ocurre un ciberataque, muchas pymes tendrían que improvisar: no está claro quién decide, a quién llamar ni cómo recuperarse. En Chile, [el 46 % de las pymes encuestadas no tiene un plan de ciberseguridad](https://www.itsitio.com/ch/seguridad/el-46-de-las-pymes-chilenas-aun-no-tiene-un-plan-de-ciberseguridad-segun-un-estudio-de-mastercard/), según una encuesta de Mastercard y PCMI de 2026 (2.400 participantes en 12 países; la nota no informa cuántos eran de Chile).
 
 ## La propuesta
+
+Esta es la sesión completa que busca la versión 1; lo que ya funciona está en [Qué hace hoy](#qué-hace-hoy).
 
 Una sesión de 30 a 45 minutos, en español claro, con una sola pantalla compartida. El objetivo es que cualquier integrante pueda facilitarla siguiendo un guion.
 
@@ -65,17 +76,19 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 
 | Elemento | Estado |
 | --- | --- |
-| Ficha, escenario y guion | Escritos. Se hizo una prueba en papel con tres conocidos; las versiones actuales del escenario y guion no se han probado |
-| Bocetos, modelo de datos, decisiones y amenazas | Diseñados |
-| API y pantalla del primer evento | Implementadas, con datos fijos |
-| Base de datos | Esquema inicial creado por migraciones y probado (aún sin uso desde la aplicación) |
-| Acceso del facilitador | Inicio de sesión, cierre, protección CSRF y bloqueo por intentos, con pruebas automáticas. Las banderas de la cookie de sesión (`HttpOnly`, `Secure`, `SameSite=Strict`) se comprobaron a mano en la URL pública |
-| Despliegue | Imagen Docker construida y probada en el CI; servicio en Render conectado a Neon, con migraciones aplicadas ([ADR 0005](docs/adr/0005-despliegue.md)). Verificado a mano en la URL pública: arranca, rechaza clave incorrecta, deja entrar con la correcta y la cookie de sesión sale con las banderas esperadas |
-| Ejercicio completo y plan | Pendientes |
+| Acceso del facilitador | Implementado: inicio y cierre de sesión, protección CSRF y bloqueo por intentos, con pruebas automáticas |
+| Roles, ficha, siete eventos y plan básico | Implementados y desplegados, con los datos guardados en PostgreSQL |
+| Plan de una página imprimible a PDF, con los pendientes de la ficha | Pendiente (EX-25) |
+| Guion en pantalla y preguntas antes y después | Pendientes (EX-26 y EX-27) |
+| Retomar un ejercicio interrumpido | Pendiente (EX-28) |
+| Cobertura medida, Playwright, revisión ASVS y de accesibilidad | Pendientes (EX-29 a EX-31) |
+| Pilotos | Pendientes (EX-32 y EX-33). Solo se hizo una prueba en papel con tres conocidos, con versiones anteriores del escenario y del guion |
+
+El plan semana a semana está en [BACKLOG.md](BACKLOG.md).
 
 ## Documentación
 
-- [Escenario](docs/escenario.md) y [guion](docs/guion.md) (contienen consecuencias: no leer si vas a participar)
+- [Escenario](docs/escenario.md), [guion](docs/guion.md) y [diseños de cada tarea](docs/superpowers/specs/) (contienen consecuencias: no leer si vas a participar)
 - [Ficha de emergencia](docs/ficha-emergencia.md)
 - [Objetivos](docs/objetivos.md) y [resultados de la prueba en papel](docs/resultados-prueba-1.md)
 - [Comparación con Exercise in a Box](docs/comparacion-exercise-in-a-box.md)
@@ -86,20 +99,20 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 
 ## Tecnologías
 
-| Capa | Herramienta | Estado |
+| Capa | Herramienta | Uso actual |
 | --- | --- | --- |
-| Backend | Java 25 y Spring Boot 4.2 | En uso |
-| Interfaz | React, TypeScript y Vite | En uso |
-| Datos | PostgreSQL y Flyway | En uso: esquema inicial con migraciones, aplicado en Neon (plan gratuito) |
-| Pruebas | JUnit, Testcontainers y Playwright | JUnit y Testcontainers en uso (arranque y migraciones). Playwright, previsto |
-| Integración y seguridad | GitHub Actions, CodeQL y Dependabot | En uso (EX-18) |
-| Despliegue | Docker en Render | En uso (EX-19, plan gratuito) |
+| Backend | Java 25, Spring Boot 4.2 y Spring Security | API y sesión del facilitador |
+| Interfaz | React, TypeScript y Vite | Pantallas del ejercicio |
+| Datos | PostgreSQL y Flyway | Migraciones aplicadas; en producción, Neon (plan gratuito) |
+| Pruebas | JUnit y Testcontainers | 94 pruebas del backend sobre PostgreSQL real, todas aprobadas en el CI (13 de diciembre). La interfaz aún no tiene pruebas automáticas; Playwright está previsto |
+| Integración y seguridad | GitHub Actions, CodeQL y Dependabot | En cada pull request y cada semana |
+| Despliegue | Docker en Render | Se despliega al fusionar en `main` (plan gratuito) |
 
-La versión 1 será un monolito: un servicio entregará la API y la interfaz web, conectado a una base de datos.
+Es un monolito: un solo contenedor entrega la API y la interfaz web, conectado a la base de datos ([ADR 0001](docs/adr/0001-monolito.md)).
 
 ## Cómo ejecutarlo
 
-Requisitos: Java 25, Node.js 20.19+ o 22.12+ y Docker Desktop (para la base local y las pruebas). Comandos para Windows (CMD).
+Requisitos: Java 25, Node.js 20.19+ o 22.12+ (el CI y la imagen usan Node 24) y Docker Desktop (para la base local y las pruebas). Comandos para Windows (CMD).
 
 API, en una terminal:
 
@@ -149,12 +162,20 @@ Abre la dirección que muestra Vite. Ingresa con la cuenta de arriba. La API (`/
 
 ## Calidad y seguridad
 
+**En uso hoy**
+
+- Cada pull request ejecuta las pruebas del backend, el lint y el build del frontend, y un análisis CodeQL (Java y TypeScript)
+- El CI construye la imagen Docker y recorre un ejercicio completo contra ella
+- Dependabot propone actualizaciones cada semana (configuración en `.github/`)
+- [Modelo de amenazas](docs/modelo-amenazas.md) con STRIDE
+
+**Metas de la versión 1, todavía sin verificar**
+
 - Controles aplicables del nivel 1 de [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS)
-- Modelo de amenazas con STRIDE
 - Pruebas automáticas sobre al menos el 70 % de la lógica del ejercicio
 - Interfaz usable con teclado y con buen contraste
-- Cada pull request ejecuta las pruebas del backend, el lint y el build del frontend, y un análisis CodeQL (Java y TypeScript); Dependabot propone actualizaciones cada semana (configuración en `.github/`)
-- En los pilotos se usan solo datos ficticios. No subas datos personales ni información confidencial a este repositorio
+
+En los pilotos se usan solo datos ficticios. No subas datos personales ni información confidencial a este repositorio.
 
 ## Forma de trabajo
 
