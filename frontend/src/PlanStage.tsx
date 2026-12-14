@@ -111,8 +111,7 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, onSessionExpire
       if (response.ok) {
         setSaveCount(saveCount + 1)
         setSaved(true)
-      }
-      else if (response.status === 401) onSessionExpired()
+      } else if (response.status === 401) onSessionExpired()
       else setError('No se pudo guardar el plan. Intenta de nuevo.')
     } catch {
       setError('No se pudo conectar con el servidor. Lo escrito sigue en pantalla.')
@@ -144,16 +143,26 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, onSessionExpire
     </div>
   )
 
+  const confirmation = (
+    <p role="status" className="no-print">
+      Plan guardado. El ejercicio terminó.
+    </p>
+  )
+
   if (saved) {
+    // Aunque falle la lectura, se mantiene el aviso de que el plan ya está guardado.
     if (!current) {
-      return <main>{loadError || <p>Cargando plan…</p>}</main>
+      return (
+        <main>
+          {confirmation}
+          {loadError || <p>Cargando plan…</p>}
+        </main>
+      )
     }
     return (
       <main className="plan-sheet">
         <h1>Plan de emergencia</h1>
-        <p role="status" className="no-print">
-          Plan guardado. El ejercicio terminó.
-        </p>
+        {confirmation}
         <h2>Tareas</h2>
         <ol>
           {current.tasks.map((task, index) => (
