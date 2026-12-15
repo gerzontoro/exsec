@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import { postJson } from './api'
+import { DecisionHistory } from './DecisionHistory'
 import { timeOfDay } from './event'
 import type { DecisionInput, ExerciseState } from './event'
 import { EventScreen } from './EventScreen'
+import { Guide } from './Guide'
+import { CONSEQUENCE_GUIDE, REFLECTION_GUIDE, RULES_GUIDE, WELCOME_GUIDE } from './guideTexts'
 import { PlanStage } from './PlanStage'
+import { StepScreen } from './StepScreen'
 
 type EventsStageProps = { exerciseId: number; sheetVersion: number; onSessionExpired: () => void }
 
@@ -19,12 +23,17 @@ async function fetchState(exerciseId: number, signal?: AbortSignal): Promise<Exe
   return (await response.json()) as ExerciseState
 }
 
-/** Recorre los eventos: decidir, leer la consecuencia y pasar al siguiente (EX-23). */
+/**
+ * Recorre los eventos: decidir, leer la consecuencia y pasar al siguiente (EX-23). Antes y después van los pasos
+ * del guion que solo se conversan (EX-26). No se guardan: se deducen del estado del ejercicio.
+ */
 export function EventsStage({ exerciseId, sheetVersion, onSessionExpired }: EventsStageProps) {
   const [state, setState] = useState<ExerciseState | null>(null)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [intro, setIntro] = useState<'welcome' | 'rules' | 'done'>('welcome')
+  const [reflected, setReflected] = useState(false)
 
   const show = useCallback(
     (loaded: ExerciseState | null) => {
@@ -101,12 +110,33 @@ export function EventsStage({ exerciseId, sheetVersion, onSessionExpired }: Even
       <main>
         <h1>Consecuencia</h1>
         <p role="status">{outcome.consequence}</p>
+        <Guide {...CONSEQUENCE_GUIDE} />
         <p>Decisión registrada a las {timeOfDay(outcome.decidedAt)}.</p>
         {alert}
         <button type="button" onClick={next} autoFocus>
-          {last ? 'Ver el resumen' : 'Siguiente evento'}
+          {last ? 'Continuar a la reflexión' : 'Siguiente evento'}
         </button>
       </main>
+    )
+  }
+
+  if (state.event?.number === 1 && intro !== 'done') {
+    return intro === 'welcome' ? (
+      <StepScreen
+        key="welcome"
+        title="Bienvenida"
+        guide={WELCOME_GUIDE}
+        action="Continuar a las reglas"
+        onContinue={() => setIntro('rules')}
+      />
+    ) : (
+      <StepScreen
+        key="rules"
+        title="Reglas"
+        guide={RULES_GUIDE}
+        action="Comenzar los eventos"
+        onContinue={() => setIntro('done')}
+      />
     )
   }
 
@@ -123,6 +153,21 @@ export function EventsStage({ exerciseId, sheetVersion, onSessionExpired }: Even
           onDecide={decide}
         />
       </>
+    )
+  }
+
+  // Con el plan ya guardado, la reflexión quedó atrás.
+  if (state.currentStep !== 'DONE' && !reflected) {
+    return (
+      <StepScreen
+        title="Reflexión"
+        guide={REFLECTION_GUIDE}
+        action="Continuar al plan"
+        onContinue={() => setReflected(true)}
+      >
+        {alert}
+        <DecisionHistory decisions={state.decisions} />
+      </StepScreen>
     )
   }
 

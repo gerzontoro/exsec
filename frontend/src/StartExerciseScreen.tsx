@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { postJson } from './api'
+import { Guide } from './Guide'
+import { START_GUIDE } from './guideTexts'
 import { ROLES } from './exercise'
 import type { Exercise, Role } from './exercise'
 
@@ -46,6 +48,7 @@ export function StartExerciseScreen({ onStarted, onSessionExpired }: StartExerci
   return (
     <main>
       <h1>Nuevo ejercicio</h1>
+      <Guide {...START_GUIDE} />
       <form onSubmit={handleSubmit}>
         <fieldset>
           <legend>Marca cada rol cuando tenga una persona asignada</legend>

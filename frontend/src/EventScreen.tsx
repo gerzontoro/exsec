@@ -3,6 +3,8 @@ import type { FormEvent } from 'react'
 import type { DecisionInput, OptionCode, ScenarioEvent } from './event'
 import { ROLES } from './exercise'
 import type { Role } from './exercise'
+import { Guide } from './Guide'
+import { eventGuide } from './guideTexts'
 import { MAX_VALUE_LENGTH } from './sheet'
 
 type EventScreenProps = {
@@ -35,6 +37,7 @@ export function EventScreen({ event, totalEvents, busy, onDecide }: EventScreenP
       </p>
       <h1>{event.title}</h1>
       <p>{event.situation}</p>
+      <Guide {...eventGuide(event.number)} />
       <form onSubmit={handleSubmit}>
         <fieldset>
           <legend>{event.question}</legend>
