@@ -6,7 +6,7 @@
 **Facilitador:** autor del proyecto
 **Escenario:** Distribuidora El Ejemplo, versión 3 ([escenario.md](./escenario.md))
 
-> La aplicación muestra lo que se lee y se pregunta en cada paso; la copia está en [guide.ts](../frontend/src/guide.ts). Si cambia un texto aquí, hay que cambiarlo allí.
+> La aplicación muestra lo que se lee y se pregunta en cada paso; la copia está en [guideTexts.ts](../frontend/src/guideTexts.ts). Si cambia un texto aquí, hay que cambiarlo allí.
 
 > Esta pauta es para el facilitador. No se entrega a los participantes: contiene marcas internas del escenario. La empresa, las personas y los hechos son ficticios.
 

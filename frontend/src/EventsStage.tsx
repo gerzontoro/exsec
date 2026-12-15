@@ -5,7 +5,7 @@ import { timeOfDay } from './event'
 import type { DecisionInput, ExerciseState } from './event'
 import { EventScreen } from './EventScreen'
 import { Guide } from './Guide'
-import { CONSEQUENCE_GUIDE, REFLECTION_GUIDE, RULES_GUIDE, WELCOME_GUIDE } from './guide'
+import { CONSEQUENCE_GUIDE, REFLECTION_GUIDE, RULES_GUIDE, WELCOME_GUIDE } from './guideTexts'
 import { PlanStage } from './PlanStage'
 import { StepScreen } from './StepScreen'
 

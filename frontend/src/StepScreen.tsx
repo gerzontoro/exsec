@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { Guide } from './Guide'
-import type { GuideText } from './guide'
+import type { GuideText } from './guideTexts'
 
 type StepScreenProps = {
   title: string

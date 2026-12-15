@@ -1,4 +1,4 @@
-import type { GuideText } from './guide'
+import type { GuideText } from './guideTexts'
 
 /** Lo que el facilitador lee y pregunta en este paso (EX-26). No se imprime. */
 export function Guide({ read, ask, notes }: GuideText) {

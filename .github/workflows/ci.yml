@@ -48,6 +48,11 @@ jobs:
           node-version: "24"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      # Windows no distingue mayúsculas: "./Guide" abriría guide.ts y la pantalla quedaría en blanco.
+      - name: Comprobar nombres que solo cambian en mayúsculas
+        run: |
+          repetidos=$(git ls-files src | grep -E '\.(ts|tsx|js|jsx)$' | sed -E 's/\.[^./]+$//' | tr '[:upper:]' '[:lower:]' | sort | uniq -d)
+          if [ -n "$repetidos" ]; then echo "Nombres que chocan en Windows: $repetidos"; exit 1; fi
       - run: npm ci
       - run: npm run lint
       - run: npm run build

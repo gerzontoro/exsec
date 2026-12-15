@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { postJson } from './api'
 import { Guide } from './Guide'
-import { START_GUIDE } from './guide'
+import { START_GUIDE } from './guideTexts'
 import { ROLES } from './exercise'
 import type { Exercise, Role } from './exercise'
 

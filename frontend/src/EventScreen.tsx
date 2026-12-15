@@ -4,7 +4,7 @@ import type { DecisionInput, OptionCode, ScenarioEvent } from './event'
 import { ROLES } from './exercise'
 import type { Role } from './exercise'
 import { Guide } from './Guide'
-import { eventGuide } from './guide'
+import { eventGuide } from './guideTexts'
 import { MAX_VALUE_LENGTH } from './sheet'
 
 type EventScreenProps = {

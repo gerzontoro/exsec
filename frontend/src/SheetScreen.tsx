@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import { putJson } from './api'
 import { Guide } from './Guide'
-import { SHEET_GUIDE } from './guide'
+import { SHEET_GUIDE } from './guideTexts'
 import { isPending, MAX_VALUE_LENGTH, pendingLabel, SHEET_SECTIONS } from './sheet'
 import type { SheetAnswers } from './sheet'
 
