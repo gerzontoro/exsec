@@ -45,6 +45,7 @@ export function ExerciseFlow({ onSessionExpired }: ExerciseFlowProps) {
           <EventsStage
             exerciseId={exercise.id}
             sheetVersion={sheetVersion}
+            sheetAnswers={answers}
             onSessionExpired={onSessionExpired}
           />
         </div>
