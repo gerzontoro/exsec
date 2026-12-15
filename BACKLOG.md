@@ -115,7 +115,7 @@ Comentarios menores de las revisiones automáticas. Se revisan en EX-34 si queda
 
 | Fecha | PR | Observación |
 | --- | --- | --- |
-| Sin observaciones pendientes al 13 de diciembre | | |
+| 14 dic | #94 | Graphify (P3): el plan usa `??` para el plazo y `||` sería más robusto. Hoy no ocurre: la API convierte un plazo vacío en `null` (`PlanService.due`) |
 
 ## Después de la versión 1
 
