@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { putJson } from './api'
-import { timeOfDay } from './event'
+import { DecisionHistory } from './DecisionHistory'
 import type { Decided } from './event'
 import { roleName, ROLES } from './exercise'
 import type { Role } from './exercise'
+import { Guide } from './Guide'
+import { CLOSING_GUIDE, PLAN_GUIDE } from './guide'
 import { draftsFrom, MAX_ACTION_LENGTH, MAX_DUE_LENGTH, MAX_TASKS } from './plan'
 import type { Draft, Plan, Suggestion } from './plan'
 import { pendingBySection, pendingLabel } from './sheet'
+import { StepScreen } from './StepScreen'
 
 type PlanStageProps = {
   exerciseId: number
@@ -23,6 +26,7 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, onSessionExpire
   const [saveCount, setSaveCount] = useState(0)
   const [drafts, setDrafts] = useState<Draft[]>([])
   const [saved, setSaved] = useState(false)
+  const [closing, setClosing] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [nextKey, setNextKey] = useState(1)
@@ -120,19 +124,7 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, onSessionExpire
     }
   }
 
-  const history = (
-    <details>
-      <summary>Decisiones registradas ({decisions.length})</summary>
-      <ol>
-        {decisions.map((decision) => (
-          <li key={decision.eventNumber}>
-            <strong>{decision.title}:</strong> {decision.optionCode}. {decision.optionText}. Responsable:{' '}
-            {roleName(decision.responsible)}, {timeOfDay(decision.decidedAt)}.
-          </li>
-        ))}
-      </ol>
-    </details>
-  )
+  const history = <DecisionHistory decisions={decisions} />
 
   const loadError = error && (
     <div className="no-print">
@@ -148,6 +140,10 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, onSessionExpire
       Plan guardado. El ejercicio terminó.
     </p>
   )
+
+  if (saved && closing) {
+    return <StepScreen title="Cierre" guide={CLOSING_GUIDE} action="Volver al plan" onContinue={() => setClosing(false)} />
+  }
 
   if (saved) {
     // Aunque falle la lectura, se mantiene el aviso de que el plan ya está guardado.
@@ -203,6 +199,9 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, onSessionExpire
             </button>{' '}
             <button type="button" onClick={() => setSaved(false)}>
               Corregir el plan
+            </button>{' '}
+            <button type="button" onClick={() => setClosing(true)}>
+              Continuar al cierre
             </button>
           </p>
           {history}
@@ -220,10 +219,7 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, onSessionExpire
   return (
     <main>
       <h1>Plan de acción</h1>
-      <p>
-        Elijan hasta {MAX_TASKS} tareas. Cada una lleva una acción, una persona responsable y un plazo. Si no pueden
-        definir un dato, déjenlo como NO DEFINIDO.
-      </p>
+      <Guide {...PLAN_GUIDE} />
       <form onSubmit={handleSubmit}>
         {/* Mientras se guarda no se puede editar: lo que se muestra como guardado es lo que se envió. */}
         <fieldset className="plain" disabled={busy}>

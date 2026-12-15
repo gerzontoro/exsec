@@ -64,6 +64,28 @@ fieldset.plain {
   min-width: 0;
 }
 
+/* Guion del facilitador (EX-26). */
+.guide {
+  border-left: 4px solid #1d4ed8;
+  background: #eef2ff;
+  padding: 0.25rem 1rem;
+  margin: 1rem 0;
+}
+
+.guide h2 {
+  font-size: 1rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.guide p,
+.guide ul {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.note {
+  font-size: 0.875rem;
+}
+
 /* Plan de una página (EX-25). */
 .plan-sheet {
   overflow-wrap: anywhere;

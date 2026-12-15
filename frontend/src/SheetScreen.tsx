@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import { putJson } from './api'
+import { Guide } from './Guide'
+import { SHEET_GUIDE } from './guide'
 import { isPending, MAX_VALUE_LENGTH, pendingLabel, SHEET_SECTIONS } from './sheet'
 import type { SheetAnswers } from './sheet'
 
@@ -49,10 +51,7 @@ export function SheetScreen({ exerciseId, initialAnswers, onSaved, onSessionExpi
   return (
     <main>
       <h1>Ficha de emergencia</h1>
-      <p>
-        Si no saben un dato, déjenlo vacío: quedará como <strong>pendiente</strong> y eso también es un hallazgo. Usen
-        solo datos ficticios y nunca anoten contraseñas.
-      </p>
+      <Guide {...SHEET_GUIDE} />
       <form onSubmit={handleSubmit}>
         {SHEET_SECTIONS.map((section) => (
           <fieldset key={section.title}>
