@@ -165,6 +165,7 @@ export function EventsStage({ exerciseId, sheetVersion, onSessionExpired }: Even
         action="Continuar al plan"
         onContinue={() => setReflected(true)}
       >
+        {alert}
         <DecisionHistory decisions={state.decisions} />
       </StepScreen>
     )
