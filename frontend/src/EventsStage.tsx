@@ -22,6 +22,8 @@ type EventsStageProps = {
   exerciseId: number
   sheetVersion: number
   sheetAnswers: SheetAnswers
+  /** Al retomar (EX-28): preguntas ya guardadas, para no repetir esos pasos. */
+  resume?: { beforeAnswered: boolean; afterAnswered: boolean }
   onSessionExpired: () => void
 }
 
@@ -41,14 +43,16 @@ async function fetchState(exerciseId: number, signal?: AbortSignal): Promise<Exe
  * Recorre los eventos: decidir, leer la consecuencia y pasar al siguiente (EX-23). Antes y después van los pasos
  * del guion que solo se conversan (EX-26). No se guardan: se deducen del estado del ejercicio.
  */
-export function EventsStage({ exerciseId, sheetVersion, sheetAnswers, onSessionExpired }: EventsStageProps) {
+export function EventsStage({ exerciseId, sheetVersion, sheetAnswers, resume, onSessionExpired }: EventsStageProps) {
   const [state, setState] = useState<ExerciseState | null>(null)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [intro, setIntro] = useState<'welcome' | 'questions' | 'rules' | 'done'>('welcome')
-  const [reflected, setReflected] = useState(false)
-  const [finalAnswered, setFinalAnswered] = useState(false)
+  const [intro, setIntro] = useState<'welcome' | 'questions' | 'rules' | 'done'>(
+    resume?.beforeAnswered ? 'rules' : 'welcome',
+  )
+  const [reflected, setReflected] = useState(resume?.afterAnswered ?? false)
+  const [finalAnswered, setFinalAnswered] = useState(resume?.afterAnswered ?? false)
 
   const show = useCallback(
     (loaded: ExerciseState | null) => {

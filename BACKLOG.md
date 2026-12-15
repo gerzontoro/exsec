@@ -116,7 +116,7 @@ Comentarios menores de las revisiones automáticas. Se revisan en EX-34 si queda
 | Fecha | PR | Observación |
 | --- | --- | --- |
 | 14 dic | #94 | Graphify (P3): el plan usa `??` para el plazo y `||` sería más robusto. Hoy no ocurre: la API convierte un plazo vacío en `null` (`PlanService.due`) |
-| 14 dic | #97 | Graphify (P3): al recargar antes de guardar el plan, la reflexión se volverá a mostrar cuando EX-28 permita retomar. Es intencional: los pasos que solo se leen no se guardan |
+| 14 dic | #97 | Graphify (P3): al recargar antes de guardar el plan, la reflexión se vuelve a mostrar al recargar (EX-28 lo comprobó). Es intencional: los pasos que solo se leen no se guardan |
 
 ## Después de la versión 1
 

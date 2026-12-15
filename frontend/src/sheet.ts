@@ -54,6 +54,11 @@ export function isPending(value: string | undefined): boolean {
   return text === '' || text.toUpperCase() === 'NO DEFINIDO'
 }
 
+/** Cuántos de los 19 datos de la ficha siguen pendientes, según lo guardado. */
+export function countPending(answers: SheetAnswers): number {
+  return SHEET_SECTIONS.flatMap((section) => section.fields).filter((field) => isPending(answers[field.key])).length
+}
+
 export function pendingLabel(count: number): string {
   if (count === 0) return 'No quedan datos pendientes'
   return count === 1 ? 'Queda 1 dato pendiente' : `Quedan ${count} datos pendientes`

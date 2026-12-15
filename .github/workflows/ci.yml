@@ -139,6 +139,7 @@ jobs:
           check "Pendientes en el plan" "$(curl -s -b jar "$base/api/exercises/$id/plan" | jq '.pending|length')" 18
           check "Plan" "$(post "/api/exercises/$id/plan" '{"tasks":[{"suggestionId":"T1","action":"Tarea de prueba"}]}' -X PUT)" 204
           check "Ejercicio terminado" "$(curl -s -b jar "$base/api/exercises/$id/state" | jq -r .currentStep)" DONE
+          check "Retomar: mismo ejercicio" "$(curl -s -b jar "$base/api/exercises/current" | jq -r '[.id == '"$id"', .currentStep, .afterAnswered] | @csv')" 'true,"DONE",true'
       - name: Comprobar que no corre como root
         run: |
           user=$(docker exec exsec id -u)

@@ -124,6 +124,13 @@ Primera ruta que guarda datos: `POST /api/exercises`. La comprueban `ExerciseApi
 | A5 | Parcial | Probado: la respuesta a "¿quién decide?" rechaza más de 500 caracteres y se muestra con el escape de React. |
 | A13 | Mitigada | Probado: otro facilitador recibe 404 al leer o escribir las preguntas de un ejercicio ajeno. |
 
+## Estado tras EX-28 (15 de diciembre de 2026)
+
+| ID | Estado | Evidencia y pendiente |
+| --- | --- | --- |
+| A13 | Mitigada | Probado (`CurrentExerciseApiTest`): `GET /api/exercises/current` solo busca entre los ejercicios del facilitador con sesión; otro facilitador recibe 204 y nunca datos ajenos. |
+| A5 | Parcial | La ficha se devuelve ya guardada y se muestra con el escape de React; no se agregó ninguna entrada nueva. |
+
 ## Condición antes de publicar
 
 No desplegar datos de ejercicios en una URL pública sin el acceso protegido. En el backlog, EX-20 (acceso) va antes que EX-19 (despliegue), así que la primera demo pública ya nace con el acceso protegido. Lo pendiente de A1 y A2 se comprobó a mano en la URL pública el 12 de diciembre (ver la tabla anterior para lo que sigue sin confirmar).
