@@ -2,7 +2,7 @@
 
 **Execute + Security.** Simulador de incidentes para que una pyme sin experto ensaye un ataque de ransomware y termine con un plan de emergencia de una página.
 
-> **Estado:** en desarrollo (semana 3 de 4, al 14 de diciembre de 2026). El ejercicio ya se puede recorrer de principio a fin en la [demo](https://exsec.onrender.com). Faltan, entre otras cosas, las preguntas antes y después y retomar un ejercicio interrumpido ([ver avance](#avance)).
+> **Estado:** en desarrollo (semana 3 de 4, al 15 de diciembre de 2026). El ejercicio ya se puede recorrer de principio a fin en la [demo](https://exsec.onrender.com). Falta, entre otras cosas, retomar un ejercicio interrumpido ([ver avance](#avance)).
 >
 > **Demo gratuita:** si lleva 15 minutos sin uso se suspende y la primera visita tarda cerca de un minuto en responder. Necesita una cuenta de facilitador, que no es pública.
 
@@ -12,6 +12,8 @@
 2. El grupo completa la ficha de emergencia. Lo que quede vacío se cuenta como pendiente y la ficha se puede editar después.
 3. Recorre siete eventos de un ataque de ransomware. En cada uno registra la decisión y el responsable; se guarda la hora y recién entonces se muestra la consecuencia.
 4. Elige o escribe hasta cinco tareas, con responsable y plazo. Al guardarlas, el ejercicio termina y se ve un plan de una página con las tareas y los datos pendientes de la ficha, que se puede imprimir o guardar como PDF.
+
+Antes de los eventos y antes del plan se registran seis preguntas de confianza por rol (P1 a P6, del 1 al 5), y el cierre las compara y las contrasta con la ficha.
 
 Cada pantalla muestra al facilitador qué leer en voz alta y qué preguntar, incluidas las de bienvenida, reglas, reflexión y cierre.
 
@@ -82,7 +84,7 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 | Roles, ficha, siete eventos y plan | Implementados y desplegados, con los datos guardados en PostgreSQL |
 | Plan de una página imprimible a PDF, con los pendientes de la ficha | Implementado (EX-25); la impresión se probó con la API simulada |
 | Guion en pantalla | Implementado (EX-26); se probó con la API simulada |
-| Preguntas antes y después | Pendientes (EX-27) |
+| Preguntas antes y después, comparadas en el cierre | Implementado (EX-27); la interfaz se probó con la API simulada |
 | Retomar un ejercicio interrumpido | Pendiente (EX-28) |
 | Cobertura medida, Playwright, revisión ASVS y de accesibilidad | Pendientes (EX-29 a EX-31) |
 | Pilotos | Pendientes (EX-32 y EX-33). Solo se hizo una prueba en papel con tres conocidos, con versiones anteriores del escenario y del guion |

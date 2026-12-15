@@ -10,18 +10,21 @@ import { CLOSING_GUIDE, PLAN_GUIDE } from './guideTexts'
 import { draftsFrom, MAX_ACTION_LENGTH, MAX_DUE_LENGTH, MAX_TASKS } from './plan'
 import type { Draft, Plan, Suggestion } from './plan'
 import { pendingBySection, pendingLabel } from './sheet'
+import type { SheetAnswers } from './sheet'
 import { StepScreen } from './StepScreen'
+import { SurveyComparison } from './SurveyComparison'
 
 type PlanStageProps = {
   exerciseId: number
   decisions: Decided[]
   /** Cambia cada vez que se guarda la ficha, para volver a leer los pendientes. */
   sheetVersion: number
+  sheetAnswers: SheetAnswers
   onSessionExpired: () => void
 }
 
 /** Elegir hasta cinco tareas (EX-24) y ver o imprimir el plan de una página (EX-25). */
-export function PlanStage({ exerciseId, decisions, sheetVersion, onSessionExpired }: PlanStageProps) {
+export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, onSessionExpired }: PlanStageProps) {
   const [loaded, setLoaded] = useState<{ key: string; plan: Plan } | null>(null)
   const [saveCount, setSaveCount] = useState(0)
   const [drafts, setDrafts] = useState<Draft[]>([])
@@ -142,7 +145,11 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, onSessionExpire
   )
 
   if (saved && closing) {
-    return <StepScreen title="Cierre" guide={CLOSING_GUIDE} action="Volver al plan" onContinue={() => setClosing(false)} />
+    return (
+      <StepScreen title="Cierre" guide={CLOSING_GUIDE} action="Volver al plan" onContinue={() => setClosing(false)}>
+        <SurveyComparison exerciseId={exerciseId} sheetAnswers={sheetAnswers} onSessionExpired={onSessionExpired} />
+      </StepScreen>
+    )
   }
 
   if (saved) {

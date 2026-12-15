@@ -5,11 +5,25 @@ import { timeOfDay } from './event'
 import type { DecisionInput, ExerciseState } from './event'
 import { EventScreen } from './EventScreen'
 import { Guide } from './Guide'
-import { CONSEQUENCE_GUIDE, REFLECTION_GUIDE, RULES_GUIDE, WELCOME_GUIDE } from './guideTexts'
+import {
+  CONSEQUENCE_GUIDE,
+  REFLECTION_GUIDE,
+  RULES_GUIDE,
+  SURVEY_AFTER_GUIDE,
+  SURVEY_BEFORE_GUIDE,
+  WELCOME_GUIDE,
+} from './guideTexts'
 import { PlanStage } from './PlanStage'
+import type { SheetAnswers } from './sheet'
 import { StepScreen } from './StepScreen'
+import { SurveyScreen } from './SurveyScreen'
 
-type EventsStageProps = { exerciseId: number; sheetVersion: number; onSessionExpired: () => void }
+type EventsStageProps = {
+  exerciseId: number
+  sheetVersion: number
+  sheetAnswers: SheetAnswers
+  onSessionExpired: () => void
+}
 
 type Outcome = { consequence: string; decidedAt: string }
 
@@ -27,13 +41,14 @@ async function fetchState(exerciseId: number, signal?: AbortSignal): Promise<Exe
  * Recorre los eventos: decidir, leer la consecuencia y pasar al siguiente (EX-23). Antes y después van los pasos
  * del guion que solo se conversan (EX-26). No se guardan: se deducen del estado del ejercicio.
  */
-export function EventsStage({ exerciseId, sheetVersion, onSessionExpired }: EventsStageProps) {
+export function EventsStage({ exerciseId, sheetVersion, sheetAnswers, onSessionExpired }: EventsStageProps) {
   const [state, setState] = useState<ExerciseState | null>(null)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [intro, setIntro] = useState<'welcome' | 'rules' | 'done'>('welcome')
+  const [intro, setIntro] = useState<'welcome' | 'questions' | 'rules' | 'done'>('welcome')
   const [reflected, setReflected] = useState(false)
+  const [finalAnswered, setFinalAnswered] = useState(false)
 
   const show = useCallback(
     (loaded: ExerciseState | null) => {
@@ -121,15 +136,32 @@ export function EventsStage({ exerciseId, sheetVersion, onSessionExpired }: Even
   }
 
   if (state.event?.number === 1 && intro !== 'done') {
-    return intro === 'welcome' ? (
-      <StepScreen
-        key="welcome"
-        title="Bienvenida"
-        guide={WELCOME_GUIDE}
-        action="Continuar a las reglas"
-        onContinue={() => setIntro('rules')}
-      />
-    ) : (
+    if (intro === 'welcome') {
+      return (
+        <StepScreen
+          key="welcome"
+          title="Bienvenida"
+          guide={WELCOME_GUIDE}
+          action="Continuar a las preguntas iniciales"
+          onContinue={() => setIntro('questions')}
+        />
+      )
+    }
+    if (intro === 'questions') {
+      return (
+        <SurveyScreen
+          key="before"
+          exerciseId={exerciseId}
+          moment="before"
+          title="Preguntas iniciales"
+          guide={SURVEY_BEFORE_GUIDE}
+          action="Guardar y continuar a las reglas"
+          onSaved={() => setIntro('rules')}
+          onSessionExpired={onSessionExpired}
+        />
+      )
+    }
+    return (
       <StepScreen
         key="rules"
         title="Reglas"
@@ -162,12 +194,27 @@ export function EventsStage({ exerciseId, sheetVersion, onSessionExpired }: Even
       <StepScreen
         title="Reflexión"
         guide={REFLECTION_GUIDE}
-        action="Continuar al plan"
+        action="Continuar a las preguntas finales"
         onContinue={() => setReflected(true)}
       >
         {alert}
         <DecisionHistory decisions={state.decisions} />
       </StepScreen>
+    )
+  }
+
+  if (state.currentStep !== 'DONE' && !finalAnswered) {
+    return (
+      <SurveyScreen
+        key="after"
+        exerciseId={exerciseId}
+        moment="after"
+        title="Preguntas finales"
+        guide={SURVEY_AFTER_GUIDE}
+        action="Guardar y continuar al plan"
+        onSaved={() => setFinalAnswered(true)}
+        onSessionExpired={onSessionExpired}
+      />
     )
   }
 
@@ -178,6 +225,7 @@ export function EventsStage({ exerciseId, sheetVersion, onSessionExpired }: Even
         exerciseId={exerciseId}
         decisions={state.decisions}
         sheetVersion={sheetVersion}
+        sheetAnswers={sheetAnswers}
         onSessionExpired={onSessionExpired}
       />
     </>

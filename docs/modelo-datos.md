@@ -1,6 +1,6 @@
 # Modelo de datos (EX-11)
 
-Estado: el esquema existe como migración Flyway (`backend/src/main/resources/db/migration/V1__esquema_inicial.sql`, EX-17) y las reglas de abajo tienen pruebas en `MigrationsTest`. La aplicación escribe `exercise` y `participant` al iniciar un ejercicio (EX-21) y `sheet_answer` al guardar la ficha (EX-22), `decision` al registrar cada evento (EX-23) y `plan_task` al guardar el plan (EX-24); `survey_answer` todavía no se usa.
+Estado: el esquema existe como migración Flyway (`backend/src/main/resources/db/migration/V1__esquema_inicial.sql`, EX-17) y las reglas de abajo tienen pruebas en `MigrationsTest`. La aplicación escribe `exercise` y `participant` al iniciar un ejercicio (EX-21) y `sheet_answer` al guardar la ficha (EX-22), `decision` al registrar cada evento (EX-23) y `plan_task` al guardar el plan (EX-24); `survey_answer` y `exercise.who_decides_answer` al guardar las preguntas antes y después (EX-27).
 
 Valores definidos en EX-21 (la base solo exige que tengan un valor; los controla la aplicación):
 
@@ -14,6 +14,8 @@ Valores definidos en EX-21 (la base solo exige que tengan un valor; los controla
 | `status` | `FINISHED` | Ejercicio terminado; `finished_at` guarda la primera vez |
 
 En `plan_task`, `responsible` guarda el rol (`OWNER`, `OPERATIONS`, `IT`) o `null`, y `anci_basic` lo pone el servidor según la tarea sugerida. `action` admite 200 caracteres y `due` 40, para que el plan quepa en una página (EX-25); el límite lo aplica la API, no la base. Los pendientes que muestra el plan no se guardan: se calculan desde `sheet_answer`.
+
+Preguntas (EX-27): hay 18 filas por momento (3 roles por 6 preguntas). Guardar de nuevo reemplaza las 18. Las iniciales (`BEFORE`) solo se aceptan en `EVENTS` antes de decidir el primer evento; las finales (`AFTER`) solo en `PLAN`. La respuesta a "¿quién decide y a quién llamarían primero?" va en `exercise.who_decides_answer`; vacía es `null`.
 
 `sheet_answer` guarda las 19 filas de [ficha-emergencia.md](./ficha-emergencia.md), una por clave (`SheetService.FIELDS`). Cada contacto es un solo texto con nombre y teléfono. Un valor `null` es un dato pendiente.
 

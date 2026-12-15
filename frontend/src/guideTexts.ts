@@ -22,6 +22,18 @@ export const WELCOME_GUIDE: GuideText = {
   ask: ['¿Está claro el propósito y el rol de cada persona?'],
 }
 
+export const SURVEY_BEFORE_GUIDE: GuideText = {
+  read: ['Respondan sin conversar, de 1 (no tengo confianza) a 5 (confianza total).'],
+  notes: ['Marquen el puntaje de cada persona según su rol. Un puntaje solo refleja confianza declarada.'],
+}
+
+export const SURVEY_AFTER_GUIDE: GuideText = {
+  read: [
+    'Primero respondan la pregunta de abajo, sin mirar la ficha. Luego repitan las mismas afirmaciones con la misma escala, de 1 (no tengo confianza) a 5 (confianza total).',
+  ],
+  notes: ['Anoten la respuesta del grupo tal como la digan.'],
+}
+
 export const RULES_GUIDE: GuideText = {
   read: [
     'La empresa se llama Distribuidora El Ejemplo y es ficticia. Hoy es lunes: recibe pedidos por correo, factura desde un sistema propio instalado en un servidor, que es el computador central, y despacha cada día a las 11:00.',
@@ -71,6 +83,7 @@ export const PLAN_GUIDE: GuideText = {
 }
 
 export const CLOSING_GUIDE: GuideText = {
+  read: ['Estas son las respuestas del comienzo y del final, junto con lo que dice la ficha.'],
   ask: ['¿Qué fue confuso? ¿Qué palabra o instrucción no se entendió? ¿Qué cambiarían?'],
   notes: ['Anoten en su hoja la hora de término, las dudas y las sugerencias.'],
 }

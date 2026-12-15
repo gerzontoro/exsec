@@ -116,6 +116,14 @@ Primera ruta que guarda datos: `POST /api/exercises`. La comprueban `ExerciseApi
 | A5 | Parcial | Probado (`PlanApiTest`): acciones de más de 200 caracteres y plazos de más de 40 se rechazan. La impresión usa el texto escapado por React. |
 | A13 | Mitigada | Los pendientes de la ficha llegan junto al plan, que solo entrega el ejercicio propio (404 para otro facilitador). |
 
+## Estado tras EX-27 (15 de diciembre de 2026)
+
+| ID | Estado | Evidencia y pendiente |
+| --- | --- | --- |
+| A4 | Mitigada | Probado (`SurveyApiTest`): puntajes fuera de 1 a 5, de texto o nulos, preguntas o roles faltantes o desconocidos, momento desconocido, y guardar fuera de orden (iniciales tras el primer evento, finales antes del último) se rechazan sin guardar nada. |
+| A5 | Parcial | Probado: la respuesta a "¿quién decide?" rechaza más de 500 caracteres y se muestra con el escape de React. |
+| A13 | Mitigada | Probado: otro facilitador recibe 404 al leer o escribir las preguntas de un ejercicio ajeno. |
+
 ## Condición antes de publicar
 
 No desplegar datos de ejercicios en una URL pública sin el acceso protegido. En el backlog, EX-20 (acceso) va antes que EX-19 (despliegue), así que la primera demo pública ya nace con el acceso protegido. Lo pendiente de A1 y A2 se comprobó a mano en la URL pública el 12 de diciembre (ver la tabla anterior para lo que sigue sin confirmar).
