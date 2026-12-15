@@ -128,11 +128,14 @@ jobs:
           id=$(jq -r .id body.json)
           check "Ficha" "$(post "/api/exercises/$id/sheet" '{"answers":{"who_leads":"Gerente"}}' -X PUT)" 200
           check "Datos pendientes" "$(jq '.pending|length' body.json)" 18
+          check "Preguntas iniciales" "$(post "/api/exercises/$id/survey/before" '{"scores":{"OWNER":{"P1":2,"P2":2,"P3":2,"P4":2,"P5":2,"P6":2},"OPERATIONS":{"P1":2,"P2":2,"P3":2,"P4":2,"P5":2,"P6":2},"IT":{"P1":2,"P2":2,"P3":2,"P4":2,"P5":2,"P6":2}}}' -X PUT)" 204
           check "Decisión" "$(post "/api/exercises/$id/decisions" '{"eventNumber":1,"optionCode":"C","responsible":"IT"}')" 201
           check "Siguiente evento" "$(curl -s -b jar "$base/api/exercises/$id/state" | jq .event.number)" 2
           for n in 2 3 4 5 6 7; do
             check "Decisión $n" "$(post "/api/exercises/$id/decisions" "{\"eventNumber\":$n,\"optionCode\":\"B\",\"responsible\":\"IT\"}")" 201
           done
+          check "Preguntas finales" "$(post "/api/exercises/$id/survey/after" '{"scores":{"OWNER":{"P1":2,"P2":2,"P3":2,"P4":2,"P5":2,"P6":2},"OPERATIONS":{"P1":2,"P2":2,"P3":2,"P4":2,"P5":2,"P6":2},"IT":{"P1":2,"P2":2,"P3":2,"P4":2,"P5":2,"P6":2}},"whoDecides":"Gerente"}' -X PUT)" 204
+          check "Preguntas comparables" "$(curl -s -b jar "$base/api/exercises/$id/survey" | jq '[.before.IT.P6, .after.IT.P6] | length')" 2
           check "Pendientes en el plan" "$(curl -s -b jar "$base/api/exercises/$id/plan" | jq '.pending|length')" 18
           check "Plan" "$(post "/api/exercises/$id/plan" '{"tasks":[{"suggestionId":"T1","action":"Tarea de prueba"}]}' -X PUT)" 204
           check "Ejercicio terminado" "$(curl -s -b jar "$base/api/exercises/$id/state" | jq -r .currentStep)" DONE
