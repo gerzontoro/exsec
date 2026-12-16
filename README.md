@@ -2,7 +2,7 @@
 
 **Execute + Security.** Simulador de incidentes para que una pyme sin experto ensaye un ataque de ransomware y termine con un plan de emergencia de una página.
 
-> **Estado:** en desarrollo (semana 3 de 4, al 15 de diciembre de 2026). El ejercicio ya se puede recorrer de principio a fin en la [demo](https://exsec.onrender.com). Falta, entre otras cosas, retomar un ejercicio interrumpido ([ver avance](#avance)).
+> **Estado:** en desarrollo (semana 3 de 4, al 15 de diciembre de 2026). El ejercicio ya se puede recorrer de principio a fin en la [demo](https://exsec.onrender.com). Faltan, entre otras cosas, las pruebas de cobertura y la revisión de accesibilidad ([ver avance](#avance)).
 >
 > **Demo gratuita:** si lleva 15 minutos sin uso se suspende y la primera visita tarda cerca de un minuto en responder. Necesita una cuenta de facilitador, que no es pública.
 
@@ -17,7 +17,7 @@ Antes de los eventos y antes del plan se registran seis preguntas de confianza p
 
 Cada pantalla muestra al facilitador qué leer en voz alta y qué preguntar, incluidas las de bienvenida, reglas, reflexión y cierre.
 
-**Límite importante:** si se recarga la página, la interfaz vuelve al inicio. Lo guardado sigue en la base de datos, pero todavía no se puede retomar.
+**Al recargar la página** se retoma el ejercicio más reciente del facilitador en el mismo paso, con lo guardado. Los pasos que solo se leen (bienvenida y reflexión) no se guardan y pueden volver a mostrarse. Un ejercicio terminado se retoma mostrando su plan, y el botón «Nuevo ejercicio» (con confirmación) empieza otro; el anterior queda guardado pero ya no se muestra.
 
 ## El problema
 
@@ -85,7 +85,7 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 | Plan de una página imprimible a PDF, con los pendientes de la ficha | Implementado (EX-25); la impresión se probó con la API simulada |
 | Guion en pantalla | Implementado (EX-26); se probó con la API simulada |
 | Preguntas antes y después, comparadas en el cierre | Implementado (EX-27); la interfaz se probó con la API simulada |
-| Retomar un ejercicio interrumpido | Pendiente (EX-28) |
+| Retomar un ejercicio interrumpido | Implementado (EX-28); la interfaz se probó con la API simulada |
 | Cobertura medida, Playwright, revisión ASVS y de accesibilidad | Pendientes (EX-29 a EX-31) |
 | Pilotos | Pendientes (EX-32 y EX-33). Solo se hizo una prueba en papel con tres conocidos, con versiones anteriores del escenario y del guion |
 
