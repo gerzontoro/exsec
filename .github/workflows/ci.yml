@@ -33,6 +33,26 @@ jobs:
       # Las pruebas usan Testcontainers; ubuntu-latest ya trae Docker.
       - name: Ejecutar pruebas
         run: ./mvnw -B verify
+      # EX-29: las cifras quedan a la vista aunque el umbral haga fallar el paso anterior.
+      - name: Resumen de cobertura
+        if: ${{ !cancelled() }}
+        run: |
+          csv=target/site/jacoco/jacoco.csv
+          [ -f "$csv" ] || { echo "Sin informe de cobertura"; exit 0; }
+          tabla=$(awk -F, 'NR>1 { bm[$2]+=$6; bc[$2]+=$7; lm[$2]+=$8; lc[$2]+=$9 }
+            END { for (p in lc) printf "%s: líneas %d/%d (%.1f %%), ramas %d/%d (%.1f %%)\n",
+              p, lc[p], lc[p]+lm[p], 100*lc[p]/(lc[p]+lm[p]),
+              bc[p], bc[p]+bm[p], (bc[p]+bm[p]) ? 100*bc[p]/(bc[p]+bm[p]) : 100 }' "$csv" | sort)
+          sinCubrir=$(awk -F, 'NR>1 && $2 ~ /exercise$/ && ($6+$8)>0 { printf "%s: %d líneas y %d ramas sin cubrir\n", $3, $8, $6 }' "$csv")
+          { echo "### Cobertura"; echo '```'; echo "$tabla"; echo; echo "$sinCubrir"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Cobertura por paquete::${tabla//$'\n'/%0A}"
+          echo "::notice title=Clases del ejercicio sin cubrir::${sinCubrir//$'\n'/%0A}"
+      - name: Guardar el informe de cobertura
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: cobertura
+          path: backend/target/site/jacoco
 
   frontend:
     name: Frontend (lint y build)
@@ -110,6 +130,30 @@ jobs:
           check "La interfaz carga sin sesión" http://localhost:8080/ 200
           check "La API exige sesión" http://localhost:8080/api/exercises/1/state 401
           check "Otras rutas siguen denegadas" http://localhost:8080/actuator/env 401
+      # EX-29: recorrido completo en el navegador contra esta misma imagen.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Instalar Playwright
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Recorrido completo con Playwright
+        working-directory: frontend
+        env:
+          EXSEC_FACILITATOR_USERNAME: facilitador-ci
+          EXSEC_FACILITATOR_PASSWORD: clave-de-prueba-ci-1234
+        run: npm run e2e
+      - name: Guardar la traza si falla
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright
+          path: frontend/test-results
+          if-no-files-found: ignore
       # EX-21 a EX-24: un ejercicio completo contra el contenedor real, con sesión y CSRF.
       - name: Comprobar un ejercicio de principio a fin
         run: |
