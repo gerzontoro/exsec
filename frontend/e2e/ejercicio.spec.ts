@@ -92,7 +92,7 @@ test('un ejercicio completo, con recargas', async ({ page }) => {
     await page.getByLabel('Responsable de la tarea 1').selectOption({ label: 'Operaciones' })
     await page.getByLabel('Plazo de la tarea 1').fill('2 semanas')
     await button('Guardar el plan y terminar').click()
-    await expect(heading('Plan que no existe')).toBeVisible()
+    await expect(heading('Plan de emergencia')).toBeVisible()
     await page.reload()
     await expect(heading('Plan de emergencia')).toBeVisible()
     await expect(page.getByText('Imprimir la lista de contactos')).toBeVisible()
