@@ -11,6 +11,8 @@ export function DecisionHistory({ decisions }: { decisions: Decided[] }) {
           <li key={decision.eventNumber}>
             <strong>{decision.title}:</strong> {decision.optionCode}. {decision.optionText}. Responsable:{' '}
             {roleName(decision.responsible)}, {timeOfDay(decision.decidedAt)}.
+            <br />
+            Consecuencia: {decision.consequence}
           </li>
         ))}
       </ol>
