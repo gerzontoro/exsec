@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import type { DecisionInput, OptionCode, ScenarioEvent } from './event'
 import { ROLES } from './exercise'
 import type { Role } from './exercise'
@@ -12,9 +12,11 @@ type EventScreenProps = {
   totalEvents: number
   busy: boolean
   onDecide: (decision: DecisionInput) => void
+  /** Va al final de la pantalla, por ejemplo las decisiones anteriores. */
+  children?: ReactNode
 }
 
-export function EventScreen({ event, totalEvents, busy, onDecide }: EventScreenProps) {
+export function EventScreen({ event, totalEvents, busy, onDecide, children }: EventScreenProps) {
   const [option, setOption] = useState<OptionCode | null>(null)
   const [responsible, setResponsible] = useState<Role | null>(null)
   const [reason, setReason] = useState('')
@@ -81,6 +83,7 @@ export function EventScreen({ event, totalEvents, busy, onDecide }: EventScreenP
           {busy ? 'Registrando…' : 'Registrar decisión'}
         </button>
       </form>
+      {children}
     </main>
   )
 }

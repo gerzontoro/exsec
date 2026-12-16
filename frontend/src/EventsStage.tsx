@@ -187,7 +187,10 @@ export function EventsStage({ exerciseId, sheetVersion, sheetAnswers, resume, on
           totalEvents={state.totalEvents}
           busy={busy}
           onDecide={decide}
-        />
+        >
+          {/* Si se recargó antes de leer una consecuencia, se recupera aquí. */}
+          {state.decisions.length > 0 && <DecisionHistory decisions={state.decisions} />}
+        </EventScreen>
       </>
     )
   }
