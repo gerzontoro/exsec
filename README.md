@@ -2,7 +2,7 @@
 
 **Execute + Security.** Simulador de incidentes para que una pyme sin experto ensaye un ataque de ransomware y termine con un plan de emergencia de una página.
 
-> **Estado:** en desarrollo (semana 3 de 4, al 15 de diciembre de 2026). El ejercicio ya se puede recorrer de principio a fin en la [demo](https://exsec.onrender.com). Faltan, entre otras cosas, las pruebas de cobertura y la revisión de accesibilidad ([ver avance](#avance)).
+> **Estado:** en desarrollo (semana 3 de 4, al 16 de diciembre de 2026). El ejercicio ya se puede recorrer de principio a fin en la [demo](https://exsec.onrender.com). Faltan, entre otras cosas, las revisiones de seguridad y accesibilidad y los pilotos ([ver avance](#avance)).
 >
 > **Demo gratuita:** si lleva 15 minutos sin uso se suspende y la primera visita tarda cerca de un minuto en responder. Necesita una cuenta de facilitador, que no es pública.
 
@@ -86,7 +86,8 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 | Guion en pantalla | Implementado (EX-26); se probó con la API simulada |
 | Preguntas antes y después, comparadas en el cierre | Implementado (EX-27); la interfaz se probó con la API simulada |
 | Retomar un ejercicio interrumpido | Implementado (EX-28); la interfaz se probó con la API simulada |
-| Cobertura medida, Playwright, revisión ASVS y de accesibilidad | Pendientes (EX-29 a EX-31) |
+| Cobertura medida y recorrido completo con Playwright | Implementados (EX-29) y ejecutados en el CI |
+| Revisión ASVS y de accesibilidad | Pendientes (EX-30 y EX-31) |
 | Pilotos | Pendientes (EX-32 y EX-33). Solo se hizo una prueba en papel con tres conocidos, con versiones anteriores del escenario y del guion |
 
 El plan semana a semana está en [BACKLOG.md](BACKLOG.md).
@@ -109,7 +110,7 @@ El plan semana a semana está en [BACKLOG.md](BACKLOG.md).
 | Backend | Java 25, Spring Boot 4.2 y Spring Security | API y sesión del facilitador |
 | Interfaz | React, TypeScript y Vite | Pantallas del ejercicio |
 | Datos | PostgreSQL y Flyway | Migraciones aplicadas; en producción, Neon (plan gratuito) |
-| Pruebas | JUnit y Testcontainers | 94 pruebas del backend sobre PostgreSQL real, todas aprobadas en el CI (13 de diciembre). La interfaz aún no tiene pruebas automáticas; Playwright está previsto |
+| Pruebas | JUnit, Testcontainers, JaCoCo y Playwright | 121 pruebas del backend sobre PostgreSQL real y un recorrido completo en Chromium contra la imagen Docker. La interfaz no tiene pruebas unitarias |
 | Integración y seguridad | GitHub Actions, CodeQL y Dependabot | En cada pull request y cada semana |
 | Despliegue | Docker en Render | Se despliega al fusionar en `main` (plan gratuito) |
 
@@ -155,6 +156,21 @@ cd backend
 mvnw.cmd verify
 ```
 
+El informe de cobertura queda en `backend\target\site\jacoco\index.html`.
+
+Recorrido completo en el navegador. Con la API (y su cuenta) y `npm run dev` encendidos, en otra terminal:
+
+```bat
+cd frontend
+npx playwright install chromium
+set E2E_BASE_URL=http://localhost:5173
+set EXSEC_FACILITATOR_USERNAME=facilitador
+set EXSEC_FACILITATOR_PASSWORD=una-clave-larga-de-prueba
+npm run e2e
+```
+
+Crea un ejercicio ficticio en la base: úsalo en local, no contra la demo. Sin `E2E_BASE_URL` apunta a `http://localhost:8080` (la imagen Docker, que es lo que usa el CI).
+
 Interfaz, en otra terminal:
 
 ```bat
@@ -170,14 +186,14 @@ Abre la dirección que muestra Vite. Ingresa con la cuenta de arriba. La API (`/
 **En uso hoy**
 
 - Cada pull request ejecuta las pruebas del backend, el lint y el build del frontend, y un análisis CodeQL (Java y TypeScript)
-- El CI construye la imagen Docker y recorre un ejercicio completo contra ella
+- El CI construye la imagen Docker y recorre un ejercicio completo contra ella, con Playwright en el navegador (con recargas) y con solicitudes a la API
+- El CI falla si la lógica del ejercicio (paquete `exercise`) baja de 70 % de cobertura en líneas o ramas. El 16 de diciembre tenía 99,7 % y 95,0 %; la cifra vigente está en el resumen de cada ejecución del CI, con el informe descargable `cobertura`
 - Dependabot propone actualizaciones cada semana (configuración en `.github/`)
 - [Modelo de amenazas](docs/modelo-amenazas.md) con STRIDE
 
 **Metas de la versión 1, todavía sin verificar**
 
 - Controles aplicables del nivel 1 de [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS)
-- Pruebas automáticas sobre al menos el 70 % de la lógica del ejercicio
 - Interfaz usable con teclado y con buen contraste
 
 En los pilotos se usan solo datos ficticios. No subas datos personales ni información confidencial a este repositorio.
