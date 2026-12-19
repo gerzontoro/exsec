@@ -49,7 +49,7 @@ class AuthController {
     }
 
     /**
-     * Entrega la cookie XSRF-TOKEN. La interfaz la llama antes de enviar el primer POST y
+     * Entrega la cookie __Host-XSRF-TOKEN. La interfaz la llama antes de enviar el primer POST y
      * después de cerrar sesión, porque Spring la borra al salir.
      */
     @GetMapping("/csrf")

@@ -38,8 +38,8 @@ class MigrationsTest {
 
     @Test
     void createsTheSchemaFromAnEmptyDatabase() {
-        assertThat(flyway.info().applied()).hasSize(1);
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("1");
+        assertThat(flyway.info().applied()).hasSize(2);
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("2");
 
         List<String> tables = jdbc.queryForList(
                 "select table_name from information_schema.tables "
