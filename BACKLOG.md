@@ -124,6 +124,7 @@ Comentarios menores de las revisiones automáticas. Se revisan en EX-34 si queda
 | 19 dic | #107 | Devin (rojo): la hora de última actividad era de cada pestaña y cerraba una pestaña quieta aunque otra renovara la sesión. Corregido con una hora compartida por `localStorage` y una prueba de Playwright con dos pestañas (primero falló) |
 | 19 dic | #107 | Devin (P2 discutible): cambiar la contraseña no cierra otras sesiones abiertas. Es el límite ya documentado en V7.4.2 de `docs/asvs-nivel-1.md`; la parte de ASVS 5.0 que lo pide (V7.4.3) es de nivel 2. Se evalúa en EX-34 si queda tiempo |
 | 19 dic | #107 | Devin (P3): el mínimo de 12 se mide en unidades UTF-16, así que un emoji cuenta como 2. Mejora: contar puntos de código (`codePointCount`) |
+| 19 dic | #107 | Devin (P3): la comprobación de sesión de una pestaña sin sesión también cuenta como actividad compartida y puede retrasar el cierre de otra pestaña. El servidor ya no acepta esa sesión, así que solo se retrasa el cambio de pantalla |
 
 ## Después de la versión 1
 
