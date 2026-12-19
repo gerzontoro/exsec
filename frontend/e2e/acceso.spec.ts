@@ -76,3 +76,27 @@ test('cookies protegidas y cambio de contraseña', async ({ page, context }) => 
     await expect(button(page, 'Cerrar sesión')).toBeVisible()
   })
 })
+
+// Devin, PR #107: la sesión del servidor se renueva con las solicitudes de cualquier pestaña,
+// así que una pestaña quieta no debe cerrarse (y perder lo escrito) si otra sigue usando la aplicación.
+test('una pestaña quieta no cierra la sesión si otra sigue activa', async ({ browser }) => {
+  expect(username, 'falta EXSEC_FACILITATOR_USERNAME').not.toBe('')
+  const context = await browser.newContext()
+  await context.clock.install()
+  try {
+    const quiet = await context.newPage()
+    await login(quiet, password)
+    await expect(button(quiet, 'Cerrar sesión')).toBeVisible()
+
+    await context.clock.runFor('59:00')
+    const active = await context.newPage()
+    await active.goto('/')
+    await expect(button(active, 'Cerrar sesión')).toBeVisible()
+
+    // La pestaña quieta cumple 64 minutos sin solicitudes propias; la activa pidió algo a los 59.
+    await context.clock.runFor('05:00')
+    await expect(button(quiet, 'Cerrar sesión')).toBeVisible()
+  } finally {
+    await context.close()
+  }
+})
