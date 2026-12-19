@@ -35,6 +35,7 @@ erDiagram
         bigint id PK
         string username UK
         string password_hash
+        string env_password_hash "EX-30: hash de la última variable de entorno aplicada"
     }
     EXERCISE {
         bigint id PK

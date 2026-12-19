@@ -138,3 +138,13 @@ No desplegar datos de ejercicios en una URL pública sin el acceso protegido. En
 ## Revisión
 
 Revisar al terminar EX-20 y en EX-30 (ASVS nivel 1): marcar cada respuesta como verificada o pendiente.
+
+## Estado tras EX-30 (19 de diciembre de 2026)
+
+Revisión con ASVS 5.0.0 nivel 1: ver [docs/asvs-nivel-1.md](asvs-nivel-1.md). Probado significa una prueba automática que pasa en el CI.
+
+| ID | Estado | Evidencia y pendiente |
+| --- | --- | --- |
+| A1 | Mitigada, con un límite conocido | Probado: cambio de contraseña con la actual, mínimo de 12 caracteres, lista de 5.000 contraseñas comunes y límite de 5 fallos también en ese cambio (`PasswordChangeTest`). Límite: el contador está en memoria. |
+| A2 | Mitigada, con un límite conocido | Probado en un Chromium real (`e2e/acceso.spec.ts`): la cookie `__Host-JSESSIONID` es `Secure`, `HttpOnly`, `SameSite=Strict` y `Path=/`. Cerrar sesión envía `Clear-Site-Data`. Sin prueba propia: la expiración de 60 minutos en el servidor. Límite: cambiar la contraseña no cierra las otras sesiones. |
+| A11 | Parcial | Probado: respuestas de error genéricas en login y cambio de contraseña. Sigue sin revisarse de forma sistemática qué escriben los registros del servidor. |
