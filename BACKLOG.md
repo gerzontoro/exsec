@@ -121,6 +121,9 @@ Comentarios menores de las revisiones automáticas. Se revisan en EX-34 si queda
 | 19 dic | EX-30 | ASVS V4.1.1 (parcial): ninguna prueba comprueba que toda respuesta con cuerpo traiga `Content-Type`. Spring lo agrega por defecto |
 | 19 dic | EX-30 | ASVS V15.2.1 (parcial): activar las alertas de Dependabot en el repositorio (hoy desactivadas) |
 | 19 dic | EX-30 | ASVS V7.4.2 (parcial): cambiar la contraseña no cierra otras sesiones; sesiones y límite de intentos en memoria |
+| 19 dic | #107 | Devin (rojo): la hora de última actividad era de cada pestaña y cerraba una pestaña quieta aunque otra renovara la sesión. Corregido con una hora compartida por `localStorage` y una prueba de Playwright con dos pestañas (primero falló) |
+| 19 dic | #107 | Devin (P2 discutible): cambiar la contraseña no cierra otras sesiones abiertas. Es el límite ya documentado en V7.4.2 de `docs/asvs-nivel-1.md`; la parte de ASVS 5.0 que lo pide (V7.4.3) es de nivel 2. Se evalúa en EX-34 si queda tiempo |
+| 19 dic | #107 | Devin (P3): el mínimo de 12 se mide en unidades UTF-16, así que un emoji cuenta como 2. Mejora: contar puntos de código (`codePointCount`) |
 
 ## Después de la versión 1
 

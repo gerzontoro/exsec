@@ -196,7 +196,7 @@ Una actualización de versión sin vulnerabilidad se revisa dentro de 30 días. 
 | Requisito | Estado | Evidencia o motivo |
 | --- | --- | --- |
 | **V14.2.1** Datos sensibles solo en el cuerpo o encabezados, nunca en la URL | Cumple | Contraseñas y datos viajan en el cuerpo de las solicitudes; la sesión y el token CSRF, en cookies. Ninguno va en la URL. |
-| **V14.3.1** Borrar los datos autenticados del cliente al terminar la sesión | Cumple | Al cerrar sesión el servidor envía `Clear-Site-Data: "cache", "storage"` (`BrowserProtectionTest`). Si la sesión vence por inactividad, la interfaz vuelve al ingreso sin datos en pantalla (60 minutos, medidos en el navegador). |
+| **V14.3.1** Borrar los datos autenticados del cliente al terminar la sesión | Cumple | Al cerrar sesión el servidor envía `Clear-Site-Data: "cache", "storage"` (`BrowserProtectionTest`). Si la sesión vence por inactividad, la interfaz vuelve al ingreso sin datos en pantalla (60 minutos sin solicitudes de ninguna pestaña, medidos en el navegador; `e2e/acceso.spec.ts`). |
 
 ### V15 Código seguro y arquitectura
 
