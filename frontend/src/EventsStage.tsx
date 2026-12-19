@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { postJson } from './api'
+import { apiFetch, postJson } from './api'
 import { DecisionHistory } from './DecisionHistory'
 import { timeOfDay } from './event'
 import type { DecisionInput, ExerciseState } from './event'
@@ -33,7 +33,7 @@ const LOAD_ERROR = 'No se pudo cargar el ejercicio. Revisa la conexión.'
 
 /** Estado del ejercicio, o null si la sesión venció. */
 async function fetchState(exerciseId: number, signal?: AbortSignal): Promise<ExerciseState | null> {
-  const response = await fetch(`/api/exercises/${exerciseId}/state`, { credentials: 'same-origin', signal })
+  const response = await apiFetch(`/api/exercises/${exerciseId}/state`, { credentials: 'same-origin', signal })
   if (response.status === 401) return null
   if (!response.ok) throw new Error(`HTTP ${response.status}`)
   return (await response.json()) as ExerciseState
