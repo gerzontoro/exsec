@@ -1,6 +1,6 @@
 // Cliente mínimo de la API. Todas las rutas son del mismo origen (en desarrollo, Vite las reenvía).
 
-const CSRF_COOKIE = 'XSRF-TOKEN'
+const CSRF_COOKIE = '__Host-XSRF-TOKEN'
 const CSRF_HEADER = 'X-XSRF-TOKEN'
 
 function readCookie(name: string): string | null {

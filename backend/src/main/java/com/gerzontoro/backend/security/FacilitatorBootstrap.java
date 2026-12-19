@@ -13,9 +13,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 /**
- * Crea (o actualiza) la cuenta del facilitador al iniciar, desde variables de entorno.
+ * Crea la cuenta del facilitador al iniciar, desde variables de entorno.
  * No hay registro de usuarios: la versión 1 tiene una sola cuenta. La clave se guarda con hash
  * y nunca se escribe en el registro. Si falta una de las dos variables, no se crea nada.
+ * La clave de la variable se aplica solo cuando cambia respecto de la última aplicada (EX-30): así un
+ * cambio hecho desde la aplicación sobrevive a los reinicios y, si se olvida, se recupera cambiando la variable.
  */
 @Component
 class FacilitatorBootstrap implements ApplicationRunner {
@@ -59,16 +61,18 @@ class FacilitatorBootstrap implements ApplicationRunner {
                     + MIN_PASSWORD_LENGTH + " caracteres y como máximo " + MAX_PASSWORD_BYTES + " bytes.");
         }
 
-        List<String> hashes = jdbc.queryForList(
-                "select password_hash from facilitator where username = ?", String.class, username);
-        if (hashes.isEmpty()) {
-            jdbc.update("insert into facilitator (username, password_hash) values (?, ?)",
-                    username, encoder.encode(password));
+        List<String> lastApplied = jdbc.queryForList(
+                "select env_password_hash from facilitator where username = ?", String.class, username);
+        if (lastApplied.isEmpty()) {
+            String hash = encoder.encode(password);
+            jdbc.update("insert into facilitator (username, password_hash, env_password_hash) values (?, ?, ?)",
+                    username, hash, hash);
             log.info("Cuenta del facilitador creada.");
-        } else if (!encoder.matches(password, hashes.get(0))) {
-            jdbc.update("update facilitator set password_hash = ? where username = ?",
-                    encoder.encode(password), username);
-            log.info("Clave del facilitador actualizada.");
+        } else if (lastApplied.get(0) == null || !encoder.matches(password, lastApplied.get(0))) {
+            String hash = encoder.encode(password);
+            jdbc.update("update facilitator set password_hash = ?, env_password_hash = ? where username = ?",
+                    hash, hash, username);
+            log.info("Clave del facilitador actualizada desde la variable de entorno.");
         }
     }
 }
