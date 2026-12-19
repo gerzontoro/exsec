@@ -47,6 +47,9 @@ class PasswordChangeTest {
     @Autowired
     PasswordEncoder encoder;
 
+    @Autowired
+    LoginAttemptLimiter limiter;
+
     MockMvc mvc;
 
     @BeforeEach
@@ -56,6 +59,8 @@ class PasswordChangeTest {
 
     @AfterEach
     void restoreAccounts() {
+        // El bloqueo es por cuenta: sin esto, una prueba que lo activa afectaría a las siguientes.
+        limiter.recordSuccess("password:" + USER);
         jdbc.update("delete from facilitator where username <> ?", USER);
         jdbc.update("update facilitator set password_hash = ? where username = ?", encoder.encode(PASSWORD), USER);
     }
