@@ -102,6 +102,8 @@ El plan semana a semana está en [BACKLOG.md](BACKLOG.md).
 - [Modelo de datos](docs/modelo-datos.md)
 - [Decisiones de arquitectura](docs/adr/)
 - [Modelo de amenazas STRIDE](docs/modelo-amenazas.md)
+- [Revisión de seguridad con ASVS nivel 1](docs/asvs-nivel-1.md)
+- [Revisión de accesibilidad con WCAG 2.2](docs/accesibilidad.md)
 
 ## Tecnologías
 
