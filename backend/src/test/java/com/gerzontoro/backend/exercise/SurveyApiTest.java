@@ -70,7 +70,7 @@ class SurveyApiTest {
 
     private ResultActions send(MockHttpServletRequestBuilder request, String body) throws Exception {
         return mvc.perform(request
-                .cookie(new Cookie("__Host-XSRF-TOKEN", "token-de-prueba"))
+                .cookie(new Cookie("XSRF-TOKEN", "token-de-prueba"))
                 .header("X-XSRF-TOKEN", "token-de-prueba")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(body));

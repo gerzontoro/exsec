@@ -4,8 +4,6 @@ import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   testDir: 'e2e',
   timeout: 120_000,
-  // Un solo trabajador: el recorrido de acceso cambia la contraseña y la restituye.
-  workers: 1,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
   use: {
     ...devices['Desktop Chrome'],

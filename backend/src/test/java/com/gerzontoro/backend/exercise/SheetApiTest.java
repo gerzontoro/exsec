@@ -58,7 +58,7 @@ class SheetApiTest {
 
     private ResultActions save(long id, String body) throws Exception {
         return mvc.perform(put("/api/exercises/" + id + "/sheet")
-                .cookie(new Cookie("__Host-XSRF-TOKEN", "token-de-prueba"))
+                .cookie(new Cookie("XSRF-TOKEN", "token-de-prueba"))
                 .header("X-XSRF-TOKEN", "token-de-prueba")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(body));

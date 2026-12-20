@@ -11,12 +11,10 @@ import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
-import org.springframework.security.web.authentication.logout.HeaderWriterLogoutHandler;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
-import org.springframework.security.web.header.writers.ClearSiteDataHeaderWriter;
 
 /**
  * Reglas de acceso (EX-20). Todo se deniega salvo lo que se permite aquí de forma explícita.
@@ -24,9 +22,6 @@ import org.springframework.security.web.header.writers.ClearSiteDataHeaderWriter
  */
 @Configuration
 class SecurityConfig {
-
-    /** Prefijo __Host-: el navegador solo la acepta con Secure, Path=/ y sin Domain (ASVS V3.3.1). */
-    static final String CSRF_COOKIE = "__Host-XSRF-TOKEN";
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, CsrfTokenRepository csrfTokenRepository) throws Exception {
@@ -47,7 +42,7 @@ class SecurityConfig {
                 // La API responde 401 (no redirige a una página de login).
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
-                // La interfaz lee la cookie __Host-XSRF-TOKEN y la devuelve tal cual en el encabezado X-XSRF-TOKEN.
+                // La interfaz lee la cookie XSRF-TOKEN y la devuelve tal cual en el encabezado X-XSRF-TOKEN.
                 // Se usa el manejador "plano" porque el token nunca se incrusta en HTML, donde la
                 // codificación XOR contra BREACH sí importaría.
                 .csrf(csrf -> {
@@ -56,23 +51,17 @@ class SecurityConfig {
                 })
                 .logout(logout -> logout
                         .logoutUrl("/api/auth/logout")
-                        // Al salir, el navegador borra lo que guardó de la sesión (ASVS V14.3.1).
-                        .addLogoutHandler(new HeaderWriterLogoutHandler(new ClearSiteDataHeaderWriter(
-                                ClearSiteDataHeaderWriter.Directive.CACHE, ClearSiteDataHeaderWriter.Directive.STORAGE)))
                         .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)));
         return http.build();
     }
 
     /**
-     * Cookie __Host-XSRF-TOKEN sin HttpOnly, para que la interfaz pueda leerla. Es un bean porque lo usan
+     * Cookie XSRF-TOKEN sin HttpOnly, para que la interfaz pueda leerla. Es un bean porque lo usan
      * la cadena de seguridad y el endpoint /api/auth/csrf, y deben ser el mismo.
      */
     @Bean
     CsrfTokenRepository csrfTokenRepository() {
-        CookieCsrfTokenRepository repository = CookieCsrfTokenRepository.withHttpOnlyFalse();
-        repository.setCookieName(CSRF_COOKIE);
-        repository.setCookieCustomizer(cookie -> cookie.secure(true).path("/"));
-        return repository;
+        return CookieCsrfTokenRepository.withHttpOnlyFalse();
     }
 
     /** Hash adaptativo con prefijo ({bcrypt}), para poder cambiar de algoritmo más adelante. */

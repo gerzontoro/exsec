@@ -160,7 +160,7 @@ jobs:
           set -e
           base=http://localhost:8080
           curl -s -c jar "$base/api/auth/csrf"
-          token=$(awk '$6=="__Host-XSRF-TOKEN"{print $7}' jar)
+          token=$(awk '$6=="XSRF-TOKEN"{print $7}' jar)
           post() { # ruta, cuerpo -> código HTTP
             curl -s -o body.json -w '%{http_code}' -b jar -c jar -H "X-XSRF-TOKEN: $token" \
               -H 'Content-Type: application/json' -d "$2" "${@:3}" "$base$1"

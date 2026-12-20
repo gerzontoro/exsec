@@ -69,7 +69,7 @@ Las tareas suman las 30 horas disponibles: **no hay margen**. Si una tarea ocupa
 | EX-27 | Mar 15 (1 h) y Mié 16 (2 h) | Agregar preguntas antes y después | 3 | Se pueden comparar las respuestas | P1 a P6 por rol se ven antes y después, junto a "¿quién decide y a quién llamarían primero?" |
 | EX-28 | Mié 16 | Retomar un ejercicio interrumpido | 3 | Continúa en el mismo paso sin perder datos | Recargar en la ficha, en un evento y en el plan vuelve al mismo lugar con lo guardado |
 | EX-29 | Jue 17 | Completar pruebas | 5 | Cubren 70 % de la lógica y un recorrido completo | Un informe de cobertura y una prueba de Playwright corren en la integración continua |
-| EX-30 | Vie 18 | Revisar seguridad con ASVS nivel 1 | 3 | Los controles aplicables están verificados o registrados como pendientes | Existe la lista de controles con su evidencia o su pendiente ([docs/asvs-nivel-1.md](docs/asvs-nivel-1.md)). Alcance acordado el 18 dic: incluye la pantalla de cambio de contraseña (parte del acceso protegido, requisitos V6.2.x); se financió con las 5 h que liberó EX-29 y no deja margen |
+| EX-30 | Vie 18 | Revisar seguridad con ASVS nivel 1 | 3 | Los controles aplicables están verificados o registrados como pendientes | Existe la lista de controles con su evidencia o su pendiente |
 | EX-31 | Vie 18 | Revisar accesibilidad | 2 | Se usa con teclado y el contraste es suficiente | Recorrido completo sin ratón y contraste medido, con lo encontrado anotado |
 | EX-32 | Sáb 19 | Hacer el primer piloto | 5 | Hay resultados y correcciones priorizadas | Documento con duración, dudas, filas NO DEFINIDO y correcciones en orden |
 
@@ -118,13 +118,6 @@ Comentarios menores de las revisiones automáticas. Se revisan en EX-34 si queda
 | 14 dic | #94 | Graphify (P3): el plan usa `??` para el plazo y `||` sería más robusto. Hoy no ocurre: la API convierte un plazo vacío en `null` (`PlanService.due`) |
 | 14 dic | #97 | Graphify (P3): al recargar antes de guardar el plan, la reflexión se vuelve a mostrar al recargar (EX-28 lo comprobó). Es intencional: los pasos que solo se leen no se guardan |
 | 16 dic | #104 | Devin (menor): el aviso de «Nuevo ejercicio» no advierte que se pierde lo escrito sin guardar. Lo guardado se conserva |
-| 19 dic | EX-30 | ASVS V4.1.1 (parcial): ninguna prueba comprueba que toda respuesta con cuerpo traiga `Content-Type`. Spring lo agrega por defecto |
-| 19 dic | EX-30 | ASVS V15.2.1 (parcial): activar las alertas de Dependabot en el repositorio (hoy desactivadas) |
-| 19 dic | EX-30 | ASVS V7.4.2 (parcial): cambiar la contraseña no cierra otras sesiones; sesiones y límite de intentos en memoria |
-| 19 dic | #107 | Devin (rojo): la hora de última actividad era de cada pestaña y cerraba una pestaña quieta aunque otra renovara la sesión. Corregido con una hora compartida por `localStorage` y una prueba de Playwright con dos pestañas (primero falló) |
-| 19 dic | #107 | Devin (P2 discutible): cambiar la contraseña no cierra otras sesiones abiertas. Es el límite ya documentado en V7.4.2 de `docs/asvs-nivel-1.md`; la parte de ASVS 5.0 que lo pide (V7.4.3) es de nivel 2. Se evalúa en EX-34 si queda tiempo |
-| 19 dic | #107 | Devin (P3): el mínimo de 12 se mide en unidades UTF-16, así que un emoji cuenta como 2. Mejora: contar puntos de código (`codePointCount`) |
-| 19 dic | #107 | Devin (P3): la comprobación de sesión de una pestaña sin sesión también cuenta como actividad compartida y puede retrasar el cierre de otra pestaña. El servidor ya no acepta esa sesión, así que solo se retrasa el cambio de pantalla |
 
 ## Después de la versión 1
 

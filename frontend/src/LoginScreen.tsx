@@ -3,9 +3,9 @@ import type { FormEvent } from 'react'
 import { postJson } from './api'
 import type { SessionInfo } from './api'
 
-type LoginScreenProps = { onLoggedIn: (session: SessionInfo) => void; notice?: string }
+type LoginScreenProps = { onLoggedIn: (session: SessionInfo) => void }
 
-export function LoginScreen({ onLoggedIn, notice }: LoginScreenProps) {
+export function LoginScreen({ onLoggedIn }: LoginScreenProps) {
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -38,7 +38,6 @@ export function LoginScreen({ onLoggedIn, notice }: LoginScreenProps) {
   return (
     <main>
       <h1>Ingreso del facilitador</h1>
-      {notice && <p role="status">{notice}</p>}
       <form onSubmit={handleSubmit}>
         <p>
           <label>

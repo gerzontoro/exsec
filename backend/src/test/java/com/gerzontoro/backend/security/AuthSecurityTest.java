@@ -79,7 +79,7 @@ class AuthSecurityTest {
     private static RequestPostProcessor csrfPair() {
         String token = UUID.randomUUID().toString();
         return request -> {
-            request.setCookies(new Cookie("__Host-XSRF-TOKEN", token));
+            request.setCookies(new Cookie("XSRF-TOKEN", token));
             request.addHeader("X-XSRF-TOKEN", token);
             return request;
         };
@@ -225,7 +225,7 @@ class AuthSecurityTest {
         MvcResult token = mvc.perform(get("/api/auth/csrf"))
                 .andExpect(status().isNoContent())
                 .andReturn();
-        Cookie issued = token.getResponse().getCookie("__Host-XSRF-TOKEN");
+        Cookie issued = token.getResponse().getCookie("XSRF-TOKEN");
         assertThat(issued)
                 .as("cabeceras de la respuesta: %s", token.getResponse().getHeaderNames())
                 .isNotNull();
@@ -233,12 +233,12 @@ class AuthSecurityTest {
         String value = issued.getValue();
 
         mvc.perform(post("/api/auth/login").with(from("10.0.0.11"))
-                        .cookie(new Cookie("__Host-XSRF-TOKEN", value)).header("X-XSRF-TOKEN", value)
+                        .cookie(new Cookie("XSRF-TOKEN", value)).header("X-XSRF-TOKEN", value)
                         .contentType(MediaType.APPLICATION_JSON).content(json(USER, PASSWORD)))
                 .andExpect(status().isOk());
 
         mvc.perform(post("/api/auth/login").with(from("10.0.0.12"))
-                        .cookie(new Cookie("__Host-XSRF-TOKEN", value)).header("X-XSRF-TOKEN", "otro-valor")
+                        .cookie(new Cookie("XSRF-TOKEN", value)).header("X-XSRF-TOKEN", "otro-valor")
                         .contentType(MediaType.APPLICATION_JSON).content(json(USER, PASSWORD)))
                 .andExpect(status().isForbidden());
     }

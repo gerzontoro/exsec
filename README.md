@@ -138,7 +138,7 @@ set EXSEC_FACILITATOR_PASSWORD=una-clave-larga-de-prueba
 mvnw.cmd spring-boot:run
 ```
 
-En PowerShell: `$env:EXSEC_FACILITATOR_USERNAME="facilitador"` y `$env:EXSEC_FACILITATOR_PASSWORD="una-clave-larga-de-prueba"`. Si cambias la variable y reinicias, la clave se actualiza; si no la cambias, se conserva la que el facilitador puso desde la pantalla «Cambiar contraseña». Las cookies llevan el prefijo `__Host-` (solo funcionan por HTTPS o en `http://localhost`; Safari no las acepta en localhost). La decisión está en [ADR 0004](docs/adr/0004-autenticacion.md).
+En PowerShell: `$env:EXSEC_FACILITATOR_USERNAME="facilitador"` y `$env:EXSEC_FACILITATOR_PASSWORD="una-clave-larga-de-prueba"`. Si cambias la clave y reinicias, se actualiza. La decisión está en [ADR 0004](docs/adr/0004-autenticacion.md).
 
 **Imagen Docker (la misma que se despliega).** Desde la raíz del repositorio, con Docker Desktop abierto:
 

@@ -66,7 +66,7 @@ class DecisionApiTest {
 
     private ResultActions send(String body) throws Exception {
         return mvc.perform(post("/api/exercises/" + exercise + "/decisions")
-                .cookie(new Cookie("__Host-XSRF-TOKEN", "token-de-prueba"))
+                .cookie(new Cookie("XSRF-TOKEN", "token-de-prueba"))
                 .header("X-XSRF-TOKEN", "token-de-prueba")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(body));
@@ -174,7 +174,7 @@ class DecisionApiTest {
         play("CBABCBA");
 
         mvc.perform(put("/api/exercises/" + exercise + "/sheet")
-                .cookie(new Cookie("__Host-XSRF-TOKEN", "token-de-prueba"))
+                .cookie(new Cookie("XSRF-TOKEN", "token-de-prueba"))
                 .header("X-XSRF-TOKEN", "token-de-prueba")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"answers\":{}}")).andExpect(status().isOk());
