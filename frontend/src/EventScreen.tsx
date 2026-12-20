@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
+import { useFocusOnShow } from './useFocusOnShow'
 import type { DecisionInput, OptionCode, ScenarioEvent } from './event'
 import { ROLES } from './exercise'
 import type { Role } from './exercise'
@@ -17,6 +18,7 @@ type EventScreenProps = {
 }
 
 export function EventScreen({ event, totalEvents, busy, onDecide, children }: EventScreenProps) {
+  const heading = useFocusOnShow(event.number)
   const [option, setOption] = useState<OptionCode | null>(null)
   const [responsible, setResponsible] = useState<Role | null>(null)
   const [reason, setReason] = useState('')
@@ -37,7 +39,9 @@ export function EventScreen({ event, totalEvents, busy, onDecide, children }: Ev
       <p>
         Evento {event.number} de {totalEvents} · {event.time}
       </p>
-      <h1>{event.title}</h1>
+      <h1 ref={heading} tabIndex={-1}>
+        {event.title}
+      </h1>
       <p>{event.situation}</p>
       <Guide {...eventGuide(event.number)} />
       <form onSubmit={handleSubmit}>

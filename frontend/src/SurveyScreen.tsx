@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { putJson } from './api'
 import { roleName } from './exercise'
 import { Guide } from './Guide'
 import type { GuideText } from './guideTexts'
 import { MAX_VALUE_LENGTH } from './sheet'
+import { useFocusOnShow } from './useFocusOnShow'
 import { emptyDraft, missingCells, QUESTIONS, ROLE_ORDER, SCORES, toScores, WHO_DECIDES_QUESTION } from './survey'
 import type { Draft, Moment } from './survey'
 import type { Role } from './exercise'
@@ -25,9 +26,7 @@ export function SurveyScreen({ exerciseId, moment, title, guide, action, onSaved
   const [whoDecides, setWhoDecides] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const heading = useRef<HTMLHeadingElement>(null)
-  // El foco va al título: con teclado o lector de pantalla se empieza a leer desde arriba.
-  useEffect(() => heading.current?.focus(), [])
+  const heading = useFocusOnShow()
 
   function choose(role: Role, code: string, value: string) {
     setDraft({ ...draft, [role]: { ...draft[role], [code]: value } })
@@ -79,45 +78,47 @@ export function SurveyScreen({ exerciseId, moment, title, guide, action, onSaved
             </label>
           </p>
         )}
-        <table className="survey">
-          <caption>1 es no tengo confianza y 5 es confianza total.</caption>
-          <thead>
-            <tr>
-              <th scope="col">Afirmación</th>
-              {ROLE_ORDER.map((role) => (
-                <th scope="col" key={role}>
-                  {roleName(role)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {QUESTIONS.map((question) => (
-              <tr key={question.code}>
-                <th scope="row">
-                  {question.code}. {question.text}
-                </th>
+        <div className="table-scroll" role="region" aria-label="Respuestas por rol" tabIndex={0}>
+          <table className="survey">
+            <caption>1 es no tengo confianza y 5 es confianza total.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Afirmación</th>
                 {ROLE_ORDER.map((role) => (
-                  <td key={role}>
-                    <select
-                      id={cellId(role, question.code)}
-                      aria-label={`${question.code}, ${roleName(role)}`}
-                      value={draft[role][question.code]}
-                      onChange={(event) => choose(role, question.code, event.target.value)}
-                    >
-                      <option value="">Elegir</option>
-                      {SCORES.map((score) => (
-                        <option key={score} value={score}>
-                          {score}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
+                  <th scope="col" key={role}>
+                    {roleName(role)}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {QUESTIONS.map((question) => (
+                <tr key={question.code}>
+                  <th scope="row">
+                    {question.code}. {question.text}
+                  </th>
+                  {ROLE_ORDER.map((role) => (
+                    <td key={role}>
+                      <select
+                        id={cellId(role, question.code)}
+                        aria-label={`${question.code}, ${roleName(role)}`}
+                        value={draft[role][question.code]}
+                        onChange={(event) => choose(role, question.code, event.target.value)}
+                      >
+                        <option value="">Elegir</option>
+                        {SCORES.map((score) => (
+                          <option key={score} value={score}>
+                            {score}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         {error && <p role="alert">{error}</p>}
         <button type="submit" disabled={busy}>
           {busy ? 'Guardando…' : action}

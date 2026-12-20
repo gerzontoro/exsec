@@ -87,6 +87,16 @@ fieldset.plain {
 }
 
 /* Preguntas antes y después (EX-27). */
+/* A 320 px la tabla se desplaza dentro de su región, no la página (WCAG 1.4.10). */
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* Separa el botón de enviar de lo que sigue: el área de pulsación debe tener 24 px libres (WCAG 2.5.8). */
+main details {
+  margin-top: 1rem;
+}
+
 .survey {
   border-collapse: collapse;
   width: 100%;
@@ -95,7 +105,7 @@ fieldset.plain {
 
 .survey th,
 .survey td {
-  border: 1px solid #94a3b8;
+  border: 1px solid #767676;
   padding: 0.375rem 0.5rem;
   text-align: left;
   vertical-align: top;
@@ -160,4 +170,10 @@ fieldset.plain {
   .no-print {
     display: none;
   }
+}
+
+/* TEMPORAL (EX-31, prueba de freno): se quita en el siguiente commit. */
+*:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { apiFetch, putJson } from './api'
+import { useFocusOnShow } from './useFocusOnShow'
 import { DecisionHistory } from './DecisionHistory'
 import type { Decided } from './event'
 import { roleName, ROLES } from './exercise'
@@ -29,6 +30,7 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
   const [saveCount, setSaveCount] = useState(0)
   const [drafts, setDrafts] = useState<Draft[]>([])
   const [saved, setSaved] = useState(false)
+  const heading = useFocusOnShow(saved)
   const [closing, setClosing] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -164,7 +166,9 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
     }
     return (
       <main className="plan-sheet">
-        <h1>Plan de emergencia</h1>
+        <h1 ref={heading} tabIndex={-1}>
+          Plan de emergencia
+        </h1>
         {confirmation}
         <h2>Tareas</h2>
         <ol>
@@ -225,7 +229,9 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
 
   return (
     <main>
-      <h1>Plan de acción</h1>
+      <h1 ref={heading} tabIndex={-1}>
+        Plan de acción
+      </h1>
       <Guide {...PLAN_GUIDE} />
       <form onSubmit={handleSubmit}>
         {/* Mientras se guarda no se puede editar: lo que se muestra como guardado es lo que se envió. */}
