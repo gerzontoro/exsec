@@ -70,8 +70,8 @@ Las tareas suman las 30 horas disponibles: **no hay margen**. Si una tarea ocupa
 | EX-28 | Mié 16 | Retomar un ejercicio interrumpido | 3 | Continúa en el mismo paso sin perder datos | Recargar en la ficha, en un evento y en el plan vuelve al mismo lugar con lo guardado |
 | EX-29 | Jue 17 | Completar pruebas | 5 | Cubren 70 % de la lógica y un recorrido completo | Un informe de cobertura y una prueba de Playwright corren en la integración continua |
 | EX-30 | Vie 18 | Revisar seguridad con ASVS nivel 1 | 3 | Los controles aplicables están verificados o registrados como pendientes | Existe la lista de controles con su evidencia o su pendiente ([docs/asvs-nivel-1.md](docs/asvs-nivel-1.md)). Alcance acordado el 18 dic: incluye la pantalla de cambio de contraseña (parte del acceso protegido, requisitos V6.2.x); se financió con las 5 h que liberó EX-29 y no deja margen |
-| EX-31 | Vie 18 | Revisar accesibilidad | 2 | Se usa con teclado y el contraste es suficiente | Recorrido completo sin ratón y contraste medido, con lo encontrado anotado |
-| EX-32 | Sáb 19 | Hacer el primer piloto | 5 | Hay resultados y correcciones priorizadas | Documento con duración, dudas, filas NO DEFINIDO y correcciones en orden |
+| EX-31 | Vie 18 | Revisar accesibilidad | 2 | Se usa con teclado y el contraste es suficiente | Recorrido completo sin ratón y contraste medido, con lo encontrado anotado ([docs/accesibilidad.md](docs/accesibilidad.md)) |
+| EX-32 | Lun 21 (movido a la semana 4) | Hacer el primer piloto | 5 | Hay resultados y correcciones priorizadas | Documento con duración, dudas, filas NO DEFINIDO y correcciones en orden |
 
 **Orden y dependencias.** EX-25 a EX-28 cambian pantallas y van antes de las pruebas (EX-29) y de la revisión de accesibilidad (EX-31). El piloto necesita EX-25 a EX-28.
 
@@ -87,7 +87,7 @@ No se quita la ficha, el guion ni el plan. Si aun así no cabe, el piloto pasa a
 
 - [ ] Lun 14: invitar a 3 personas (pueden ser conocidos, y se declara en los resultados)
 - [ ] Buscar un facilitador que no haya escrito el guion; si no lo hay, registrar ese límite
-- [ ] Sáb 19: abrir la demo unos minutos antes (se suspende sin uso), usar solo datos ficticios y elegir C en los eventos 1 y 5 para probar las marcas, como pide el guion
+- [ ] Lun 21 (antes Sáb 19): abrir la demo unos minutos antes (se suspende sin uso), usar solo datos ficticios y elegir C en los eventos 1 y 5 para probar las marcas, como pide el guion
 
 **Riesgos de la semana**
 
@@ -98,10 +98,13 @@ No se quita la ficha, el guion ni el plan. Si aun así no cabe, el piloto pasa a
 | Medir cobertura y ejecutar Playwright todavía no está configurado | Empezar EX-29 por esa configuración |
 | El escenario no ha sido revisado por alguien con experiencia en TI | Pedir la revisión antes del piloto, fuera de las horas de programación |
 
-## Semana 4: pilotos y publicación (21 a 26 dic, 25 h)
+## Semana 4: pilotos y publicación (21 a 26 dic, 30 h)
+
+El 20 de diciembre se movió aquí el primer piloto (EX-32, 5 h): no se pudo hacer el sábado 19. Con él las tareas suman las 30 horas disponibles (6 días de 5 h): **no hay margen**. Recorte propuesto, por confirmar con Gerzon, en este orden: (1) EX-33 con un solo piloto más (−3 h); (2) EX-36 con diagramas C4 solo de contexto y contenedores; (3) las observaciones de revisión no se atienden.
 
 | ID | Tarea | Horas | Se termina cuando |
 | --- | --- | --- | --- |
+| EX-32 | Hacer el primer piloto (movido de la semana 3) | 5 | Documento con duración, dudas, filas NO DEFINIDO y correcciones en orden |
 | EX-33 | Hacer los pilotos 2 y 3 | 6 | Hay resultados y respuestas en un formulario externo |
 | EX-34 | Corregir fallos | 8 | No quedan fallos que impidan completar la sesión |
 | EX-35 | Medir criterios de éxito | 2 | Cada meta indica si se cumplió, con su evidencia |
