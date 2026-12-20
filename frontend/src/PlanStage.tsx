@@ -30,7 +30,6 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
   const [saveCount, setSaveCount] = useState(0)
   const [drafts, setDrafts] = useState<Draft[]>([])
   const [saved, setSaved] = useState(false)
-  const heading = useFocusOnShow(saved)
   const [closing, setClosing] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -65,6 +64,8 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
   const suggestions = loaded?.plan.suggestions
   // Lo que se muestra como plan es lo último que respondió el servidor, nunca una copia anterior.
   const current = loaded?.key === requestKey ? loaded.plan : null
+  // El plan se lee después de mostrar la pantalla: el foco va al título cuando aparece y al pasar a «guardado».
+  const heading = useFocusOnShow(`${saved}-${loaded !== null}-${current !== null}`)
 
   function retry() {
     setError(null)
