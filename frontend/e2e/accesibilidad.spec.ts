@@ -185,6 +185,13 @@ test('cada pantalla cumple las reglas de axe (WCAG 2.2 AA) a 1280 y 320 px', asy
   const found = new Map<string, string>()
 
   async function scan(name: string) {
+    if (name === 'ingreso') {
+      // axe no detecta una página en español marcada como inglés (3.1.1) ni un título poco descriptivo (2.4.2).
+      const lang = await page.evaluate(() => document.documentElement.lang)
+      if (lang !== 'es') found.set('lang', `[${name}] El idioma de la página es «${lang}», debería ser «es»`)
+      const title = await page.title()
+      if (!/exsec/i.test(title)) found.set('title', `[${name}] El título de la página es «${title}»: no dice qué es`)
+    }
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 800 })
       const result = await new AxeBuilder({ page })
@@ -209,6 +216,14 @@ test('cada pantalla cumple las reglas de axe (WCAG 2.2 AA) a 1280 y 320 px', asy
 
 test('el ejercicio completo se hace solo con teclado y el foco siempre se ve', async ({ page }) => {
   const problems: string[] = []
-  await runExercise(page, keyboard(page, problems), async () => {})
+  await runExercise(page, keyboard(page, problems), async (name) => {
+    // Al cambiar de pantalla el foco debe quedar dentro de la nueva (WCAG 2.4.3), no perderse en <body>.
+    if (name === 'ingreso') return
+    const placed = await expect
+      .poll(() => page.evaluate(() => document.activeElement !== null && document.activeElement !== document.body), { timeout: 1500 })
+      .toBe(true)
+      .then(() => true, () => false)
+    if (!placed) problems.push(`El foco se pierde al llegar a «${name}»`)
+  })
   expect(problems).toEqual([])
 })
