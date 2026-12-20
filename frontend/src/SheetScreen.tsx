@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import { putJson } from './api'
+import { useFocusOnShow } from './useFocusOnShow'
 import { Guide } from './Guide'
 import { SHEET_GUIDE } from './guideTexts'
 import { isPending, MAX_VALUE_LENGTH, pendingLabel, SHEET_SECTIONS } from './sheet'
@@ -14,6 +15,7 @@ type SheetScreenProps = {
 }
 
 export function SheetScreen({ exerciseId, initialAnswers, onSaved, onSessionExpired }: SheetScreenProps) {
+  const heading = useFocusOnShow()
   const [answers, setAnswers] = useState<SheetAnswers>(initialAnswers)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -50,7 +52,9 @@ export function SheetScreen({ exerciseId, initialAnswers, onSaved, onSessionExpi
 
   return (
     <main>
-      <h1>Ficha de emergencia</h1>
+      <h1 ref={heading} tabIndex={-1}>
+        Ficha de emergencia
+      </h1>
       <Guide {...SHEET_GUIDE} />
       <form onSubmit={handleSubmit}>
         {SHEET_SECTIONS.map((section) => (

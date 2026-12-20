@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { apiFetch, putJson } from './api'
+import { useFocusOnShow } from './useFocusOnShow'
 import { DecisionHistory } from './DecisionHistory'
 import type { Decided } from './event'
 import { roleName, ROLES } from './exercise'
@@ -63,6 +64,8 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
   const suggestions = loaded?.plan.suggestions
   // Lo que se muestra como plan es lo último que respondió el servidor, nunca una copia anterior.
   const current = loaded?.key === requestKey ? loaded.plan : null
+  // El plan se lee después de mostrar la pantalla: el foco va al título cuando aparece y al pasar a «guardado».
+  const heading = useFocusOnShow(`${saved}-${loaded !== null}-${current !== null}`)
 
   function retry() {
     setError(null)
@@ -164,7 +167,9 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
     }
     return (
       <main className="plan-sheet">
-        <h1>Plan de emergencia</h1>
+        <h1 ref={heading} tabIndex={-1}>
+          Plan de emergencia
+        </h1>
         {confirmation}
         <h2>Tareas</h2>
         <ol>
@@ -225,7 +230,9 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
 
   return (
     <main>
-      <h1>Plan de acción</h1>
+      <h1 ref={heading} tabIndex={-1}>
+        Plan de acción
+      </h1>
       <Guide {...PLAN_GUIDE} />
       <form onSubmit={handleSubmit}>
         {/* Mientras se guarda no se puede editar: lo que se muestra como guardado es lo que se envió. */}

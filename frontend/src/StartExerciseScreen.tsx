@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { postJson } from './api'
+import { useFocusOnShow } from './useFocusOnShow'
 import { Guide } from './Guide'
 import { START_GUIDE } from './guideTexts'
 import { ROLES } from './exercise'
@@ -12,6 +13,7 @@ type StartExerciseScreenProps = {
 }
 
 export function StartExerciseScreen({ onStarted, onSessionExpired }: StartExerciseScreenProps) {
+  const heading = useFocusOnShow()
   const [assigned, setAssigned] = useState<Role[]>([])
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -47,7 +49,9 @@ export function StartExerciseScreen({ onStarted, onSessionExpired }: StartExerci
 
   return (
     <main>
-      <h1>Nuevo ejercicio</h1>
+      <h1 ref={heading} tabIndex={-1}>
+        Nuevo ejercicio
+      </h1>
       <Guide {...START_GUIDE} />
       <form onSubmit={handleSubmit}>
         <fieldset>
