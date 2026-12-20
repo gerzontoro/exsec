@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { apiFetch } from './api'
 import { roleName } from './exercise'
 import { isPending, SHEET_SECTIONS } from './sheet'
 import type { SheetAnswers } from './sheet'
@@ -17,7 +18,7 @@ export function SurveyComparison({ exerciseId, sheetAnswers, onSessionExpired }:
 
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`/api/exercises/${exerciseId}/survey`, { credentials: 'same-origin', signal: controller.signal })
+    apiFetch(`/api/exercises/${exerciseId}/survey`, { credentials: 'same-origin', signal: controller.signal })
       .then(async (response) => {
         if (response.status === 401) return onSessionExpired()
         if (!response.ok) throw new Error(`HTTP ${response.status}`)

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { putJson } from './api'
+import { apiFetch, putJson } from './api'
 import { DecisionHistory } from './DecisionHistory'
 import type { Decided } from './event'
 import { roleName, ROLES } from './exercise'
@@ -40,7 +40,7 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
 
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`/api/exercises/${exerciseId}/plan`, { credentials: 'same-origin', signal: controller.signal })
+    apiFetch(`/api/exercises/${exerciseId}/plan`, { credentials: 'same-origin', signal: controller.signal })
       .then(async (response) => {
         if (response.status === 401) return onSessionExpired()
         if (!response.ok) throw new Error(`HTTP ${response.status}`)

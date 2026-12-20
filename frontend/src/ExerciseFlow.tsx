@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { apiFetch } from './api'
 import { EventsStage } from './EventsStage'
 import type { Exercise, ResumedExercise } from './exercise'
 import { countPending, pendingLabel } from './sheet'
@@ -17,7 +18,7 @@ type Loaded =
 
 /** El ejercicio más reciente del facilitador, null si no tiene, o undefined si venció la sesión. */
 async function fetchCurrent(signal: AbortSignal): Promise<ResumedExercise | null | undefined> {
-  const response = await fetch('/api/exercises/current', { credentials: 'same-origin', signal })
+  const response = await apiFetch('/api/exercises/current', { credentials: 'same-origin', signal })
   if (response.status === 401) return undefined
   if (response.status === 204) return null
   if (!response.ok) throw new Error(`HTTP ${response.status}`)

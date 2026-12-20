@@ -9,6 +9,7 @@ La versión 1 necesita una demo pública que un empleador pueda abrir, sin costo
 - **Una sola imagen Docker multietapa** (`Dockerfile` en la raíz): compila el frontend con Node 24, lo copia dentro del jar de Spring Boot y ejecuta el jar con un JRE 25 como usuario sin root (uid 10001). Interfaz y API salen del mismo origen, así que no hay CORS ni cookies entre sitios.
 - **Render, servicio web gratuito**, región Ohio, construido desde el `Dockerfile` del repositorio. Render termina el HTTPS y reenvía por HTTP; la aplicación escucha en `PORT` (Render usa 10000).
 - **Neon, plan gratuito**, PostgreSQL 18, región AWS US East 2 (Ohio), junto al servicio de Render para reducir la latencia. La aplicación se conecta con la conexión **directa** (host sin `-pooler`) y `sslmode=require`.
+- **Cookies con prefijo `__Host-` (EX-30):** exigen `Secure`, `Path=/` y ningún `Domain`, lo que encaja con un único origen. Los navegadores las aceptan también en `http://localhost`; Safari no, y queda fuera de la prueba.
 - **Secretos solo en variables de entorno de Render:** `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `EXSEC_FACILITATOR_USERNAME` y `EXSEC_FACILITATOR_PASSWORD`. Ninguna está en el repositorio.
 - **`server.forward-headers-strategy=native`:** Spring ve la IP real del cliente y que la conexión original fue HTTPS. Tomcat solo confía en esos encabezados cuando vienen de un proxy de red privada.
 - **Solo una lista blanca de archivos de la interfaz es pública** (`/`, `/index.html`, `/favicon.svg`, `/icons.svg`, `/assets/**`, solo GET). Todo lo demás sigue denegado.
