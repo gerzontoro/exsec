@@ -171,9 +171,3 @@ main details {
     display: none;
   }
 }
-
-/* TEMPORAL (EX-31, prueba de freno): se quita en el siguiente commit. */
-*:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-}
