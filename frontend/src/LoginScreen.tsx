@@ -36,7 +36,8 @@ export function LoginScreen({ onLoggedIn, notice }: LoginScreenProps) {
   }
 
   return (
-    <main>
+    <main className="login">
+      <p className="brand">ExSec</p>
       <h1>Ingreso del facilitador</h1>
       {notice && <p role="status">{notice}</p>}
       <form onSubmit={handleSubmit}>

@@ -124,7 +124,7 @@ function ActiveExercise({ resumed, onSessionExpired }: ActiveExerciseProps) {
       )}
       {pendingCount !== null && (
         <div hidden={editingSheet}>
-          <p role="status" className="no-print">
+          <p role="status" className="status-bar no-print">
             Ejercicio {exercise.id}: ficha guardada. {pendingLabel(pendingCount)}.{' '}
             <button type="button" onClick={() => setEditingSheet(true)}>
               Editar la ficha

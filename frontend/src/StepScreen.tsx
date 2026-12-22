@@ -22,7 +22,7 @@ export function StepScreen({ title, guide, action, onContinue, children }: StepS
       </h1>
       <Guide {...guide} />
       {children}
-      <button type="button" onClick={onContinue}>
+      <button type="button" className="primary" onClick={onContinue}>
         {action}
       </button>
     </main>

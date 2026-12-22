@@ -132,7 +132,7 @@ export function EventsStage({ exerciseId, sheetVersion, sheetAnswers, resume, on
         <Guide {...CONSEQUENCE_GUIDE} />
         <p>Decisión registrada a las {timeOfDay(outcome.decidedAt)}.</p>
         {alert}
-        <button type="button" onClick={next} autoFocus>
+        <button type="button" className="primary" onClick={next} autoFocus>
           {last ? 'Continuar a la reflexión' : 'Siguiente evento'}
         </button>
       </main>
