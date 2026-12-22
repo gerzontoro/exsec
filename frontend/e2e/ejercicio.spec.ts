@@ -71,6 +71,20 @@ test('un ejercicio completo, con recargas', async ({ page }) => {
         await page.reload()
         await expect(page.getByText('Evento 4 de 7')).toBeVisible()
       }
+      if (number === 1) {
+        // EX-40: en pantalla ancha el guion va a la izquierda; en angosta, arriba de las opciones.
+        const guide = page.getByRole('complementary', { name: 'Guion del facilitador' })
+        const firstOption = page.getByRole('radio', { name: /^A\. / })
+        const wide = page.viewportSize()!
+        expect((await guide.boundingBox())!.x + (await guide.boundingBox())!.width).toBeLessThan(
+          (await firstOption.boundingBox())!.x,
+        )
+        await page.setViewportSize({ width: 600, height: 800 })
+        expect((await guide.boundingBox())!.y + (await guide.boundingBox())!.height).toBeLessThan(
+          (await firstOption.boundingBox())!.y,
+        )
+        await page.setViewportSize(wide)
+      }
       await page.getByRole('radio', { name: new RegExp(`^${option}\\. `) }).check()
       await page.getByRole('radio', { name: 'Encargado de TI', exact: true }).check()
       await button('Registrar decisión').click()
