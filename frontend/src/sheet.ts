@@ -70,7 +70,7 @@ export const SHEET_FIELDS = SHEET_SECTIONS.flatMap((section) => section.fields)
 export function parseChoice(value: string | undefined): { choice: string; when: string } {
   const text = (value ?? '').trim()
   if (text.toUpperCase() === NOT_DEFINED) return { choice: NOT_DEFINED, when: '' }
-  const found = /^(sí|si|no)(?:\s*,\s*(.*))?$/i.exec(text)
+  const found = /^(sí|si|no)(?:\s*,\s*(.*))?$/is.exec(text)
   if (!found) return { choice: '', when: '' }
   if (found[1].toLowerCase() === 'no') return { choice: 'No', when: '' }
   return { choice: 'Sí', when: found[2] ?? '' }
