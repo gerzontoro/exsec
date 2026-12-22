@@ -115,6 +115,18 @@ test('un ejercicio completo, con recargas', async ({ page }) => {
   await test.step('guardar el plan y verlo después de recargar', async () => {
     await button('Agregar una tarea propia').click()
     await page.getByLabel('Acción 1').fill('Imprimir la lista de contactos')
+    // EX-41: en pantalla ancha se elige a la izquierda y se edita a la derecha; en angosta, abajo.
+    const choose = page.getByRole('group', { name: 'Tareas sugeridas' })
+    const action = page.getByLabel('Acción 1')
+    const wide = page.viewportSize()!
+    expect((await choose.boundingBox())!.x + (await choose.boundingBox())!.width).toBeLessThan(
+      (await action.boundingBox())!.x,
+    )
+    await page.setViewportSize({ width: 600, height: 800 })
+    expect((await choose.boundingBox())!.y + (await choose.boundingBox())!.height).toBeLessThan(
+      (await action.boundingBox())!.y,
+    )
+    await page.setViewportSize(wide)
     await page.getByLabel('Responsable de la tarea 1').selectOption({ label: 'Operaciones' })
     await page.getByLabel('Plazo de la tarea 1').fill('2 semanas')
     await button('Guardar el plan y terminar').click()

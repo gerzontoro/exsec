@@ -229,15 +229,15 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
   }
 
   return (
-    <main>
+    <main className="plan-edit">
       <h1 ref={heading} tabIndex={-1}>
         Plan de acción
       </h1>
       <Guide {...PLAN_GUIDE} />
       <form onSubmit={handleSubmit}>
         {/* Mientras se guarda no se puede editar: lo que se muestra como guardado es lo que se envió. */}
-        <fieldset className="plain" disabled={busy}>
-          <fieldset>
+        <fieldset className="plain plan-columns" disabled={busy}>
+          <fieldset className="plan-choose">
             <legend>Tareas sugeridas</legend>
             {suggestions.map((suggestion) => {
               const chosen = drafts.some((draft) => draft.key === suggestion.id)
@@ -258,54 +258,57 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
             </button>
           </fieldset>
 
-          <h2>
-            Tareas elegidas: {drafts.length} de {MAX_TASKS}
-          </h2>
-          {drafts.map((draft, index) => (
-            <div key={draft.key} className="task">
-              <div className="field">
-                <label htmlFor={`action-${draft.key}`}>Acción {index + 1}</label>
-                <textarea
-                  id={`action-${draft.key}`}
-                  maxLength={MAX_ACTION_LENGTH}
-                  value={draft.action}
-                  onChange={(e) => change(draft.key, { action: e.target.value })}
-                />
+          <div className="plan-tasks">
+            <h2>
+              Tareas elegidas: {drafts.length} de {MAX_TASKS}
+            </h2>
+            {drafts.length === 0 && <p>Marquen una tarea sugerida o agreguen una propia para editarla aquí.</p>}
+            {drafts.map((draft, index) => (
+              <div key={draft.key} className="task">
+                <div className="field">
+                  <label htmlFor={`action-${draft.key}`}>Acción {index + 1}</label>
+                  <textarea
+                    id={`action-${draft.key}`}
+                    maxLength={MAX_ACTION_LENGTH}
+                    value={draft.action}
+                    onChange={(e) => change(draft.key, { action: e.target.value })}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor={`responsible-${draft.key}`}>Responsable de la tarea {index + 1}</label>
+                  <select
+                    id={`responsible-${draft.key}`}
+                    value={draft.responsible}
+                    onChange={(e) => change(draft.key, { responsible: e.target.value as Role | '' })}
+                  >
+                    <option value="">NO DEFINIDO</option>
+                    {ROLES.map((role) => (
+                      <option key={role.value} value={role.value}>
+                        {role.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="field">
+                  <label htmlFor={`due-${draft.key}`}>Plazo de la tarea {index + 1}</label>
+                  <input
+                    id={`due-${draft.key}`}
+                    type="text"
+                    maxLength={MAX_DUE_LENGTH}
+                    value={draft.due}
+                    onChange={(e) => change(draft.key, { due: e.target.value })}
+                  />
+                </div>
+                <button type="button" onClick={() => remove(draft.key)}>
+                  Quitar la tarea {index + 1}
+                </button>
               </div>
-              <div className="field">
-                <label htmlFor={`responsible-${draft.key}`}>Responsable de la tarea {index + 1}</label>
-                <select
-                  id={`responsible-${draft.key}`}
-                  value={draft.responsible}
-                  onChange={(e) => change(draft.key, { responsible: e.target.value as Role | '' })}
-                >
-                  <option value="">NO DEFINIDO</option>
-                  {ROLES.map((role) => (
-                    <option key={role.value} value={role.value}>
-                      {role.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="field">
-                <label htmlFor={`due-${draft.key}`}>Plazo de la tarea {index + 1}</label>
-                <input
-                  id={`due-${draft.key}`}
-                  type="text"
-                  maxLength={MAX_DUE_LENGTH}
-                  value={draft.due}
-                  onChange={(e) => change(draft.key, { due: e.target.value })}
-                />
-              </div>
-              <button type="button" onClick={() => remove(draft.key)}>
-                Quitar la tarea {index + 1}
-              </button>
-            </div>
-          ))}
-          {error && <p role="alert">{error}</p>}
-          <button type="submit" disabled={busy}>
-            {busy ? 'Guardando…' : 'Guardar el plan y terminar'}
-          </button>
+            ))}
+            {error && <p role="alert">{error}</p>}
+            <button type="submit" disabled={busy}>
+              {busy ? 'Guardando…' : 'Guardar el plan y terminar'}
+            </button>
+          </div>
         </fieldset>
       </form>
       {history}

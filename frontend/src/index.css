@@ -225,6 +225,7 @@ legend + * {
 /* Agrupa controles para deshabilitarlos juntos, sin borde propio. */
 fieldset.plain {
   border: 0;
+  background: none;
   margin: 0;
   padding: 0;
   min-width: 0;
@@ -343,6 +344,28 @@ fieldset.plain {
     align-self: start;
     position: sticky;
     top: 1rem;
+  }
+}
+
+/* EX-41: en pantalla ancha, elegir tareas a la izquierda y editarlas a la derecha. */
+@media screen and (min-width: 60rem) {
+  main.plan-edit {
+    max-width: 76rem;
+  }
+
+  body:has(main.plan-edit) :is(.status-bar, footer) {
+    max-width: 76rem;
+  }
+
+  .plan-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0 2rem;
+    align-items: start;
+  }
+
+  .plan-tasks > h2:first-child {
+    margin-top: 0;
   }
 }
 
