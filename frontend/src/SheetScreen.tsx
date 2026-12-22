@@ -4,7 +4,7 @@ import { putJson } from './api'
 import { useFocusOnShow } from './useFocusOnShow'
 import { Guide } from './Guide'
 import { SHEET_GUIDE } from './guideTexts'
-import { CONTACTS, isPending, NOT_DEFINED, parseChoice, pendingLabel, SHEET_FIELDS, SHEET_SECTIONS } from './sheet'
+import { choiceValue, CONTACTS, isPending, NOT_DEFINED, pendingLabel, SHEET_FIELDS, SHEET_SECTIONS } from './sheet'
 import type { SheetAnswers, SheetField } from './sheet'
 import { SheetDialog } from './SheetDialog'
 import { SheetFieldInput } from './SheetFieldInput'
@@ -28,8 +28,7 @@ function initialDraft(answers: SheetAnswers, alreadySaved: boolean): SheetAnswer
     if (alreadySaved && field.required && !draft[field.key]?.trim()) draft[field.key] = NOT_DEFINED
     if (field.kind && draft[field.key]) {
       // Un texto escrito antes de que hubiera opciones se ajusta a una, o queda sin responder.
-      const { choice, when } = parseChoice(draft[field.key])
-      draft[field.key] = when ? `${choice}, ${when}` : choice
+      draft[field.key] = choiceValue(field, draft[field.key])
     }
   }
   return draft
@@ -67,10 +66,14 @@ export function SheetScreen({ exerciseId, initialAnswers, alreadySaved, onSaved,
     setBusy(true)
     setError(null)
     try {
-      const response = await putJson(`/api/exercises/${exerciseId}/sheet`, { answers })
+      const sent = { ...answers }
+      for (const field of SHEET_FIELDS) {
+        if (field.kind && sent[field.key]) sent[field.key] = choiceValue(field, sent[field.key])
+      }
+      const response = await putJson(`/api/exercises/${exerciseId}/sheet`, { answers: sent })
       if (response.ok) {
         const { pending } = (await response.json()) as { pending: string[] }
-        onSaved(answers, pending)
+        onSaved(sent, pending)
       } else if (response.status === 401) {
         onSessionExpired()
       } else {

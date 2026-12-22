@@ -76,6 +76,16 @@ export function parseChoice(value: string | undefined): { choice: string; when: 
   return { choice: 'Sí', when: found[2] ?? '' }
 }
 
+/**
+ * La respuesta única tal como la acepta el servidor: solo 'choice-when' conserva el detalle, y un detalle
+ * en blanco no se envía.
+ */
+export function choiceValue(field: SheetField, value: string | undefined): string {
+  const { choice, when } = parseChoice(value)
+  const detail = when.trim()
+  return field.kind === 'choice-when' && detail ? `${choice}, ${detail}` : choice
+}
+
 /** Nombre del dato cuando se lee fuera de la ficha, como en el aviso de obligatorios. */
 export function fieldName(field: SheetField): string {
   return field.contact ? `${field.contact}: ${field.label.toLowerCase()}` : field.label
