@@ -126,15 +126,19 @@ export function EventsStage({ exerciseId, sheetVersion, sheetAnswers, resume, on
   if (outcome && state.event) {
     const last = state.event.number === state.totalEvents
     return (
-      <main>
-        <h1>Consecuencia</h1>
-        <p role="status">{outcome.consequence}</p>
+      <main className="split">
+        <div className="split-head">
+            <h1>Consecuencia</h1>
+            <p role="status">{outcome.consequence}</p>
+        </div>
         <Guide {...CONSEQUENCE_GUIDE} />
-        <p>Decisión registrada a las {timeOfDay(outcome.decidedAt)}.</p>
-        {alert}
-        <button type="button" className="primary" onClick={next} autoFocus>
-          {last ? 'Continuar a la reflexión' : 'Siguiente evento'}
-        </button>
+        <div className="split-body">
+          <p>Decisión registrada a las {timeOfDay(outcome.decidedAt)}.</p>
+          {alert}
+          <button type="button" className="primary" onClick={next} autoFocus>
+            {last ? 'Continuar a la reflexión' : 'Siguiente evento'}
+          </button>
+        </div>
       </main>
     )
   }

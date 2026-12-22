@@ -311,6 +311,41 @@ fieldset.plain {
   font-size: 0.875rem;
 }
 
+/* EX-40: en pantalla ancha, el guion a la izquierda y la decisión a la derecha. En angosta se apilan
+   en el orden del documento. */
+@media screen and (min-width: 60rem) {
+  main.split {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'guide head'
+      'guide body';
+    column-gap: 2rem;
+    max-width: 76rem;
+  }
+
+  body:has(main.split) :is(.status-bar, footer) {
+    max-width: 76rem;
+  }
+
+  .split > .split-head {
+    grid-area: head;
+  }
+
+  .split > .split-body {
+    grid-area: body;
+  }
+
+  /* El guion acompaña al bajar por las opciones. */
+  .split > .guide {
+    grid-area: guide;
+    align-self: start;
+    position: sticky;
+    top: 1rem;
+  }
+}
+
 /* Preguntas antes y después (EX-27). */
 /* A 320 px la tabla se desplaza dentro de su región, no la página (WCAG 1.4.10). */
 .table-scroll {
