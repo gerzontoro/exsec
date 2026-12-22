@@ -61,7 +61,7 @@ class SurveyApiTest {
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         exercise = ((Number) JsonPath.read(created, "$.id")).longValue();
-        send(put(url("/sheet")), "{\"answers\":{}}").andExpect(status().isOk());
+        send(put(url("/sheet")), SheetFixtures.MINIMAL_SHEET).andExpect(status().isOk());
     }
 
     private String url(String suffix) {

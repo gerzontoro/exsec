@@ -177,7 +177,7 @@ class DecisionApiTest {
                 .cookie(new Cookie("__Host-XSRF-TOKEN", "token-de-prueba"))
                 .header("X-XSRF-TOKEN", "token-de-prueba")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"answers\":{}}")).andExpect(status().isOk());
+                .content(SheetFixtures.MINIMAL_SHEET)).andExpect(status().isOk());
 
         state().andExpect(jsonPath("$.currentStep").value("PLAN"));
     }
