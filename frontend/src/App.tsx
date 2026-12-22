@@ -63,15 +63,16 @@ export default function App() {
 
   return (
     <>
-      <p className="no-print">
-        Sesión de {session.info.username}{' '}
+      <header className="top no-print">
+        <span className="brand">ExSec</span>
+        <span className="user">Sesión de {session.info.username}</span>
         <button type="button" onClick={() => setView('password')}>
           Cambiar contraseña
-        </button>{' '}
+        </button>
         <button type="button" onClick={handleLogout}>
           Cerrar sesión
         </button>
-      </p>
+      </header>
       {/* Oculto, no desmontado: así no se pierde lo que se estaba escribiendo. */}
       <div hidden={view === 'password'}>
         <ExerciseFlow onSessionExpired={handleSessionExpired} />

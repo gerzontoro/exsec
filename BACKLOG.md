@@ -98,19 +98,26 @@ No se quita la ficha, el guion ni el plan. Si aun así no cabe, el piloto pasa a
 | Medir cobertura y ejecutar Playwright todavía no está configurado | Empezar EX-29 por esa configuración |
 | El escenario no ha sido revisado por alguien con experiencia en TI | Pedir la revisión antes del piloto, fuera de las horas de programación |
 
-## Semana 4: pilotos y publicación (21 a 26 dic, 30 h)
+## Semana 4: mejoras, piloto y publicación (21 a 26 dic, 30 h)
 
-El 20 de diciembre se movió aquí el primer piloto (EX-32, 5 h): no se pudo hacer el sábado 19. Con él las tareas suman las 30 horas disponibles (6 días de 5 h): **no hay margen**. Recorte propuesto, por confirmar con Gerzon, en este orden: (1) EX-33 con un solo piloto más (−3 h); (2) EX-36 con diagramas C4 solo de contexto y contenedores; (3) las observaciones de revisión no se atienden.
+El 20 de diciembre se movió aquí el primer piloto (EX-32), que no se pudo hacer el sábado 19. El 21 de diciembre Gerzon pidió mejoras a partir de sus propias observaciones (EX-39 a EX-42, 15 h estimadas) y se acordó hacerles espacio: los pilotos 2 y 3 (EX-33) pasan a después de la versión 1 y se recortan EX-34, EX-35, EX-36 y EX-38. Suman 30 horas: **no hay margen**.
 
-| ID | Tarea | Horas | Se termina cuando |
-| --- | --- | --- | --- |
-| EX-32 | Hacer el primer piloto (movido de la semana 3) | 5 | Documento con duración, dudas, filas NO DEFINIDO y correcciones en orden |
-| EX-33 | Hacer los pilotos 2 y 3 | 6 | Hay resultados y respuestas en un formulario externo |
-| EX-34 | Corregir fallos | 8 | No quedan fallos que impidan completar la sesión |
-| EX-35 | Medir criterios de éxito | 2 | Cada meta indica si se cumplió, con su evidencia |
-| EX-36 | Completar documentación | 5 | README, diagramas C4 y decisiones están al día |
-| EX-37 | Grabar el video | 2 | Dura cerca de 2 minutos y muestra el flujo |
-| EX-38 | Hacer la retrospectiva | 2 | Registra aprendizajes y próximos pasos |
+EX-32 está en pausa hasta poder coordinar una prueba. Se intenta antes del sábado 26; sin ningún piloto, no hay evidencia de uso y debe decirse así.
+
+| Orden | ID | Tarea | Horas | Se termina cuando |
+| --- | --- | --- | --- | --- |
+| 1 | EX-42 | Base visual: colores, tipografía, botones y campos (solo tema claro) | 5 | Todas las pantallas usan el estilo nuevo, axe no encuentra violaciones a 1280 y 320 px y el plan impreso cabe en una página |
+| 2 | EX-39 | Mejorar la ficha: nombre y teléfono separados, opciones en Respaldos, CSIRT en «A quién llamar», obligatorios y aviso antes de continuar | 5 | No se avanza sin los obligatorios (lo valida también el servidor), «Pendiente» aparece solo al intentar continuar y se avisa si la ficha queda incompleta |
+| 3 | EX-40 | Evento y consecuencia en dos columnas: guion a la izquierda, decisión a la derecha | 2 | En pantalla ancha se ven lado a lado y en angosta se apilan |
+| 4 | EX-41 | Plan en dos columnas: tareas a la izquierda, edición a la derecha | 3 | En pantalla ancha se ven lado a lado y en angosta se apilan |
+| | EX-32 | Hacer el primer piloto (en pausa) | 5 | Documento con duración, dudas, filas NO DEFINIDO y correcciones en orden |
+| | EX-34 | Corregir fallos | 3 | No quedan fallos que impidan completar la sesión |
+| | EX-35 | Medir criterios de éxito | 1 | Cada meta indica si se cumplió, con su evidencia, o que no se midió |
+| | EX-36 | Completar documentación | 3 | README, diagramas C4 (contexto y contenedores) y decisiones están al día |
+| | EX-37 | Grabar el video | 2 | Dura cerca de 2 minutos y muestra el flujo |
+| | EX-38 | Hacer la retrospectiva | 1 | Registra aprendizajes y próximos pasos |
+
+**Control del miércoles 23:** si EX-42 y EX-39 no están fusionadas, el rediseño se queda en la base y no se pule más.
 
 ## Observaciones de revisión (no P1 ni P2)
 
@@ -131,6 +138,7 @@ Comentarios menores de las revisiones automáticas. Se revisan en EX-34 si queda
 
 ## Después de la versión 1
 
+- Pilotos 2 y 3, con respuestas en un formulario externo (era EX-33, 6 h)
 - Entrevistar a 2 o 3 pymes y repetir los pilotos con ellas
 - Comparar resultados entre ejecuciones
 - Agregar un segundo escenario

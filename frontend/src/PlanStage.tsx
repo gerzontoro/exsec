@@ -206,7 +206,7 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
         </p>
         <div className="no-print">
           <p>
-            <button type="button" onClick={() => window.print()}>
+            <button type="button" className="primary" onClick={() => window.print()}>
               Imprimir o guardar como PDF
             </button>{' '}
             <button type="button" onClick={() => setSaved(false)}>
