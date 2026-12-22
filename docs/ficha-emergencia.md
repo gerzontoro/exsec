@@ -4,6 +4,8 @@ Se completa antes del simulacro, en 10 minutos. Si un dato no se sabe, se escrib
 
 En pruebas y pilotos se usan **solo datos ficticios**. Nunca anote contraseñas en esta ficha.
 
+Para comenzar el ejercicio en la aplicación son **obligatorios** quién dirige la respuesta, el nombre y el teléfono del soporte de TI y dónde están las copias. Escribir NO DEFINIDO cuenta como respuesta.
+
 ## 1. Quién decide
 
 | Pregunta | Respuesta |

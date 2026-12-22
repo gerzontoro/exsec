@@ -113,6 +113,7 @@ function ActiveExercise({ resumed, onSessionExpired }: ActiveExerciseProps) {
         <SheetScreen
           exerciseId={exercise.id}
           initialAnswers={answers}
+          alreadySaved={pendingCount !== null}
           onSaved={(saved, pending) => {
             setAnswers(saved)
             setPendingCount(pending.length)

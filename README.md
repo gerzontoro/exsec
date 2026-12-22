@@ -9,7 +9,7 @@
 ## Qué hace hoy
 
 1. El facilitador inicia sesión y escribe quién ocupa los tres roles.
-2. El grupo completa la ficha de emergencia. Lo que quede vacío se cuenta como pendiente y la ficha se puede editar después.
+2. El grupo completa la ficha de emergencia. Cuatro datos son obligatorios (se acepta «NO DEFINIDO»); antes de continuar se avisa si falta alguno o si la ficha queda incompleta. Lo que quede vacío se cuenta como pendiente y la ficha se puede editar después.
 3. Recorre siete eventos de un ataque de ransomware. En cada uno registra la decisión y el responsable; se guarda la hora y recién entonces se muestra la consecuencia.
 4. Elige o escribe hasta cinco tareas, con responsable y plazo. Al guardarlas, el ejercicio termina y se ve un plan de una página con las tareas y los datos pendientes de la ficha, que se puede imprimir o guardar como PDF.
 
