@@ -194,8 +194,8 @@ export function PlanStage({ exerciseId, decisions, sheetVersion, sheetAnswers, o
             <section key={section.title}>
               <h3>{section.title}</h3>
               <ul>
-                {section.fields.map((field) => (
-                  <li key={field.key}>{field.label}</li>
+                {section.items.map((item) => (
+                  <li key={item.key}>{item.text}</li>
                 ))}
               </ul>
             </section>

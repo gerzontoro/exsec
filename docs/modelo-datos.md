@@ -17,7 +17,7 @@ En `plan_task`, `responsible` guarda el rol (`OWNER`, `OPERATIONS`, `IT`) o `nul
 
 Preguntas (EX-27): hay 18 filas por momento (3 roles por 6 preguntas). Guardar de nuevo reemplaza las 18. Las iniciales (`BEFORE`) solo se aceptan en `EVENTS` antes de decidir el primer evento; las finales (`AFTER`) solo en `PLAN`. La respuesta a "¿quién decide y a quién llamarían primero?" va en `exercise.who_decides_answer`; vacía es `null`.
 
-`sheet_answer` guarda las 19 filas de [ficha-emergencia.md](./ficha-emergencia.md), una por clave (`SheetService.FIELDS`). Cada contacto es un solo texto con nombre y teléfono. Un valor `null` es un dato pendiente.
+`sheet_answer` guarda los 24 datos de [ficha-emergencia.md](./ficha-emergencia.md), una por clave (`SheetService.FIELDS`). Cada contacto son dos datos, nombre y teléfono (EX-39). Cuatro son obligatorios (`SheetService.REQUIRED`). Un valor `null` es un dato pendiente.
 
 
 

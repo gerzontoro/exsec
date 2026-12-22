@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
 import { apiFetch } from './api'
 import { roleName } from './exercise'
-import { isPending, SHEET_SECTIONS } from './sheet'
+import { CONTACTS, isPending, NOT_DEFINED } from './sheet'
 import type { SheetAnswers } from './sheet'
 import { QUESTIONS, ROLE_ORDER, WHO_DECIDES_QUESTION } from './survey'
 import type { Survey } from './survey'
 
 type SurveyComparisonProps = { exerciseId: number; sheetAnswers: SheetAnswers; onSessionExpired: () => void }
-
-const NOT_DEFINED = 'NO DEFINIDO'
 
 /** Compara lo respondido antes y después, y lo que dijo el grupo con lo que dice la ficha (EX-27). */
 export function SurveyComparison({ exerciseId, sheetAnswers, onSessionExpired }: SurveyComparisonProps) {
@@ -45,7 +43,6 @@ export function SurveyComparison({ exerciseId, sheetAnswers, onSessionExpired }:
   const { before, after } = survey
   if (!before || !after) return <p>Faltan respuestas para comparar.</p>
 
-  const contacts = SHEET_SECTIONS.find((section) => section.fields.some((field) => field.key === 'contact_owner'))
   const written = (key: string) => (isPending(sheetAnswers[key]) ? NOT_DEFINED : sheetAnswers[key].trim())
 
   return (
@@ -83,9 +80,9 @@ export function SurveyComparison({ exerciseId, sheetAnswers, onSessionExpired }:
       <p>Lo que dice la ficha:</p>
       <ul>
         <li>Quién dirige la respuesta: {written('who_leads')}</li>
-        {contacts?.fields.map((field) => (
-          <li key={field.key}>
-            Contacto, {field.label}: {written(field.key)}
+        {CONTACTS.map((contact) => (
+          <li key={contact.id}>
+            Contacto, {contact.name}: {written(`${contact.id}_name`)}, teléfono {written(`${contact.id}_phone`)}
           </li>
         ))}
       </ul>

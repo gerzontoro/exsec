@@ -96,19 +96,20 @@ class CurrentExerciseApiTest {
     @Test
     void returnsTheSavedSheetWithoutThePendingFields() throws Exception {
         long id = start();
-        saveSheet(id, "{\"who_leads\":\"Gerente\",\"contact_it\":\"Soporte Ejemplo 000 000 001\",\"backup_what\":\"NO DEFINIDO\"}");
+        saveSheet(id, "{\"who_leads\":\"Gerente\",\"contact_it_name\":\"Soporte Ejemplo\",\"contact_it_phone\":\"NO DEFINIDO\","
+                + "\"backup_location\":\"NO DEFINIDO\"}");
 
         mvc.perform(get("/api/exercises/current"))
                 .andExpect(jsonPath("$.currentStep").value("EVENTS"))
                 .andExpect(jsonPath("$.answers.length()").value(2))
                 .andExpect(jsonPath("$.answers.who_leads").value("Gerente"))
-                .andExpect(jsonPath("$.answers.contact_it").value("Soporte Ejemplo 000 000 001"));
+                .andExpect(jsonPath("$.answers.contact_it_name").value("Soporte Ejemplo"));
     }
 
     @Test
     void tellsWhichSurveysAreAlreadyAnswered() throws Exception {
         long id = start();
-        saveSheet(id, "{}");
+        saveSheet(id, "{" + SheetFixtures.REQUIRED_NOT_DEFINED + "}");
         mvc.perform(get("/api/exercises/current"))
                 .andExpect(jsonPath("$.beforeAnswered").value(false))
                 .andExpect(jsonPath("$.afterAnswered").value(false));
@@ -132,7 +133,7 @@ class CurrentExerciseApiTest {
     @Test
     void aFinishedExerciseIsStillTheOneToShow() throws Exception {
         long id = start();
-        saveSheet(id, "{}");
+        saveSheet(id, "{" + SheetFixtures.REQUIRED_NOT_DEFINED + "}");
         for (int event = 1; event <= 7; event++) {
             send(post("/api/exercises/" + id + "/decisions"),
                     "{\"eventNumber\":" + event + ",\"optionCode\":\"B\",\"responsible\":\"IT\"}")

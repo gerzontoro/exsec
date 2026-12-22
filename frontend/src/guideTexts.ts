@@ -11,7 +11,7 @@ export const SHEET_GUIDE: GuideText = {
   read: [
     'Vamos a completar una ficha de emergencia. Si no conocen un dato, escriban "NO DEFINIDO"; eso también es un hallazgo. Usaremos solo datos ficticios y no anotaremos contraseñas.',
   ],
-  notes: ['Pueden dejar el campo vacío: quedará como pendiente.'],
+  notes: ['Los campos marcados como obligatorios necesitan respuesta, aunque sea "NO DEFINIDO". Los demás pueden quedar vacíos como pendientes.'],
   ask: ['Al terminar: ¿Qué pregunta fue difícil o no se entendió? ¿Qué dato no pudieron definir?'],
 }
 

@@ -65,7 +65,7 @@ class PlanApiTest {
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         exercise = ((Number) JsonPath.read(created, "$.id")).longValue();
-        send(put(url("/sheet")), "{\"answers\":{}}").andExpect(status().isOk());
+        send(put(url("/sheet")), SheetFixtures.MINIMAL_SHEET).andExpect(status().isOk());
         for (int event = 1; event <= 7; event++) {
             send(post(url("/decisions")),
                     "{\"eventNumber\":" + event + ",\"optionCode\":\"B\",\"responsible\":\"IT\"}")
@@ -168,12 +168,12 @@ class PlanApiTest {
 
     @Test
     void thePlanListsThePendingSheetFieldsInOrder() throws Exception {
-        send(put(url("/sheet")), "{\"answers\":{\"who_leads\":\"Gerente\"}}").andExpect(status().isOk());
+        send(put(url("/sheet")), SheetFixtures.MINIMAL_SHEET.replaceFirst("NO DEFINIDO", "Gerente")).andExpect(status().isOk());
 
         mvc.perform(get(url("/plan"))).andExpect(status().isOk())
-                .andExpect(jsonPath("$.pending.length()").value(18))
+                .andExpect(jsonPath("$.pending.length()").value(23))
                 .andExpect(jsonPath("$.pending[0]").value("who_substitutes"))
-                .andExpect(jsonPath("$.pending[17]").value("continuity_channel"));
+                .andExpect(jsonPath("$.pending[22]").value("continuity_channel"));
     }
 
     @Test

@@ -39,8 +39,20 @@ test('un ejercicio completo, con recargas', async ({ page }) => {
 
   await test.step('guardar la ficha con datos pendientes', async () => {
     await page.getByLabel('¿Quién declara la emergencia y dirige la respuesta?').fill('Gerente de prueba')
+    // Con obligatorios vacíos no se avanza (EX-39).
+    await expect(page.getByText('Pendiente', { exact: true })).toHaveCount(0)
     await button('Guardar y continuar').click()
-    await expect(page.getByText('Quedan 18 datos pendientes')).toBeVisible()
+    await expect(page.getByRole('dialog', { name: 'Faltan datos obligatorios' })).toBeVisible()
+    await button('Completar la ficha').click()
+
+    const it = page.getByRole('group', { name: 'Soporte de TI' })
+    await it.getByLabel('Nombre').fill('Soporte Ejemplo')
+    await it.getByLabel('Teléfono').fill('000 000 001')
+    await page.getByLabel('¿Dónde están las copias?').fill('Disco de prueba')
+    await button('Guardar y continuar').click()
+    await expect(page.getByRole('dialog', { name: 'La ficha está incompleta' })).toBeVisible()
+    await button('Continuar así').click()
+    await expect(page.getByText('Quedan 20 datos pendientes')).toBeVisible()
   })
 
   await test.step('preguntas iniciales y reglas', async () => {
@@ -96,7 +108,7 @@ test('un ejercicio completo, con recargas', async ({ page }) => {
     await page.reload()
     await expect(heading('Plan de emergencia')).toBeVisible()
     await expect(page.getByText('Imprimir la lista de contactos')).toBeVisible()
-    await expect(heading('Ficha de emergencia: Quedan 18 datos pendientes')).toBeVisible()
+    await expect(heading('Ficha de emergencia: Quedan 20 datos pendientes')).toBeVisible()
   })
 })
 

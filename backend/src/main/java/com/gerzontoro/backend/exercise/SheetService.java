@@ -16,13 +16,24 @@ class SheetService {
     static final String STEP_EVENTS = "EVENTS";
     private static final String NOT_DEFINED = "NO DEFINIDO";
 
-    /** Las 19 filas de docs/ficha-emergencia.md. La del CSIRT es fija y no se guarda. */
+    /**
+     * Los datos de docs/ficha-emergencia.md; cada contacto son dos, nombre y teléfono (EX-39).
+     * La fila del CSIRT es fija y no se guarda.
+     */
     static final List<String> FIELDS = List.of(
             "who_leads", "who_substitutes", "who_disconnects", "who_approves_spend",
-            "contact_owner", "contact_it", "contact_billing", "contact_internet", "contact_bank",
+            "contact_owner_name", "contact_owner_phone", "contact_it_name", "contact_it_phone",
+            "contact_billing_name", "contact_billing_phone", "contact_internet_name", "contact_internet_phone",
+            "contact_bank_name", "contact_bank_phone",
             "backup_what", "backup_location", "backup_offline", "backup_frequency", "backup_last_check",
             "backup_restore_tested", "backup_who_restores",
             "continuity_critical", "continuity_manual", "continuity_channel");
+
+    /** Sin estos no se avanza (EX-39). "NO DEFINIDO" cuenta como respuesta, aunque quede pendiente. */
+    static final List<String> REQUIRED = List.of("who_leads", "contact_it_name", "contact_it_phone", "backup_location");
+
+    private static final String YES = "Sí";
+    private static final String NO = "No";
 
     private final JdbcTemplate jdbc;
 
@@ -30,10 +41,23 @@ class SheetService {
         this.jdbc = jdbc;
     }
 
-    /** Solo campos conocidos, con texto válido. */
+    /** Solo campos conocidos con texto válido, los obligatorios respondidos y las opciones previstas. */
     static boolean isValid(Map<String, String> answers) {
         return answers.entrySet().stream()
-                .allMatch(answer -> FIELDS.contains(answer.getKey()) && Text.isValid(answer.getValue()));
+                .allMatch(answer -> FIELDS.contains(answer.getKey()) && Text.isValid(answer.getValue()))
+                && REQUIRED.stream().noneMatch(field -> isBlank(answers.get(field)))
+                && isChoice(answers.get("backup_offline"), false)
+                && isChoice(answers.get("backup_restore_tested"), true);
+    }
+
+    private static boolean isBlank(String value) {
+        return value == null || Text.trim(value).isEmpty();
+    }
+
+    /** Sí, No o sin definir. Con "withDetail" se admite además cuándo: "Sí, en marzo". */
+    private static boolean isChoice(String value, boolean withDetail) {
+        String text = normalize(value);
+        return text == null || text.equals(YES) || text.equals(NO) || (withDetail && text.startsWith(YES + ", "));
     }
 
     /**
