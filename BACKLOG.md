@@ -102,7 +102,9 @@ No se quita la ficha, el guion ni el plan. Si aun así no cabe, el piloto pasa a
 
 El 20 de diciembre se movió aquí el primer piloto (EX-32), que no se pudo hacer el sábado 19. El 21 de diciembre Gerzon pidió mejoras a partir de sus propias observaciones (EX-39 a EX-42, 15 h estimadas) y se acordó hacerles espacio: los pilotos 2 y 3 (EX-33) pasan a después de la versión 1 y se recortan EX-34, EX-35, EX-36 y EX-38. Suman 30 horas: **no hay margen**.
 
-EX-32 está en pausa hasta poder coordinar una prueba. Se intenta antes del sábado 26; sin ningún piloto, no hay evidencia de uso y debe decirse así.
+**25 de diciembre:** Gerzon confirmó que no podrá hacer pilotos en la versión 1. EX-32 pasa a «Después de la versión 1». No hay evidencia de uso y debe decirse así.
+
+EX-39 a EX-42 están fusionadas (22 de diciembre).
 
 | Orden | ID | Tarea | Horas | Se termina cuando |
 | --- | --- | --- | --- | --- |
@@ -110,7 +112,6 @@ EX-32 está en pausa hasta poder coordinar una prueba. Se intenta antes del sáb
 | 2 | EX-39 | Mejorar la ficha: nombre y teléfono separados, opciones en Respaldos, CSIRT en «A quién llamar», obligatorios y aviso antes de continuar | 5 | No se avanza sin los obligatorios (lo valida también el servidor), «Pendiente» aparece solo al intentar continuar y se avisa si la ficha queda incompleta |
 | 3 | EX-40 | Evento y consecuencia en dos columnas: guion a la izquierda, decisión a la derecha | 2 | En pantalla ancha se ven lado a lado y en angosta se apilan |
 | 4 | EX-41 | Plan en dos columnas: tareas a la izquierda, edición a la derecha | 3 | En pantalla ancha se ven lado a lado y en angosta se apilan |
-| | EX-32 | Hacer el primer piloto (en pausa) | 5 | Documento con duración, dudas, filas NO DEFINIDO y correcciones en orden |
 | | EX-34 | Corregir fallos | 3 | No quedan fallos que impidan completar la sesión |
 | | EX-35 | Medir criterios de éxito | 1 | Cada meta indica si se cumplió, con su evidencia, o que no se midió |
 | | EX-36 | Completar documentación | 3 | README, diagramas C4 (contexto y contenedores) y decisiones están al día |
@@ -138,6 +139,7 @@ Comentarios menores de las revisiones automáticas. Se revisan en EX-34 si queda
 
 ## Después de la versión 1
 
+- Primer piloto (era EX-32, 5 h): documento con duración, dudas, filas NO DEFINIDO y correcciones en orden
 - Pilotos 2 y 3, con respuestas en un formulario externo (era EX-33, 6 h)
 - Entrevistar a 2 o 3 pymes y repetir los pilotos con ellas
 - Comparar resultados entre ejecuciones

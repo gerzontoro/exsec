@@ -2,7 +2,7 @@
 
 **Execute + Security.** Simulador de incidentes para que una pyme sin experto ensaye un ataque de ransomware y termine con un plan de emergencia de una página.
 
-> **Estado:** en desarrollo (semana 3 de 4, al 16 de diciembre de 2026). El ejercicio ya se puede recorrer de principio a fin en la [demo](https://exsec.onrender.com). Faltan, entre otras cosas, las revisiones de seguridad y accesibilidad y los pilotos ([ver avance](#avance)).
+> **Estado (25 de diciembre de 2026):** la versión 1 permite recorrer el ejercicio completo en la [demo](https://exsec.onrender.com). **Todavía no se ha hecho ningún piloto con la aplicación**, así que no hay evidencia de que un equipo pueda usarla sin ayuda; los pilotos quedaron para después de la versión 1 ([ver avance](#avance)).
 >
 > **Demo gratuita:** si lleva 15 minutos sin uso se suspende y la primera visita tarda cerca de un minuto en responder. Necesita una cuenta de facilitador, que no es pública.
 
@@ -25,9 +25,7 @@ Cuando ocurre un ciberataque, muchas pymes tendrían que improvisar: no está cl
 
 ## La propuesta
 
-Esta es la sesión completa que busca la versión 1; lo que ya funciona está en [Qué hace hoy](#qué-hace-hoy).
-
-Una sesión de 30 a 45 minutos, en español claro, con una sola pantalla compartida. El objetivo es que cualquier integrante pueda facilitarla siguiendo un guion.
+Una sesión de hasta 45 minutos (meta, sin contar la ficha, que se completa antes), en español claro, con una sola pantalla compartida. El objetivo es que cualquier integrante pueda facilitarla siguiendo un guion.
 
 **Antes de la sesión:** ficha de emergencia (quién decide, a quién llamar y dónde están los respaldos).
 
@@ -80,15 +78,17 @@ Ya existen herramientas de ejercicios de mesa. ExSec explora un caso concreto: p
 
 | Elemento | Estado |
 | --- | --- |
-| Acceso del facilitador | Implementado: inicio y cierre de sesión, protección CSRF y bloqueo por intentos, con pruebas automáticas |
-| Roles, ficha, siete eventos y plan | Implementados y desplegados, con los datos guardados en PostgreSQL |
-| Plan de una página imprimible a PDF, con los pendientes de la ficha | Implementado (EX-25); la impresión se probó con la API simulada |
-| Guion en pantalla | Implementado (EX-26); se probó con la API simulada |
-| Preguntas antes y después, comparadas en el cierre | Implementado (EX-27); la interfaz se probó con la API simulada |
-| Retomar un ejercicio interrumpido | Implementado (EX-28); la interfaz se probó con la API simulada |
-| Cobertura medida y recorrido completo con Playwright | Implementados (EX-29) y ejecutados en el CI |
-| Revisión ASVS y de accesibilidad | Pendientes (EX-30 y EX-31) |
-| Pilotos | Pendientes (EX-32 y EX-33). Solo se hizo una prueba en papel con tres conocidos, con versiones anteriores del escenario y del guion |
+| Acceso del facilitador | Implementado: inicio y cierre de sesión, cambio de contraseña, protección CSRF y bloqueo por intentos |
+| Roles, ficha, siete eventos, preguntas, guion y plan | Implementados |
+| Retomar un ejercicio interrumpido | Implementado |
+| Diseño visual, ficha con datos obligatorios y pantallas en dos columnas | Implementado (EX-39 a EX-42) |
+| [Revisión ASVS nivel 1](docs/asvs-nivel-1.md), 19 de diciembre | 46 requisitos cumplidos, 3 parciales y 21 que no aplican. Es una revisión propia, no una certificación |
+| [Revisión de accesibilidad](docs/accesibilidad.md), 20 de diciembre | Teclado y axe en Chromium. Sin probar con lector de pantalla |
+| Pilotos con la aplicación | **No realizados.** Quedan para después de la versión 1 |
+| Criterios de éxito con personas (duración, facilitador sin experiencia, utilidad) | **No medidos**, porque dependen de los pilotos |
+| Video de demostración | Pendiente (EX-37) |
+
+Antes de programar se hizo [una prueba del ejercicio](docs/resultados-prueba-1.md) con tres conocidos y versiones anteriores del escenario y del guion, sin esta aplicación. Duró 55 minutos, más que la meta de 45. Después se cambió el guion y la ficha pasó a completarse antes de la sesión; ese cambio no se ha probado.
 
 El plan semana a semana está en [BACKLOG.md](BACKLOG.md).
 
@@ -99,6 +99,7 @@ El plan semana a semana está en [BACKLOG.md](BACKLOG.md).
 - [Objetivos](docs/objetivos.md) y [resultados de la prueba en papel](docs/resultados-prueba-1.md)
 - [Comparación con Exercise in a Box](docs/comparacion-exercise-in-a-box.md)
 - [Bocetos en Figma](https://www.figma.com/design/6nJHzYhS7jyFQo4QJ7jvr8)
+- [Arquitectura: diagramas C4](docs/arquitectura.md)
 - [Modelo de datos](docs/modelo-datos.md)
 - [Decisiones de arquitectura](docs/adr/)
 - [Modelo de amenazas STRIDE](docs/modelo-amenazas.md)
@@ -112,11 +113,11 @@ El plan semana a semana está en [BACKLOG.md](BACKLOG.md).
 | Backend | Java 25, Spring Boot 4.2 y Spring Security | API y sesión del facilitador |
 | Interfaz | React, TypeScript y Vite | Pantallas del ejercicio |
 | Datos | PostgreSQL y Flyway | Migraciones aplicadas; en producción, Neon (plan gratuito) |
-| Pruebas | JUnit, Testcontainers, JaCoCo y Playwright | 121 pruebas del backend sobre PostgreSQL real y un recorrido completo en Chromium contra la imagen Docker. La interfaz no tiene pruebas unitarias |
+| Pruebas | JUnit, Testcontainers, JaCoCo y Playwright | 151 pruebas del backend sobre PostgreSQL real y 5 pruebas de Playwright en Chromium contra la imagen Docker (24 de diciembre). La interfaz no tiene pruebas unitarias |
 | Integración y seguridad | GitHub Actions, CodeQL y Dependabot | En cada pull request y cada semana |
 | Despliegue | Docker en Render | Se despliega al fusionar en `main` (plan gratuito) |
 
-Es un monolito: un solo contenedor entrega la API y la interfaz web, conectado a la base de datos ([ADR 0001](docs/adr/0001-monolito.md)).
+Es un monolito: un solo contenedor entrega la API y la interfaz web, conectado a la base de datos ([ADR 0001](docs/adr/0001-monolito.md), [diagramas](docs/arquitectura.md)).
 
 ## Cómo ejecutarlo
 
@@ -189,14 +190,16 @@ Abre la dirección que muestra Vite. Ingresa con la cuenta de arriba. La API (`/
 
 - Cada pull request ejecuta las pruebas del backend, el lint y el build del frontend, y un análisis CodeQL (Java y TypeScript)
 - El CI construye la imagen Docker y recorre un ejercicio completo contra ella, con Playwright en el navegador (con recargas) y con solicitudes a la API
-- El CI falla si la lógica del ejercicio (paquete `exercise`) baja de 70 % de cobertura en líneas o ramas. El 16 de diciembre tenía 99,7 % y 95,0 %; la cifra vigente está en el resumen de cada ejecución del CI, con el informe descargable `cobertura`
+- El CI falla si la lógica del ejercicio (paquete `exercise`) baja de 70 % de cobertura en líneas o ramas. El 24 de diciembre tenía 99,7 % y 95,1 %; la cifra vigente está en el resumen de cada ejecución del CI, con el informe descargable `cobertura`
 - Dependabot propone actualizaciones cada semana (configuración en `.github/`)
 - [Modelo de amenazas](docs/modelo-amenazas.md) con STRIDE
 
-**Metas de la versión 1, todavía sin verificar**
+**Límites conocidos**
 
-- Controles aplicables del nivel 1 de [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS)
-- Interfaz usable con teclado y con buen contraste
+- La sesión y el límite de intentos viven en memoria: se pierden al suspenderse el servicio
+- Cambiar la contraseña no cierra las otras sesiones abiertas
+- La aplicación usa la cuenta propietaria de la base, no una de permisos mínimos ([ADR 0005](docs/adr/0005-despliegue.md))
+- Las revisiones de [seguridad](docs/asvs-nivel-1.md) y [accesibilidad](docs/accesibilidad.md) son propias y anteriores al rediseño (EX-39 a EX-42); las pruebas automáticas sí corren sobre la versión actual
 
 En los pilotos se usan solo datos ficticios. No subas datos personales ni información confidencial a este repositorio.
 

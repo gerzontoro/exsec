@@ -2,7 +2,7 @@
 
 Fecha: 5 de diciembre de 2026. Alcance: diseño de la versión 1.
 
-**Estado actual (12 de diciembre de 2026):** hay una API de solo lectura (`GET /api/events/{number}`), una base PostgreSQL con migraciones (EX-17), integración continua y análisis CodeQL (EX-18), el acceso del facilitador con sesión (EX-20) y un despliegue en Render con Neon (EX-19). Salvo donde la sección "Estado tras EX-20" indique otra cosa, las respuestas de este documento están **planificadas, no implementadas ni probadas**.
+**Cómo leerlo (actualizado el 25 de diciembre de 2026):** la tabla de amenazas es el plan original. Lo implementado y probado está en las secciones «Estado tras EX-…», en orden; la más reciente de cada amenaza es la vigente, y la [revisión ASVS](asvs-nivel-1.md) la completa.
 
 ## Qué se protege
 
