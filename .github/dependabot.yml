@@ -16,6 +16,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # typescript-eslint exige TypeScript < 6.1.0. Quitar cuando admita versiones nuevas.
+    ignore:
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
     # Las versiones menores y de parche llegan juntas; las mayores, una por una.
     groups:
       menores:
